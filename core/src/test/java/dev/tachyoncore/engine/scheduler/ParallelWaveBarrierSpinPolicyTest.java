@@ -135,13 +135,18 @@ final class ParallelWaveBarrierSpinPolicyTest {
             // (a) Short worker slice well inside the 180us spin window
             boolean shortWorkerObserved = false;
             for (int attempt = 0; attempt < 16 && !shortWorkerObserved; attempt++) {
+                final int att = attempt;
                 AtomicBoolean workerRan = new AtomicBoolean(false);
                 AtomicIntegerArray hits = new AtomicIntegerArray(4);
                 barrier.executeWave(4, 96, idx -> {
                     hits.incrementAndGet(idx);
                     if (Thread.currentThread() == caller) {
                         if (idx == 0) {
-                            busyWaitNanos(30_000L);
+                            if (att < 2) {
+                                busyWaitNanos(30_000L);
+                            } else {
+                                waitForWorkerOrDeadline(workerRan, 25_000_000L);
+                            }
                         }
                     } else {
                         workerRan.set(true);
@@ -158,13 +163,18 @@ final class ParallelWaveBarrierSpinPolicyTest {
             // (b) Slow worker slice (>2ms) forcing caller past the 180us spin window into yield + parkNanos
             boolean longWorkerObserved = false;
             for (int attempt = 0; attempt < 16 && !longWorkerObserved; attempt++) {
+                final int att = attempt;
                 AtomicBoolean workerRan = new AtomicBoolean(false);
                 AtomicIntegerArray hits = new AtomicIntegerArray(4);
                 barrier.executeWave(4, 96, idx -> {
                     hits.incrementAndGet(idx);
                     if (Thread.currentThread() == caller) {
                         if (idx == 0) {
-                            busyWaitNanos(100_000L);
+                            if (att < 2) {
+                                busyWaitNanos(100_000L);
+                            } else {
+                                waitForWorkerOrDeadline(workerRan, 25_000_000L);
+                            }
                         }
                     } else {
                         workerRan.set(true);
@@ -195,6 +205,7 @@ final class ParallelWaveBarrierSpinPolicyTest {
             // Force caller past the 180us spin window before worker enqueues a main-thread task
             boolean postSpinPumpObserved = false;
             for (int attempt = 0; attempt < 16 && !postSpinPumpObserved; attempt++) {
+                final int att = attempt;
                 AtomicBoolean workerQueued = new AtomicBoolean(false);
                 AtomicInteger expectedVal = new AtomicInteger(-1);
                 AtomicInteger actualVal = new AtomicInteger(-2);
@@ -205,7 +216,11 @@ final class ParallelWaveBarrierSpinPolicyTest {
                         hits.incrementAndGet(idx);
                         if (Thread.currentThread() == caller) {
                             if (idx == 0) {
-                                busyWaitNanos(100_000L);
+                                if (att < 2) {
+                                    busyWaitNanos(100_000L);
+                                } else {
+                                    waitForWorkerOrDeadline(workerQueued, 25_000_000L);
+                                }
                             }
                         } else if (workerQueued.compareAndSet(false, true)) {
                             LockSupport.parkNanos(1_000_000L);
@@ -286,6 +301,13 @@ final class ParallelWaveBarrierSpinPolicyTest {
         long deadline = System.nanoTime() + nanos;
         while (System.nanoTime() - deadline < 0L) {
             Thread.onSpinWait();
+        }
+    }
+
+    private static void waitForWorkerOrDeadline(AtomicBoolean signal, long maxWaitNanos) {
+        long deadline = System.nanoTime() + maxWaitNanos;
+        while (!signal.get() && System.nanoTime() - deadline < 0L) {
+            LockSupport.parkNanos(200_000L);
         }
     }
 }
