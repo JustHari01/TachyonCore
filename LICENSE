@@ -1,0 +1,12 @@
+Copyright (c) 2026 JustHari01 / TachyonCore. All Rights Reserved.
+
+All rights reserved. No part of this repository, its Java/Gradle source code,
+its Rust native SIMD/OpenCL source code, or its compiled binaries may be copied,
+modified, redistributed, sublicensed, re-uploaded, or used to create derivative
+works without prior explicit written permission from the copyright holder.
+
+Moderation & Security Verification Grant:
+The Modrinth Content Moderation Team (@ModrinthModeration) is explicitly granted
+non-transferable permission to read, audit, and compile this repository solely
+for verifying project safety, source-to-binary equivalence, and platform policy
+compliance on Modrinth.

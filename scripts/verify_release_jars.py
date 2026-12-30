@@ -96,19 +96,22 @@ def check_elf_zero_glibc(so_bytes: bytes) -> bool:
     return True
 
 
-def extract_mc_range(zf: zipfile.ZipFile) -> str:
+def extract_mc_range_and_license(zf: zipfile.ZipFile) -> tuple[str, str]:
     names = set(zf.namelist())
     if "fabric.mod.json" in names:
         meta = json.loads(zf.read("fabric.mod.json").decode("utf-8"))
         mc = meta.get("depends", {}).get("minecraft", "")
-        return mc if isinstance(mc, str) else " ".join(mc)
+        mc_str = mc if isinstance(mc, str) else " ".join(mc)
+        lic = meta.get("license", "")
+        lic_str = lic if isinstance(lic, str) else " ".join(lic)
+        return mc_str, lic_str
     for toml_name in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
         if toml_name in names:
             txt = zf.read(toml_name).decode("utf-8", errors="replace")
-            m = re.search(r'modId\s*=\s*"minecraft".*?versionRange\s*=\s*"([^"]+)"', txt, re.S)
-            if m:
-                return f'versionRange="{m.group(1)}"'
-    return ""
+            m_mc = re.search(r'modId\s*=\s*"minecraft".*?versionRange\s*=\s*"([^"]+)"', txt, re.S)
+            m_lic = re.search(r'^\s*license\s*=\s*"([^"]+)"', txt, re.M)
+            return (f'versionRange="{m_mc.group(1)}"' if m_mc else ""), (m_lic.group(1) if m_lic else "")
+    return "", ""
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -132,7 +135,7 @@ def audit_jar(jar_path: pathlib.Path, expected_dll_sha: str | None, expected_so_
     mixin_cfg = {}
 
     with zipfile.ZipFile(jar_path, "r") as zf:
-        mc_range = extract_mc_range(zf)
+        mc_range, mod_license = extract_mc_range_and_license(zf)
         if "tachyoncore.mixins.json" in zf.namelist():
             mixin_cfg = json.loads(zf.read("tachyoncore.mixins.json").decode("utf-8"))
         declared_mixins = set(
@@ -182,6 +185,7 @@ def audit_jar(jar_path: pathlib.Path, expected_dll_sha: str | None, expected_so_
         and len(bl35_leaks) == 0
         and len(forbidden) == 0
         and bool(mc_range)
+        and mod_license == "All Rights Reserved"
         and win_bytes > 0
         and win_static
         and lin_bytes > 0
@@ -201,6 +205,7 @@ def audit_jar(jar_path: pathlib.Path, expected_dll_sha: str | None, expected_so_
         "bl35MethodTypeMixinLeaks": sorted(bl35_leaks),
         "forbiddenMixins": forbidden,
         "minecraftRange": mc_range,
+        "license": mod_license,
         "win64DllBytes": win_bytes,
         "win64StaticCrt": win_static,
         "win64DllSha256": win_sha,

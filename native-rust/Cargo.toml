@@ -2,6 +2,7 @@
 name = "tachyon_native"
 version = "2.0.0"
 edition = "2021"
+publish = false
 description = "Zero-dependency Dual-OS (Windows DLL + Linux ELF64 SO) Rust AVX2/FMA/BMI2/SSE4.2 JNI acceleration core for TachyonCore Minecraft Mod"
 
 [lib]
