@@ -1,0 +1,212 @@
+{
+  "session": "20261230T151227Z-b2291733",
+  "summary": {
+    "kind": "dispatch-proof-only",
+    "loader": "neoforge",
+    "scenario": "hotspot",
+    "seed": 20261216999,
+    "rawRequested": true,
+    "warmupRequested": 60,
+    "samplesRequested": 200,
+    "results": {
+      "tachyon_v2": {
+        "count": 1,
+        "runs": [
+          {
+            "hotspot100pAvgMspt": 5.19,
+            "hotspot100pP50Mspt": 4.703,
+            "hotspot100pP95Mspt": 8.989,
+            "hotspot100pP99Mspt": 11.773,
+            "hotspotObservedTps": 20.003,
+            "login100PlayersTotalMs": 1203.863,
+            "admissionIncludingPrefetchMs": 1220.454,
+            "hubChunkBroadcast8100Ms": 235.984,
+            "nettyCompression8100Ms": 918.342,
+            "hopper256x80Ms": 9.073,
+            "explosion16Ms": 14.704,
+            "villagerHall128x80Ms": 227.744,
+            "itemXpStorm600x40Ms": 55.912,
+            "recipe10000Ms": 8.937
+          }
+        ],
+        "medianOfPerRunMetrics": {
+          "hotspot100pAvgMspt": 5.19,
+          "hotspot100pP50Mspt": 4.703,
+          "hotspot100pP95Mspt": 8.989,
+          "hotspot100pP99Mspt": 11.773,
+          "hotspotObservedTps": 20.003,
+          "login100PlayersTotalMs": 1203.863,
+          "admissionIncludingPrefetchMs": 1220.454,
+          "hubChunkBroadcast8100Ms": 235.984,
+          "nettyCompression8100Ms": 918.342,
+          "hopper256x80Ms": 9.073,
+          "explosion16Ms": 14.704,
+          "villagerHall128x80Ms": 227.744,
+          "itemXpStorm600x40Ms": 55.912,
+          "recipe10000Ms": 8.937
+        }
+      },
+      "vanilla": {
+        "count": 1,
+        "runs": [
+          {
+            "hotspot100pAvgMspt": 7.965,
+            "hotspot100pP50Mspt": 7.569,
+            "hotspot100pP95Mspt": 11.27,
+            "hotspot100pP99Mspt": 13.468,
+            "hotspotObservedTps": 20.013,
+            "login100PlayersTotalMs": 4619.619,
+            "admissionIncludingPrefetchMs": 4619.636,
+            "hubChunkBroadcast8100Ms": 336.896,
+            "nettyCompression8100Ms": 5030.799,
+            "hopper256x80Ms": 14.747,
+            "explosion16Ms": 34.185,
+            "villagerHall128x80Ms": 222.396,
+            "itemXpStorm600x40Ms": 73.965,
+            "recipe10000Ms": 11.724
+          }
+        ],
+        "medianOfPerRunMetrics": {
+          "hotspot100pAvgMspt": 7.965,
+          "hotspot100pP50Mspt": 7.569,
+          "hotspot100pP95Mspt": 11.27,
+          "hotspot100pP99Mspt": 13.468,
+          "hotspotObservedTps": 20.013,
+          "login100PlayersTotalMs": 4619.619,
+          "admissionIncludingPrefetchMs": 4619.636,
+          "hubChunkBroadcast8100Ms": 336.896,
+          "nettyCompression8100Ms": 5030.799,
+          "hopper256x80Ms": 14.747,
+          "explosion16Ms": 34.185,
+          "villagerHall128x80Ms": 222.396,
+          "itemXpStorm600x40Ms": 73.965,
+          "recipe10000Ms": 11.724
+        }
+      }
+    },
+    "completed": true,
+    "codecInputsMatched": true,
+    "invariantChecks": {
+      "explosionBlocksHash64": true,
+      "recipeHash64": true,
+      "interactionTrace64": true,
+      "blastPositions": true,
+      "checkedInventorySlots": true,
+      "hotspotMobsBefore": true,
+      "hotspotMobsAfter": true,
+      "liveHoppers": true,
+      "liveVillagers": true,
+      "stormStone": true,
+      "stormLogs": true,
+      "stormXp": true,
+      "stormTicksExecuted": true,
+      "recipeMatchedCount": true,
+      "explosionBlocksBlownTotal": true,
+      "fullPlayerDoTicks": true,
+      "playerPushPasses": true,
+      "playerContacts": true,
+      "playerContactSequence64": true,
+      "playerVelocityQuantized64": true,
+      "flowControlChunks": true,
+      "hubBlockBiomeFingerprint64": true,
+      "diagnosticDeflateSha256": true,
+      "compressedTotalBytes": true
+    }
+  },
+  "runs": {
+    "r01-tachyon_v2": {
+      "label": "tachyon_v2",
+      "mode": "active",
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "bytes": 964458,
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        }
+      ],
+      "avgMspt": 5.19,
+      "p50Mspt": 4.703,
+      "p95Mspt": 8.989,
+      "p99Mspt": 11.773,
+      "tps": 20.003,
+      "login100Ms": 1203.863,
+      "hub8100Ms": 235.984,
+      "netty8100Ms": 918.342,
+      "hopperMs": 9.073,
+      "explosionMs": 14.704,
+      "villagerMs": 227.744,
+      "itemXpMs": 55.912,
+      "recipeMs": 8.937,
+      "playerContacts": 673461,
+      "playerContactSequence64": "0x70184B2109486FC8",
+      "playerVelocityQuantized64": "0xAFAB926B0C851B44",
+      "corruptedSections": 0,
+      "hotspotResources": {
+        "uptimeMs": 9999,
+        "processCpuNs": 6000000000,
+        "gameThreadCpuNs": 1500000000,
+        "allocatedMainBytes": 233518280,
+        "gcs": 0,
+        "gcMillis": 0,
+        "intervalSamples": 40,
+        "peakObservedWorkingSetBytes": 2360926208,
+        "peakObservedPrivateBytes": 4901781504,
+        "endHeapBytes": 683115376,
+        "endNioDirectBytes": 8973870,
+        "sampleIntervalSeconds": 9.789,
+        "sampledCpuUserSeconds": 5.17188,
+        "sampledCpuKernelSeconds": 0.67188,
+        "estimatedOutsideCpuShare": 0.070106
+      },
+      "partitionMemoHits": 110,
+      "partitionMemoMisses": 90
+    },
+    "r01-vanilla": {
+      "label": "vanilla",
+      "mode": "observer",
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "bytes": 964458,
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        }
+      ],
+      "avgMspt": 7.965,
+      "p50Mspt": 7.569,
+      "p95Mspt": 11.27,
+      "p99Mspt": 13.468,
+      "tps": 20.013,
+      "login100Ms": 4619.619,
+      "hub8100Ms": 336.896,
+      "netty8100Ms": 5030.799,
+      "hopperMs": 14.747,
+      "explosionMs": 34.185,
+      "villagerMs": 222.396,
+      "itemXpMs": 73.965,
+      "recipeMs": 11.724,
+      "playerContacts": 673461,
+      "playerContactSequence64": "0x70184B2109486FC8",
+      "playerVelocityQuantized64": "0xAFAB926B0C851B44",
+      "corruptedSections": 0,
+      "hotspotResources": {
+        "uptimeMs": 9993,
+        "processCpuNs": 3281250000,
+        "gameThreadCpuNs": 1593750000,
+        "allocatedMainBytes": 795619016,
+        "gcs": 0,
+        "gcMillis": 0,
+        "intervalSamples": 39,
+        "peakObservedWorkingSetBytes": 3340726272,
+        "peakObservedPrivateBytes": 4879925248,
+        "endHeapBytes": 1209907768,
+        "endNioDirectBytes": 12861795,
+        "sampleIntervalSeconds": 9.557,
+        "sampledCpuUserSeconds": 2.64062,
+        "sampledCpuKernelSeconds": 0.32812,
+        "estimatedOutsideCpuShare": 0.065471
+      },
+      "partitionMemoHits": 0,
+      "partitionMemoMisses": 0
+    }
+  }
+}

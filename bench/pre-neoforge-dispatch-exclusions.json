@@ -1,0 +1,201 @@
+{
+  "excludedFromHeadToHead": true,
+  "cause": "Original sendChunk cancellation bypassed NeoForge light sidecar and ChunkWatchEvent.Sent. Old observer audit rejected legitimate bundled writes as zero. No comparable send path across modes. Historical data remains unmodified for diagnostics only.",
+  "requiredProof": [
+    "8100 ordered matching chunk snapshots, auxiliary-light sidecars and fired Sent callbacks",
+    "320 active protected mobs plus 76800 ticks during 240 timing ticks",
+    "100 admitted embedded PLAY identities with 3600 exact synthetic inventory slots",
+    "full packet framing and equal digests, TNT and recipe hashes, item/XP counts"
+  ],
+  "batches": {
+    "20261217T034501Z-2b51c2f1": {
+      "summarySha256": "8a85129d68b0d9d64f61970e681a7daf177361b2d7bf6856fcabd79d635d6679",
+      "tests": {
+        "r01-nochange": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "de2b34bace77f0deb7a0252a64fff30bd13257ec4cf9fd7e57c11e6f78e4b945",
+          "installed": {
+            "tachyon-neoforge-733e26d.jar": "59c4d0f0745297e885b5d5fd584d30a390c45df14067203af30f32e79bd4bfac"
+          }
+        },
+        "r01-observer": {
+          "stateAtCapture": "passed",
+          "mode": "observer",
+          "sha256": "2d27ebf329f74df40a57841be5df34e27fc727b1e67d8082e7ec8fb6b24849bb",
+          "installed": {
+            "tachyon-neoforge-733e26d.jar": "59c4d0f0745297e885b5d5fd584d30a390c45df14067203af30f32e79bd4bfac"
+          }
+        }
+      }
+    },
+    "20261217T034917Z-d21d6dbe": {
+      "summarySha256": "d97391eb2a9fd4a8a9a2ddcc10fb47848f73a183f0b42d504954b8091950cd35",
+      "tests": {
+        "r01-protocol-pilot": {
+          "stateAtCapture": "failed",
+          "mode": "active",
+          "sha256": null,
+          "installed": {
+            "tachyon-neoforge-3e67649.jar": "a2f888a4c0fa1bb345674faee1f62d1ec45e66a2a148e1e4c36d3e702b2bed6d"
+          }
+        }
+      }
+    },
+    "20261217T035107Z-4d041451": {
+      "summarySha256": "57447b9058eaef7882eb23ddd76337281f4a3f5e91bfef04c028270813f9b341",
+      "tests": {
+        "r01-transport-pilot": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "4d1a2e4916eca50f86a450bd131fd4c1eaf4702ac61714ca7fc0e58c8e6e320e",
+          "installed": {
+            "tachyon-neoforge-edd8bad.jar": "325cea72a36958cc80cdfa7afb6ace7e61a6b8cdbeadb3f73a7bf16c0f9dd2cb"
+          }
+        }
+      }
+    },
+    "20261217T035208Z-6b04d6f6": {
+      "summarySha256": "515b407bf87ffc6a839be6cd1d19624dad1942d326cf4b0225def909981ecfe9",
+      "tests": {
+        "r01-candidate": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "79fd1b56ed937a4d73cce53458cc6abdbac49acd522e1546c9e188849fdaf2c4",
+          "installed": {
+            "tachyon-neoforge-b106349.jar": "df34f6e404f56b1220d8718cbd9efac53dc4b0f3f760674be548003ae006c6b4"
+          }
+        },
+        "r01-nochange": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "727828ac9548a2586e964d6fa82ae317aee8ad7c66d93ac535ff2757a5c675e8",
+          "installed": {
+            "tachyon-neoforge-edd8bad.jar": "325cea72a36958cc80cdfa7afb6ace7e61a6b8cdbeadb3f73a7bf16c0f9dd2cb"
+          }
+        },
+        "r02-candidate": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "9f10149af71e4a7ff8e0acf258db889cd8ff02ad32efc5721fcc4f0532751bef",
+          "installed": {
+            "tachyon-neoforge-b106349.jar": "df34f6e404f56b1220d8718cbd9efac53dc4b0f3f760674be548003ae006c6b4"
+          }
+        },
+        "r02-nochange": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "3cf19099cbd4dc72daf4b08f67579969705c723b6509e974e75cb425be3ba049",
+          "installed": {
+            "tachyon-neoforge-edd8bad.jar": "325cea72a36958cc80cdfa7afb6ace7e61a6b8cdbeadb3f73a7bf16c0f9dd2cb"
+          }
+        }
+      }
+    },
+    "20261217T042343Z-5b8e97d2": {
+      "summarySha256": "3f24e92e8140bcd10f5a909b935181aff76f4acb73717189daa3f5e5a6b490dd",
+      "tests": {
+        "r01-nochange": {
+          "stateAtCapture": "failed",
+          "mode": "active",
+          "sha256": null,
+          "installed": {
+            "tachyon-neoforge-edd8bad.jar": "325cea72a36958cc80cdfa7afb6ace7e61a6b8cdbeadb3f73a7bf16c0f9dd2cb"
+          }
+        }
+      }
+    },
+    "20261217T042600Z-b32cb79e": {
+      "summarySha256": "1a00642795dbcf40386421ace8774d8d2484a43488b51ab20c764bae5d0182e0",
+      "tests": {
+        "r01-candidate": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "3b50a1355434f52f356c1ea757cca9211746c42f64cf92d6becb82db3d57132c",
+          "installed": {
+            "tachyon-neoforge-b106349.jar": "df34f6e404f56b1220d8718cbd9efac53dc4b0f3f760674be548003ae006c6b4"
+          }
+        },
+        "r01-nochange": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "8c34c1b099783c46a34102877091379d10af8698c6ab86b86616ea576efe0f71",
+          "installed": {
+            "tachyon-neoforge-edd8bad.jar": "325cea72a36958cc80cdfa7afb6ace7e61a6b8cdbeadb3f73a7bf16c0f9dd2cb"
+          }
+        }
+      }
+    },
+    "20261217T045514Z-a3cac220": {
+      "summarySha256": "4ebeb6c7990073b4afefe328664f1355945cb321fc436d9c743f1378e42a2a3f",
+      "tests": {
+        "r01-candidate": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "dfbaf1170665efdc1f43fcc08bc8e4b50c28744e840cb5eafd8bd345038175b2",
+          "installed": {
+            "tachyon-neoforge-48a9932.jar": "5ccb253a6bcb18e70db5fc1fa9436e52fc232513a2bffe92ab5ee023fc93c43f"
+          }
+        },
+        "r01-nochange": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "59db84805327f06f293ebdd80b5ccfbc2c6184927523dd73b261c72d294beec4",
+          "installed": {
+            "tachyon-neoforge-7e06322.jar": "a4e563136262ab408dfa137b9edf43bdb35b21955af84f5bdc5fdd91429f5903"
+          }
+        },
+        "r02-candidate": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "8786f4076d9d3b212c1368a45aba5599874cd7aa9f324ea2739c2de59501c1b9",
+          "installed": {
+            "tachyon-neoforge-48a9932.jar": "5ccb253a6bcb18e70db5fc1fa9436e52fc232513a2bffe92ab5ee023fc93c43f"
+          }
+        },
+        "r02-nochange": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "c4f8b030e9ae1e7573aefb3eb774aa2ada86ad8e6f9ac474e633b690061bbfe3",
+          "installed": {
+            "tachyon-neoforge-7e06322.jar": "a4e563136262ab408dfa137b9edf43bdb35b21955af84f5bdc5fdd91429f5903"
+          }
+        }
+      }
+    },
+    "20261217T050008Z-ab945ce9": {
+      "summarySha256": "c53b8dab82d2b3e884ba34bc353aa1b9f52aece2c3beb0a31d9a8dcf131b0877",
+      "tests": {
+        "r01-candidate": {
+          "stateAtCapture": "failed",
+          "mode": "active",
+          "sha256": null,
+          "installed": {
+            "tachyon-neoforge-57be5d3.jar": "d876ee9d8d049f30343f5e4c14a178fcb600100ca013828da29a15d371f2774b"
+          }
+        }
+      }
+    },
+    "20261217T050206Z-824b6350": {
+      "summarySha256": "0a65a82d60200fa0a18ba9ca06d18cab9a4a6c60eefe35a9aaad5d1cae803ae4",
+      "tests": {
+        "r01-candidate": {
+          "stateAtCapture": "passed",
+          "mode": "active",
+          "sha256": "45bd25fcad875d1c6a46dc82f52ca2d8751bf746398bc756d5b08a074a70abc7",
+          "installed": {
+            "tachyon-neoforge-3e54a76.jar": "ce7cc3d2a1dfd07db1203f4651e962f4ebe67fc1cb5996a519283cc8970e2d61"
+          }
+        },
+        "r01-control": {
+          "stateAtCapture": "failed",
+          "mode": "observer",
+          "sha256": null,
+          "installed": {
+            "tachyon-neoforge-3e54a76.jar": "ce7cc3d2a1dfd07db1203f4651e962f4ebe67fc1cb5996a519283cc8970e2d61"
+          }
+        }
+      }
+    }
+  }
+}

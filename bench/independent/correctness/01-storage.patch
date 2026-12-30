@@ -1,0 +1,1444 @@
+diff --git a/bench/correctness/Regression.java b/bench/correctness/Regression.java
+new file mode 100644
+index 0000000..6c8a906
+--- /dev/null
++++ b/bench/correctness/Regression.java
+@@ -0,0 +1,138 @@
++import dev.tachyoncore.engine.chunk.AsyncRegionIoCache;
++import dev.tachyoncore.engine.scheduler.ParallelWaveBarrier;
++import dev.tachyoncore.engine.scheduler.TopologyAwareScheduler;
++import dev.tachyoncore.mc.TachyonAsyncPlayerDataCache;
++import dev.tachyoncore.mc.mixin.*;
++import net.minecraft.world.entity.player.Player;
++import net.minecraft.world.level.ChunkPos;
++import net.minecraft.world.level.chunk.storage.RegionFileStorage;
++import org.spongepowered.asm.mixin.injection.Inject;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
++import java.lang.reflect.*;
++import java.nio.ByteBuffer;
++import java.nio.file.*;
++import java.util.*;
++import java.util.concurrent.*;
++import java.util.concurrent.atomic.*;
++import java.util.concurrent.locks.ReentrantReadWriteLock;
++
++/** Run via check.py. These are method-level fixtures, not a transformed Minecraft world. */
++public final class Regression {
++    static final UUID ID = new UUID(1,2);
++    static void check(String id, boolean ok, Object details) {
++        System.out.println(id+"\t"+(ok?"OK":"FAIL")+"\t"+details);
++    }
++    static Field field(Class<?> type,String name) throws Exception {
++        Field f=type.getDeclaredField(name); f.setAccessible(true); return f;
++    }
++    static Method hook(Class<?> type,String prefix) {
++        Method m=Arrays.stream(type.getDeclaredMethods()).filter(x->x.getName().startsWith("tachyon$"+prefix)).findFirst().orElseThrow();
++        m.setAccessible(true);
++        return m;
++    }
++    static void presence() throws Exception {
++        IOWorkerMixin w=new IOWorkerMixin(){};
++        field(IOWorkerMixin.class,"storage").set(w,new RegionFileStorage());
++        check("absent-region",!w.tachyon$mightRegionHaveSavedChunks(0,0),"initial index, empty fixture directory");
++        Method store=hook(IOWorkerMixin.class,"markRegionPresentOnStore");
++        store.invoke(w,new ChunkPos(0,0),null,null);
++        check("store-over-negative",w.tachyon$mightRegionHaveSavedChunks(0,0),"absent then store HEAD");
++        for(int i=1;i<16384;i++)store.invoke(w,new ChunkPos(i<<5,0),null,null);
++        w.tachyon$mightRegionHaveSavedChunks(-1,0);
++        boolean present=w.tachyon$mightRegionHaveSavedChunks(0,0);
++        check("store-at-capacity",present,"store markers=16384; disk still absent; first queued region visible="+present);
++    }
++
++    static final class RF extends RegionFileMixin {
++        public boolean hasChunk(ChunkPos p){return true;}
++        boolean head(int k,ByteBuffer data) throws Exception {
++            CallbackInfo c=new CallbackInfo();
++            hook(RegionFileMixin.class,"dedup").invoke(this,new ChunkPos(k,0),data,c);
++            return c.cancelled;
++        }
++        void commit(int k,ByteBuffer data) throws Exception {
++            hook(RegionFileMixin.class,"commit").invoke(this,new ChunkPos(k,0),data,new CallbackInfo());
++        }
++    }
++    @SuppressWarnings("unchecked")
++    static void storage() throws Exception {
++        AsyncRegionIoCache c=new AsyncRegionIoCache(1<<20);
++        // Probe the access lock deterministically, without relying on a corrupted list or timeouts.
++        var maps=(LinkedHashMap<Long,Object>[])field(c.getClass(),"maps").get(c);
++        var locks=(ReentrantReadWriteLock[])field(c.getClass(),"locks").get(c);
++        AtomicInteger reads=new AtomicInteger(),unsafe=new AtomicInteger();
++        maps[0]=new LinkedHashMap<>(4,0.75f,true){
++            @Override public Object get(Object key){
++                reads.incrementAndGet();
++                if(!locks[0].isWriteLockedByCurrentThread())unsafe.incrementAndGet();
++                return super.get(key);
++            }
++        };
++        byte[] b={1,2,3};
++        c.putAndCheckChanged(0,0,b); b[1]=9;
++        byte[] out=c.get(0,0);
++        check("snapshot-from-caller",out[1]==2,"caller changed index 1, cache returned "+out[1]);
++        out[1]=7;
++        check("snapshot-to-caller",c.get(0,0)[1]==2,"consumer changed index 1, cache returned "+c.get(0,0)[1]);
++        c.matchesExactCached(0,0,new byte[]{1,2,3},0,3);
++        check("lru-lock",reads.get()>=3 && unsafe.get()==0,"observed gets="+reads+", gets without exclusive lock="+unsafe);
++        RF r=new RF();
++        for(int k=1;k<=2;k++) {
++            ByteBuffer a=ByteBuffer.wrap(new byte[]{11,21});
++            if(r.head(k,a))throw new AssertionError("unexpected first skip");
++            r.commit(k,a);
++            check("identical-commit-"+k,r.head(k,a),"same committed bytes");
++            ByteBuffer replacement=k==1 ? ByteBuffer.allocateDirect(2).putShort((short)1).flip() : ByteBuffer.wrap(new byte[]{72,82});
++            if(r.head(k,replacement))throw new AssertionError("unexpected replacement skip");
++            if(k==1)r.commit(k,replacement); // k=2 models a partial write with no RETURN.
++            boolean skip=r.head(k,a);
++            check(k==1?"direct-buffer-rewrite":"failed-rewrite",!skip,"subsequent old bytes skipped="+skip);
++        }
++    }
++
++    static void invokeSave(String at) throws Exception {
++        Method m=hook(PlayerDataStorageMixin.class,"invalidate");
++        for(var injection:m.getAnnotation(Inject.class).at())if(at.equals(injection.value()))
++            m.invoke(new PlayerDataStorageMixin(){},new Player(ID),new CallbackInfo());
++    }
++    static String consume(){
++        var got=TachyonAsyncPlayerDataCache.consume(ID);
++        return got==null?"fallback":got.isEmpty()?"cancelled-empty":got.get().value();
++    }
++    static void player() throws Exception {
++        Path a=Files.createDirectory(Path.of("world-a")), b=Files.createDirectory(Path.of("world-b"));
++        Files.writeString(a.resolve(ID+".dat"),"A");
++        TachyonAsyncPlayerDataCache.registerPlayerDir(a.toFile());
++        TachyonAsyncPlayerDataCache.prefetch(ID);
++        String valid=consume();
++        check("prefetch-once","A".equals(valid)&&"fallback".equals(consume()),"valid prefetch="+valid);
++        TachyonAsyncPlayerDataCache.prefetch(ID);
++        TachyonAsyncPlayerDataCache.registerPlayerDir(b.toFile());
++        String cross=consume();
++        check("same-uuid-new-world","fallback".equals(cross),"B received="+cross);
++        TachyonAsyncPlayerDataCache.prefetch(ID);
++        Files.writeString(b.resolve(ID+".dat"),"B0");
++        String absent=consume();
++        check("absent-prefetch","fallback".equals(absent),"file created after absent probe: "+absent);
++        invokeSave("HEAD");
++        TachyonAsyncPlayerDataCache.prefetch(ID);
++        Files.writeString(b.resolve(ID+".dat"),"B1");
++        invokeSave("RETURN");
++        String stale=consume();
++        check("save-window","fallback".equals(stale),"prefetch between HEAD and save RETURN: "+stale);
++        TopologyAwareScheduler.hold=true;
++        TachyonAsyncPlayerDataCache.prefetch(ID);
++        TachyonAsyncPlayerDataCache.registerPlayerDir(a.toFile());
++        TopologyAwareScheduler.pending.run();
++        TopologyAwareScheduler.hold=false;
++        String delayed=consume();
++        check("detached-future","fallback".equals(delayed),"A received late read from B: "+delayed);
++        TopologyAwareScheduler.reject=true;
++        boolean thrown=false;
++        try { TachyonAsyncPlayerDataCache.prefetch(ID); } catch(RejectedExecutionException e){thrown=true;}
++        check("executor-rejected",!thrown&&"fallback".equals(consume()),"escaped rejection="+thrown);
++    }
++    public static void main(String[] args) throws Exception {
++        presence(); storage(); player();
++    }
++}
+diff --git a/bench/correctness/check.py b/bench/correctness/check.py
+new file mode 100644
+index 0000000..f07c18e
+--- /dev/null
++++ b/bench/correctness/check.py
+@@ -0,0 +1,131 @@
++"""Replay detached TachyonCore correctness fixtures. No Minecraft server, network, Gradle, or user saves."""
++import argparse
++import hashlib
++import json
++import pathlib
++import shutil
++import subprocess
++import sys
++import tempfile
++
++HERE = pathlib.Path(__file__).resolve().parent
++ROOT = HERE.parents[1]
++CORE = 'core/src/main/java/dev/tachyoncore/engine'
++MC = 'src/main/java/dev/tachyoncore/mc'
++VERSIONS = ['mc1.20.1/common', 'mc1.21.1/common', 'mc1.21.11']
++# These stubs are deliberately minimal. They neither emulate the Mixin transformer nor load Minecraft.
++STUBS = {
++    'org.spongepowered.asm.mixin.Mixin': '@interface Mixin { Class<?> value(); int priority() default 1000; }',
++    'org.spongepowered.asm.mixin.Shadow': '@interface Shadow {}',
++    'org.spongepowered.asm.mixin.Final': '@interface Final {}',
++    'org.spongepowered.asm.mixin.Unique': '@interface Unique {}',
++    'org.spongepowered.asm.mixin.gen.Accessor': '@interface Accessor { String value(); }',
++    'org.spongepowered.asm.mixin.injection.At': '@interface At { String value(); }',
++    'org.spongepowered.asm.mixin.injection.Inject': '@interface Inject { String method(); At[] at(); boolean cancellable() default false; }',
++    'org.spongepowered.asm.mixin.injection.callback.CallbackInfo': 'class CallbackInfo {public boolean cancelled; public void cancel(){cancelled=true;}}',
++    'org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable': 'class CallbackInfoReturnable<T> extends CallbackInfo { public T getReturnValue(){return null;} public void setReturnValue(T value){cancel();}}',
++    'net.minecraft.world.level.ChunkPos': '''record ChunkPos(int x, int z){
++        public int getRegionX(){return x >> 5;} public int getRegionZ(){return z >> 5;}
++        public static long asLong(int x,int z){return (x & 0xffffffffL) | ((long) z << 32);}
++        public long toLong(){return asLong(x,z);}
++    }''',
++    'net.minecraft.world.level.chunk.storage.RegionFile': 'class RegionFile {}',
++    'net.minecraft.world.level.chunk.storage.IOWorker': 'class IOWorker {}',
++    'net.minecraft.world.level.chunk.storage.RegionFileStorage': 'class RegionFileStorage implements dev.tachyoncore.mc.mixin.RegionFileStorageAccessor { public java.nio.file.Path tachyon$getFolder(){return java.nio.file.Path.of("empty-region");}}',
++    'net.minecraft.world.level.storage.PlayerDataStorage': 'class PlayerDataStorage {}',
++    'net.minecraft.world.entity.player.Player': 'record Player(java.util.UUID getUUID){ public void load(net.minecraft.nbt.CompoundTag tag){} }',
++    'net.minecraft.server.players.NameAndId': 'record NameAndId(java.util.UUID id){}',
++    'net.minecraft.nbt.StreamTagVisitor': 'interface StreamTagVisitor {}',
++    'net.minecraft.nbt.CompoundTag': 'record CompoundTag(String value){}',
++    'net.minecraft.nbt.NbtAccounter': 'class NbtAccounter{ public static NbtAccounter unlimitedHeap(){return new NbtAccounter();}}',
++    'net.minecraft.nbt.NbtUtils': 'class NbtUtils{public static int getDataVersion(CompoundTag tag,int i){return i;}}',
++    'net.minecraft.nbt.NbtIo': '''class NbtIo{
++        public static CompoundTag readCompressed(java.nio.file.Path p,NbtAccounter a) throws java.io.IOException {
++            return new CompoundTag(java.nio.file.Files.readString(p));
++        }
++        public static CompoundTag readCompressed(java.io.File f) throws java.io.IOException {return readCompressed(f.toPath(),null);}
++    }''',
++    'com.mojang.datafixers.DataFixer': 'interface DataFixer {}',
++    'net.minecraft.util.datafix.DataFixTypes': 'enum DataFixTypes {PLAYER; public net.minecraft.nbt.CompoundTag updateToCurrentVersion(com.mojang.datafixers.DataFixer fixer, net.minecraft.nbt.CompoundTag tag,int i){return tag;} }',
++    'dev.tachyoncore.engine.scheduler.TopologyAwareScheduler': '''class TopologyAwareScheduler{
++        public static Runnable pending;
++        public static boolean reject, hold;
++        public static TopologyAwareScheduler get(){return new TopologyAwareScheduler();}
++        public void submitBackground(Runnable task){
++            if(reject)throw new java.util.concurrent.RejectedExecutionException();
++            if(hold) pending=task; else task.run();
++        }
++    }''',
++}
++
++def run(argv, cwd=ROOT):
++    p = subprocess.run(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=40)
++    if p.returncode:
++        raise RuntimeError(f"{argv[0]} returned {p.returncode}: {p.stdout.decode(errors='replace')} {p.stderr.decode(errors='replace')}")
++    return p.stdout
++
++def check(version, revision):
++    with tempfile.TemporaryDirectory(prefix="tc-fixture-") as d:
++        workspace = pathlib.Path(d)
++        source_root = workspace / 'src'
++        source_root.mkdir()
++        classes = workspace / 'classes'
++        classes.mkdir()
++        inputs = {}
++        for name, stub in STUBS.items():
++            pkg, typ = name.rsplit('.', 1)
++            prefix = '@java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME) ' if stub.startswith('@interface') else ''
++            (source_root / (typ + '.java')).write_text('package ' + pkg + '; ' + prefix + 'public ' + stub, encoding='utf-8')
++        paths = [f'{CORE}/{cls}.java' for cls in (
++            'chunk/AsyncRegionIoCache','config/TachyonConfig','nativeaccel/NativeBridge','nativeaccel/JavaSuperwordKernel',
++            'nativeaccel/SimdKernel','telemetry/CpsTelemetry','telemetry/TickTelemetry','spatial/DeferredMutationJournal',
++            'scheduler/TachyonWorkerThread','scheduler/ParallelWaveBarrier')]
++        extra = f'{CORE}/chunk/RegionPresenceIndex.java'
++        if revision:
++            if run(['git','ls-tree','--name-only',revision,'--',extra]).strip():
++                paths.append(extra)
++        elif (ROOT/extra).exists():
++            paths.append(extra)
++        paths += [f'{version}/{MC}/{cls}.java' for cls in (
++            'mixin/IOWorkerMixin','mixin/RegionFileStorageAccessor','mixin/RegionFileMixin','TachyonRegionPresenceAccess',
++            'TachyonAsyncPlayerDataCache','mixin/PlayerDataStorageMixin')]
++        for path in paths:
++            data = run(['git','show',f'{revision}:{path}']) if revision else (ROOT/path).read_bytes()
++            (source_root / pathlib.Path(path).name).write_bytes(data)
++            inputs[path] = hashlib.sha256(data).hexdigest()
++        shutil.copyfile(HERE/'Regression.java', source_root/'Regression.java')
++        # Keep deterministic resource caps even on many-core workstations.
++        cap = ['-XX:ActiveProcessorCount=1','-XX:TieredStopAtLevel=1','-Xmx96m']
++        run(['javac', *['-J'+x for x in cap], '--release','17','-encoding','UTF-8','-proc:none','-d','classes',
++             *sorted('src/'+p.name for p in source_root.glob('*.java'))], workspace)
++        raw = run(['java',*cap,'-Dtachyon.disableNative=true','-cp','classes','Regression'],workspace).decode()
++        lines = [line.split('\t',2) for line in raw.splitlines()]
++        if not lines or any(len(row)!=3 or row[1] not in ['OK','FAIL'] for row in lines):
++            raise RuntimeError('Unexpected fixture output: ' + raw)
++        cases = {row[0]:row[1] for row in lines}
++        if len(cases)!=len(lines): raise RuntimeError('Duplicate fixture ID')
++        print(version, revision or 'candidate', sum(s=='OK' for s in cases.values()),'/',len(cases), 'failed:', [k for k,v in cases.items() if v!='OK'])
++        return {'version':version,'revision':revision or 'working_tree','sha256':inputs,'raw':raw,'cases':cases}
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument('--before',help='baseline revision in this local git repo')
++    ap.add_argument('--output',type=pathlib.Path,help='new JSON evidence file')
++    ap.add_argument('--version',choices=VERSIONS)
++    args = ap.parse_args()
++    versions = [args.version] if args.version else VERSIONS
++    revision = run(['git','rev-parse','--verify','--end-of-options',args.before+'^{commit}']).decode().strip() if args.before else None
++    result = {'scope':'Synthetic stubbed loader callbacks and real JVM core source. Not a server, NBT, Mixin injection or timing benchmark.',
++              'jdk':run(['javac','-version']).decode().strip(),'fixture_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [HERE/'Regression.java',pathlib.Path(__file__)]},
++              'baseline':[check(v,revision) for v in versions] if revision else [],
++              'candidate':[check(v,None) for v in versions]}
++    if args.output:
++        with args.output.open('x',encoding='utf-8') as f:
++            json.dump(result,f,indent=2)
++            f.write('\n')
++    if any('FAIL' in d['cases'].values() for d in result['candidate']): return 1
++    if revision and any(b['cases'].keys()!=a['cases'].keys() for b,a in zip(result['baseline'],result['candidate'])): return 2
++    return 0
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/core/src/main/java/dev/tachyoncore/engine/chunk/AsyncRegionIoCache.java b/core/src/main/java/dev/tachyoncore/engine/chunk/AsyncRegionIoCache.java
+index e895b52..6a1b8ae 100644
+--- a/core/src/main/java/dev/tachyoncore/engine/chunk/AsyncRegionIoCache.java
++++ b/core/src/main/java/dev/tachyoncore/engine/chunk/AsyncRegionIoCache.java
+@@ -27,11 +27,13 @@ public final class AsyncRegionIoCache {
+ 
+     private static final class CacheEntry {
+         final int regionId;
++        final Object token;
+         final byte[] payload;
+         final long contentHash;
+ 
+-        CacheEntry(int regionId, byte[] payload, long contentHash) {
++        CacheEntry(int regionId, Object token, byte[] payload, long contentHash) {
+             this.regionId = regionId;
++            this.token = token;
+             this.payload = payload;
+             this.contentHash = contentHash;
+         }
+@@ -78,13 +80,14 @@ public final class AsyncRegionIoCache {
+     public byte[] get(int dimHash, long chunkPosLong) {
+         long key = keyOf(dimHash, chunkPosLong);
+         int stripe = ((int) (key ^ (key >>> 32))) & STRIPE_MASK;
+-        ReentrantReadWriteLock.ReadLock rl = locks[stripe].readLock();
++        // Access-order LinkedHashMap.get mutates the LRU chain.
++        ReentrantReadWriteLock.WriteLock rl = locks[stripe].writeLock();
+         rl.lock();
+         try {
+             CacheEntry e = maps[stripe].get(key);
+-            if (e != null && e.regionId == dimHash) {
++            if (e != null && e.regionId == dimHash && e.token == null) {
+                 hits.incrementAndGet();
+-                return e.payload;
++                return e.payload.clone();
+             }
+             misses.incrementAndGet();
+             return null;
+@@ -98,18 +101,25 @@ public final class AsyncRegionIoCache {
+      * exact length, AND byte-for-byte Arrays.equals) is already on disk for this chunk.
+      */
+     public boolean matchesExactCached(int regionId, long chunkPosLong, byte[] buf, int offset, int len) {
+-        if (buf == null || len <= 0 || offset < 0 || offset + len > buf.length) {
++        return matchesExactCached(regionId, null, chunkPosLong, buf, offset, len);
++    }
++
++    /** File instances supply a unique, fieldless token. A hash collision may evict, never deduplicate. */
++    public boolean matchesExactCached(int regionId, Object token, long chunkPosLong, byte[] buf, int offset, int len) {
++        if (buf == null || len <= 0 || offset < 0 || offset > buf.length - len) {
+             return false;
+         }
+         long hash = SimdKernel.fastHash64(buf, offset, len, HASH_SEED);
+         long key = keyOf(regionId, chunkPosLong);
+         int stripe = ((int) (key ^ (key >>> 32))) & STRIPE_MASK;
+-        ReentrantReadWriteLock.ReadLock rl = locks[stripe].readLock();
++        // Access-order LinkedHashMap.get mutates the LRU chain.
++        ReentrantReadWriteLock.WriteLock rl = locks[stripe].writeLock();
+         rl.lock();
+         try {
+             CacheEntry prev = maps[stripe].get(key);
+             if (prev != null
+                 && prev.regionId == regionId
++                && prev.token == token
+                 && prev.contentHash == hash
+                 && prev.payload.length == len
+                 && Arrays.equals(prev.payload, 0, len, buf, offset, offset + len)) {
+@@ -128,7 +138,12 @@ public final class AsyncRegionIoCache {
+      * Crash-consistent commit hook: stores a clean copy ONLY after RegionFile.write succeeds on disk.
+      */
+     public void storeCommitted(int regionId, long chunkPosLong, byte[] buf, int offset, int len) {
+-        if (buf == null || len <= 0 || offset < 0 || offset + len > buf.length) {
++        storeCommitted(regionId, null, chunkPosLong, buf, offset, len);
++    }
++
++    /** File instances supply a unique, fieldless token. A hash collision may evict, never deduplicate. */
++    public void storeCommitted(int regionId, Object token, long chunkPosLong, byte[] buf, int offset, int len) {
++        if (buf == null || len <= 0 || offset < 0 || offset > buf.length - len) {
+             return;
+         }
+         byte[] copy = Arrays.copyOfRange(buf, offset, offset + len);
+@@ -140,7 +155,7 @@ public final class AsyncRegionIoCache {
+         wl.lock();
+         try {
+             LinkedHashMap<Long, CacheEntry> map = maps[stripe];
+-            CacheEntry prev = map.put(key, new CacheEntry(regionId, copy, hash));
++            CacheEntry prev = map.put(key, new CacheEntry(regionId, token, copy, hash));
+             if (prev != null) {
+                 stripeBytes[stripe] -= prev.payload.length;
+                 totalBytes.addAndGet(-prev.payload.length);
+@@ -172,6 +187,7 @@ public final class AsyncRegionIoCache {
+             CacheEntry prev = map.get(key);
+             if (prev != null
+                 && prev.regionId == dimHash
++                && prev.token == null
+                 && prev.contentHash == hash
+                 && prev.payload.length == payload.length
+                 && Arrays.equals(prev.payload, payload)) {
+@@ -182,7 +198,7 @@ public final class AsyncRegionIoCache {
+                 stripeBytes[stripe] -= prev.payload.length;
+                 totalBytes.addAndGet(-prev.payload.length);
+             }
+-            map.put(key, new CacheEntry(dimHash, payload, hash));
++            map.put(key, new CacheEntry(dimHash, null, payload.clone(), hash));
+             stripeBytes[stripe] += payload.length;
+             totalBytes.addAndGet(payload.length);
+             evictIfOverBudget(stripe, map);
+diff --git a/core/src/main/java/dev/tachyoncore/engine/chunk/RegionPresenceIndex.java b/core/src/main/java/dev/tachyoncore/engine/chunk/RegionPresenceIndex.java
+new file mode 100644
+index 0000000..8004875
+--- /dev/null
++++ b/core/src/main/java/dev/tachyoncore/engine/chunk/RegionPresenceIndex.java
+@@ -0,0 +1,42 @@
++package dev.tachyoncore.engine.chunk;
++
++import java.util.concurrent.ConcurrentHashMap;
++
++/**
++ * A negative lookup is only a hint. Every queued store takes precedence over
++ * missing-file observations, even at capacity and before the first file write.
++ * The fast path is lock-free; insertion and permanent saturation are serialized.
++ */
++public final class RegionPresenceIndex {
++    private final ConcurrentHashMap<Long, Boolean> entries = new ConcurrentHashMap<>();
++    private final int capacity;
++    private volatile boolean saturated;
++
++    public RegionPresenceIndex(int capacity) {
++        if (capacity < 1) throw new IllegalArgumentException("capacity");
++        this.capacity = capacity;
++    }
++
++    /** null asks the caller to probe outside the lock. true means use vanilla. */
++    public Boolean lookup(long key) {
++        return saturated ? Boolean.TRUE : entries.get(key);
++    }
++
++    public synchronized boolean observe(long key, boolean possiblyPresent) {
++        if (saturated) return true;
++        Boolean known = entries.get(key);
++        if (known == null && entries.size() >= capacity) {
++            // Never forget a pending store while still trusting negative answers.
++            // Fall back for this IOWorker; the next world gets a fresh index.
++            saturated = true;
++            entries.clear();
++            return true;
++        }
++        if (possiblyPresent || known == null) entries.put(key, possiblyPresent);
++        return possiblyPresent || Boolean.TRUE.equals(known);
++    }
++
++    public void markStore(long key) {
++        if (!Boolean.TRUE.equals(lookup(key))) observe(key, true);
++    }
++}
+diff --git a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
+index 2656069..7389417 100644
+--- a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
++++ b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
+@@ -8,6 +8,7 @@ import java.util.UUID;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.TimeUnit;
++import java.util.concurrent.RejectedExecutionException;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.nbt.NbtIo;
+ 
+@@ -36,12 +37,26 @@ public final class TachyonAsyncPlayerDataCache {
+ 
+     private TachyonAsyncPlayerDataCache() {}
+ 
+-    public static void registerPlayerDir(File playerDir) {
+-        if (playerDir != null) {
++    // The cache belongs to one active PlayerDataStorage. Detached reads finish
++    // against their own futures only; they cannot republish into a new world.
++    public static synchronized void registerPlayerDir(File playerDir) {
++        if (playerDir != null && !playerDir.equals(activePlayerDir)) {
++            clearForServerStop();
+             activePlayerDir = playerDir;
+         }
+     }
+ 
++    public static synchronized void clearForServerStop() {
++        activePlayerDir = null;
++        CACHE.clear();
++        lastLoginPacerEpoch = -1L;
++        loginsThisTick = 0;
++    }
++
++    public static File getActivePlayerDir() {
++        return activePlayerDir;
++    }
++
+     public static void prefetch(UUID uuid) {
+         File dir = activePlayerDir;
+         if (dir != null) {
+@@ -49,48 +64,51 @@ public final class TachyonAsyncPlayerDataCache {
+         }
+     }
+ 
+-    public static void prefetch(File playerDir, UUID uuid) {
+-        if (playerDir == null || uuid == null) {
++    public static synchronized void prefetch(File playerDir, UUID uuid) {
++        if (playerDir == null || !playerDir.equals(activePlayerDir) || uuid == null) {
+             return;
+         }
+         if (CACHE.size() >= MAX_CACHED_ENTRIES) {
+             evictExpired();
+         }
+-        CACHE.computeIfAbsent(uuid, id -> {
+-            CompletableFuture<Optional<CompoundTag>> future = new CompletableFuture<>();
+-            TopologyAwareScheduler.get().submitBackground(() -> {
+-                try {
+-                    File file = new File(playerDir, id.toString() + ".dat");
+-                    if (file.exists() && file.isFile()) {
+-                        CompoundTag tag = NbtIo.readCompressed(file);
+-                        future.complete(Optional.of(tag));
+-                    } else {
+-                        future.complete(Optional.empty());
++        try {
++            CACHE.computeIfAbsent(uuid, id -> {
++                CompletableFuture<Optional<CompoundTag>> future = new CompletableFuture<>();
++                TopologyAwareScheduler.get().submitBackground(() -> {
++                    try {
++                        File file = new File(playerDir, id.toString() + ".dat");
++                        if (file.exists() && file.isFile()) {
++                            CompoundTag tag = NbtIo.readCompressed(file);
++                            future.complete(Optional.of(tag));
++                        } else {
++                            future.complete(Optional.empty());
++                        }
++                    } catch (Exception t) {
++                        future.completeExceptionally(t);
+                     }
+-                } catch (Throwable t) {
+-                    future.completeExceptionally(t);
+-                }
++                });
++                return new Entry(future, System.nanoTime());
+             });
+-            return new Entry(future, System.nanoTime());
+-        });
++        } catch (RejectedExecutionException unavailable) {
++            // A stopped executor is an ordinary cache miss. Vanilla stays authoritative.
++        }
+     }
+ 
+     public static Optional<CompoundTag> consume(UUID uuid) {
+-        if (uuid == null) {
+-            return null;
+-        }
++        return consume(activePlayerDir, uuid);
++    }
++
++    public static synchronized Optional<CompoundTag> consume(File playerDir, UUID uuid) {
++        if (playerDir == null || !playerDir.equals(activePlayerDir) || uuid == null) return null;
+         Entry entry = CACHE.remove(uuid);
+-        if (entry == null) {
+-            return null;
+-        }
+-        if (System.nanoTime() - entry.createdNanos > ENTRY_TTL_NANOS) {
+-            return null;
+-        }
++        if (entry == null || System.nanoTime() - entry.createdNanos > ENTRY_TTL_NANOS) return null;
+         try {
+-            Optional<CompoundTag> result = entry.future.get(50L, TimeUnit.MILLISECONDS);
++            // Never block the server thread or treat a negative prefetch as authoritative.
++            Optional<CompoundTag> result = entry.future.getNow(null);
++            if (result == null || result.isEmpty()) return null;
+             TickTelemetry.get().recordAsyncPlayerDataHit();
+             return result;
+-        } catch (Throwable ignored) {
++        } catch (java.util.concurrent.CompletionException | java.util.concurrent.CancellationException ignored) {
+             return null;
+         }
+     }
+@@ -103,13 +121,13 @@ public final class TachyonAsyncPlayerDataCache {
+         return entry != null && !entry.future.isDone();
+     }
+ 
+-    public static void invalidate(UUID uuid) {
++    public static synchronized void invalidate(UUID uuid) {
+         if (uuid != null) {
+             CACHE.remove(uuid);
+         }
+     }
+ 
+-    public static boolean tryAcquireLoginSlot(long tickEpoch, int maxPerTick) {
++    public static synchronized boolean tryAcquireLoginSlot(long tickEpoch, int maxPerTick) {
+         if (tickEpoch != lastLoginPacerEpoch) {
+             lastLoginPacerEpoch = tickEpoch;
+             loginsThisTick = 0;
+diff --git a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
+index de39c25..637fd1b 100644
+--- a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
++++ b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
+@@ -1,5 +1,6 @@
+ package dev.tachyoncore.mc.mixin;
+ 
++import dev.tachyoncore.engine.chunk.RegionPresenceIndex;
+ import dev.tachyoncore.engine.config.TachyonConfig;
+ import dev.tachyoncore.mc.TachyonRegionPresenceAccess;
+ import java.nio.file.Files;
+@@ -7,7 +8,6 @@ import java.nio.file.Path;
+ import java.util.BitSet;
+ import java.util.Optional;
+ import java.util.concurrent.CompletableFuture;
+-import java.util.concurrent.ConcurrentHashMap;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.nbt.StreamTagVisitor;
+ import net.minecraft.world.level.ChunkPos;
+@@ -42,12 +42,12 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+     private static final int MAX_REGION_PRESENCE_CACHE = 16_384;
+ 
+     @Unique
+-    private final ConcurrentHashMap<Long, Boolean> tachyon$regionPresence = new ConcurrentHashMap<>();
++    private final RegionPresenceIndex tachyon$regionPresence = new RegionPresenceIndex(MAX_REGION_PRESENCE_CACHE);
+ 
+     @Override
+     public boolean tachyon$mightRegionHaveSavedChunks(int regionX, int regionZ) {
+         long key = ChunkPos.asLong(regionX, regionZ);
+-        Boolean cached = this.tachyon$regionPresence.get(key);
++        Boolean cached = this.tachyon$regionPresence.lookup(key);
+         if (cached != null) {
+             return cached.booleanValue();
+         }
+@@ -59,12 +59,9 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+         if (folder == null) {
+             return true;
+         }
+-        boolean exists = Files.exists(folder.resolve("r." + regionX + "." + regionZ + ".mca"));
+-        if (this.tachyon$regionPresence.size() >= MAX_REGION_PRESENCE_CACHE) {
+-            this.tachyon$regionPresence.clear();
+-        }
+-        Boolean prev = this.tachyon$regionPresence.putIfAbsent(key, Boolean.valueOf(exists));
+-        return prev != null ? prev.booleanValue() : exists;
++        // An indeterminate stat (e.g., permission failure) must use vanilla I/O.
++        boolean possiblyPresent = !Files.notExists(folder.resolve("r." + regionX + "." + regionZ + ".mca"));
++        return this.tachyon$regionPresence.observe(key, possiblyPresent);
+     }
+ 
+     @Inject(
+@@ -77,10 +74,7 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+         CallbackInfoReturnable<CompletableFuture<Void>> cir
+     ) {
+         if (pos != null) {
+-            this.tachyon$regionPresence.put(
+-                ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()),
+-                Boolean.TRUE
+-            );
++            this.tachyon$regionPresence.markStore(ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()));
+         }
+     }
+ 
+diff --git a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
+index fea18dc..004ccca 100644
+--- a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
++++ b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
+@@ -5,6 +5,7 @@ import dev.tachyoncore.engine.compat.EcosystemCompatController;
+ import dev.tachyoncore.engine.memory.AdaptiveGcAdvisor;
+ import dev.tachyoncore.engine.scheduler.TopologyAwareScheduler;
+ import dev.tachyoncore.engine.telemetry.TickTelemetry;
++import dev.tachyoncore.mc.TachyonAsyncPlayerDataCache;
+ import dev.tachyoncore.mc.TachyonSelfTestHarness;
+ import dev.tachyoncore.mc.TachyonSharedChunkPacketCache;
+ import java.util.function.BooleanSupplier;
+@@ -45,6 +46,7 @@ public abstract class MinecraftServerMixin {
+     @Inject(method = "stopServer", at = @At("RETURN"))
+     private void tachyon$clearCachesOnServerStop(CallbackInfo ci) {
+         // BL-17: Drop cached chunk packets and worker L1 LevelChunk refs so unloaded worlds GC cleanly!
++        TachyonAsyncPlayerDataCache.clearForServerStop();
+         TachyonSharedChunkPacketCache.invalidateAll();
+         if (!EcosystemCompatController.get().isBenchmarkObserverOnly()) {
+             TopologyAwareScheduler.get().clearAllWorkerCaches();
+diff --git a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
+index 7e19bff..b0fc9a3 100644
+--- a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
++++ b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
+@@ -28,7 +28,8 @@ public abstract class PlayerDataStorageMixin {
+         TachyonAsyncPlayerDataCache.registerPlayerDir(this.playerDir);
+     }
+ 
+-    @Inject(method = "save", at = @At("HEAD"))
++    // Invalidate reads started before the save AND reads racing its file replacement.
++    @Inject(method = "save", at = {@At("HEAD"), @At("RETURN")})
+     private void tachyon$invalidateOnSave(Player player, CallbackInfo ci) {
+         if (player != null) {
+             TachyonAsyncPlayerDataCache.invalidate(player.getUUID());
+@@ -43,7 +44,7 @@ public abstract class PlayerDataStorageMixin {
+         if (!TachyonConfig.get().asyncPlayerDataPrefetchEnabled || player == null) {
+             return;
+         }
+-        Optional<CompoundTag> prefetched = TachyonAsyncPlayerDataCache.consume(player.getUUID());
++        Optional<CompoundTag> prefetched = TachyonAsyncPlayerDataCache.consume(this.playerDir, player.getUUID());
+         if (prefetched == null) {
+             return;
+         }
+diff --git a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
+index 63f32cb..8099f4c 100644
+--- a/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
++++ b/mc1.20.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
+@@ -20,6 +20,9 @@ public abstract class RegionFileMixin {
+     @Shadow
+     public abstract boolean hasChunk(ChunkPos pos);
+ 
++    @Unique
++    private final Object tachyon$regionToken = new Object();
++
+     @Unique
+     private boolean tachyon$shouldCacheAfterWrite;
+ 
+@@ -32,22 +35,27 @@ public abstract class RegionFileMixin {
+     @Inject(method = "write", at = @At("HEAD"), cancellable = true)
+     private void tachyon$dedupUnchangedRegionWriteHead(ChunkPos pos, ByteBuffer data, CallbackInfo ci) {
+         this.tachyon$shouldCacheAfterWrite = false;
+-        if (pos == null || data == null || !data.hasArray()) {
++        if (pos == null) return;
++        int regId = System.identityHashCode(this);
++        if (data == null || !data.hasArray()) {
++            AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+             return;
+         }
+         int off = data.arrayOffset() + data.position();
+         int len = data.remaining();
+         if (len <= 0) {
++            AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+             return;
+         }
+-        int regId = System.identityHashCode(this);
+         if (TachyonConfig.get().regionWriteDedupEnabled
+             && this.hasChunk(pos)
+-            && AsyncRegionIoCache.get().matchesExactCached(regId, pos.toLong(), data.array(), off, len)) {
++            && AsyncRegionIoCache.get().matchesExactCached(regId, this.tachyon$regionToken, pos.toLong(), data.array(), off, len)) {
+             CpsTelemetry.get().recordRegionWriteSkipped(len);
+             ci.cancel();
+             return;
+         }
++        // Do not trust an old snapshot after a failed or partially completed rewrite.
++        AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+         this.tachyon$writeOffset = off;
+         this.tachyon$writeLen = len;
+         this.tachyon$shouldCacheAfterWrite = true;
+@@ -60,13 +68,16 @@ public abstract class RegionFileMixin {
+         }
+         this.tachyon$shouldCacheAfterWrite = false;
+         if (pos != null && data != null && data.hasArray() && this.tachyon$writeLen > 0) {
+-            AsyncRegionIoCache.get().storeCommitted(
+-                System.identityHashCode(this),
+-                pos.toLong(),
+-                data.array(),
+-                this.tachyon$writeOffset,
+-                this.tachyon$writeLen
+-            );
++            if (TachyonConfig.get().regionWriteDedupEnabled) {
++                AsyncRegionIoCache.get().storeCommitted(
++                    System.identityHashCode(this),
++                    this.tachyon$regionToken,
++                    pos.toLong(),
++                    data.array(),
++                    this.tachyon$writeOffset,
++                    this.tachyon$writeLen
++                );
++            }
+             CpsTelemetry.get().recordRegionBytesWritten(this.tachyon$writeLen);
+         }
+     }
+diff --git a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
+index db76e10..6cdfad1 100644
+--- a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
++++ b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
+@@ -8,6 +8,7 @@ import java.util.UUID;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.TimeUnit;
++import java.util.concurrent.RejectedExecutionException;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.nbt.NbtAccounter;
+ import net.minecraft.nbt.NbtIo;
+@@ -34,12 +35,22 @@ public final class TachyonAsyncPlayerDataCache {
+ 
+     private TachyonAsyncPlayerDataCache() {}
+ 
+-    public static void registerPlayerDir(File playerDir) {
+-        if (playerDir != null) {
++    // The cache belongs to one active PlayerDataStorage. Detached reads finish
++    // against their own futures only; they cannot republish into a new world.
++    public static synchronized void registerPlayerDir(File playerDir) {
++        if (playerDir != null && !playerDir.equals(activePlayerDir)) {
++            clearForServerStop();
+             activePlayerDir = playerDir;
+         }
+     }
+ 
++    public static synchronized void clearForServerStop() {
++        activePlayerDir = null;
++        CACHE.clear();
++        lastLoginPacerEpoch = -1L;
++        loginsThisTick = 0;
++    }
++
+     public static File getActivePlayerDir() {
+         return activePlayerDir;
+     }
+@@ -51,30 +62,34 @@ public final class TachyonAsyncPlayerDataCache {
+         }
+     }
+ 
+-    public static void prefetch(File playerDir, UUID uuid) {
+-        if (playerDir == null || uuid == null) {
++    public static synchronized void prefetch(File playerDir, UUID uuid) {
++        if (playerDir == null || !playerDir.equals(activePlayerDir) || uuid == null) {
+             return;
+         }
+         if (CACHE.size() >= MAX_CACHED_ENTRIES) {
+             evictExpired();
+         }
+-        CACHE.computeIfAbsent(uuid, id -> {
+-            CompletableFuture<Optional<CompoundTag>> future = new CompletableFuture<>();
+-            TopologyAwareScheduler.get().submitBackground(() -> {
+-                try {
+-                    File file = new File(playerDir, id.toString() + ".dat");
+-                    if (file.exists() && file.isFile()) {
+-                        CompoundTag tag = NbtIo.readCompressed(file.toPath(), NbtAccounter.unlimitedHeap());
+-                        future.complete(Optional.of(tag));
+-                    } else {
+-                        future.complete(Optional.empty());
++        try {
++            CACHE.computeIfAbsent(uuid, id -> {
++                CompletableFuture<Optional<CompoundTag>> future = new CompletableFuture<>();
++                TopologyAwareScheduler.get().submitBackground(() -> {
++                    try {
++                        File file = new File(playerDir, id.toString() + ".dat");
++                        if (file.exists() && file.isFile()) {
++                            CompoundTag tag = NbtIo.readCompressed(file.toPath(), NbtAccounter.unlimitedHeap());
++                            future.complete(Optional.of(tag));
++                        } else {
++                            future.complete(Optional.empty());
++                        }
++                    } catch (Exception t) {
++                        future.completeExceptionally(t);
+                     }
+-                } catch (Throwable t) {
+-                    future.completeExceptionally(t);
+-                }
++                });
++                return new Entry(future, System.nanoTime());
+             });
+-            return new Entry(future, System.nanoTime());
+-        });
++        } catch (RejectedExecutionException unavailable) {
++            // A stopped executor is an ordinary cache miss. Vanilla stays authoritative.
++        }
+     }
+ 
+     /**
+@@ -82,21 +97,20 @@ public final class TachyonAsyncPlayerDataCache {
+      * so vanilla PlayerDataStorage executes its standard disk + .dat_old fallback untouched.
+      */
+     public static Optional<CompoundTag> consume(UUID uuid) {
+-        if (uuid == null) {
+-            return null;
+-        }
++        return consume(activePlayerDir, uuid);
++    }
++
++    public static synchronized Optional<CompoundTag> consume(File playerDir, UUID uuid) {
++        if (playerDir == null || !playerDir.equals(activePlayerDir) || uuid == null) return null;
+         Entry entry = CACHE.remove(uuid);
+-        if (entry == null) {
+-            return null;
+-        }
+-        if (System.nanoTime() - entry.createdNanos() > ENTRY_TTL_NANOS) {
+-            return null;
+-        }
++        if (entry == null || System.nanoTime() - entry.createdNanos() > ENTRY_TTL_NANOS) return null;
+         try {
+-            Optional<CompoundTag> result = entry.future().get(50L, TimeUnit.MILLISECONDS);
++            // Never block the server thread or treat a negative prefetch as authoritative.
++            Optional<CompoundTag> result = entry.future().getNow(null);
++            if (result == null || result.isEmpty()) return null;
+             TickTelemetry.get().recordAsyncPlayerDataHit();
+             return result;
+-        } catch (Throwable ignored) {
++        } catch (java.util.concurrent.CompletionException | java.util.concurrent.CancellationException ignored) {
+             return null;
+         }
+     }
+@@ -109,13 +123,13 @@ public final class TachyonAsyncPlayerDataCache {
+         return entry != null && !entry.future().isDone();
+     }
+ 
+-    public static void invalidate(UUID uuid) {
++    public static synchronized void invalidate(UUID uuid) {
+         if (uuid != null) {
+             CACHE.remove(uuid);
+         }
+     }
+ 
+-    public static boolean tryAcquireLoginSlot(long tickEpoch, int maxPerTick) {
++    public static synchronized boolean tryAcquireLoginSlot(long tickEpoch, int maxPerTick) {
+         if (tickEpoch != lastLoginPacerEpoch) {
+             lastLoginPacerEpoch = tickEpoch;
+             loginsThisTick = 0;
+diff --git a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
+index cb6cc6c..107ccf8 100644
+--- a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
++++ b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
+@@ -1,5 +1,6 @@
+ package dev.tachyoncore.mc.mixin;
+ 
++import dev.tachyoncore.engine.chunk.RegionPresenceIndex;
+ import dev.tachyoncore.engine.config.TachyonConfig;
+ import dev.tachyoncore.mc.TachyonRegionPresenceAccess;
+ import java.nio.file.Files;
+@@ -7,7 +8,6 @@ import java.nio.file.Path;
+ import java.util.BitSet;
+ import java.util.Optional;
+ import java.util.concurrent.CompletableFuture;
+-import java.util.concurrent.ConcurrentHashMap;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.nbt.StreamTagVisitor;
+ import net.minecraft.world.level.ChunkPos;
+@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+  * Eliminates 1,024-iteration synchronous {@code scanChunk().join()} mailbox ping-pongs per
+  * ungenerated region in {@code createOldDataForRegion} AND empty-region {@code loadAsync} hops
+  * without ever creating empty 8 KB {@code .mca} files on read. Any {@code store()} call marks
+- * the region present BEFORE queuing writes (race-free via {@code put(TRUE)} vs {@code putIfAbsent}).
++ * the region present BEFORE queuing writes (positive observations dominate stale disk probes).
+  */
+ @Mixin(value = IOWorker.class, priority = 900)
+ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+@@ -46,12 +46,12 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+     private static final int MAX_REGION_PRESENCE_CACHE = 16_384;
+ 
+     @Unique
+-    private final ConcurrentHashMap<Long, Boolean> tachyon$regionPresence = new ConcurrentHashMap<>();
++    private final RegionPresenceIndex tachyon$regionPresence = new RegionPresenceIndex(MAX_REGION_PRESENCE_CACHE);
+ 
+     @Override
+     public boolean tachyon$mightRegionHaveSavedChunks(int regionX, int regionZ) {
+         long key = ChunkPos.asLong(regionX, regionZ);
+-        Boolean cached = this.tachyon$regionPresence.get(key);
++        Boolean cached = this.tachyon$regionPresence.lookup(key);
+         if (cached != null) {
+             return cached.booleanValue();
+         }
+@@ -63,13 +63,9 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+         if (folder == null) {
+             return true;
+         }
+-        boolean exists = Files.exists(folder.resolve("r." + regionX + "." + regionZ + ".mca"));
+-        // BL-17: Cap cache size across 72h exploration sessions without ever discarding TRUE entries dangerously.
+-        if (this.tachyon$regionPresence.size() >= MAX_REGION_PRESENCE_CACHE) {
+-            this.tachyon$regionPresence.clear();
+-        }
+-        Boolean prev = this.tachyon$regionPresence.putIfAbsent(key, Boolean.valueOf(exists));
+-        return prev != null ? prev.booleanValue() : exists;
++        // An indeterminate stat (e.g., permission failure) must use vanilla I/O.
++        boolean possiblyPresent = !Files.notExists(folder.resolve("r." + regionX + "." + regionZ + ".mca"));
++        return this.tachyon$regionPresence.observe(key, possiblyPresent);
+     }
+ 
+     @Inject(
+@@ -82,10 +78,7 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+         CallbackInfoReturnable<CompletableFuture<Void>> cir
+     ) {
+         if (pos != null) {
+-            this.tachyon$regionPresence.put(
+-                ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()),
+-                Boolean.TRUE
+-            );
++            this.tachyon$regionPresence.markStore(ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()));
+         }
+     }
+ 
+diff --git a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
+index fea18dc..004ccca 100644
+--- a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
++++ b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
+@@ -5,6 +5,7 @@ import dev.tachyoncore.engine.compat.EcosystemCompatController;
+ import dev.tachyoncore.engine.memory.AdaptiveGcAdvisor;
+ import dev.tachyoncore.engine.scheduler.TopologyAwareScheduler;
+ import dev.tachyoncore.engine.telemetry.TickTelemetry;
++import dev.tachyoncore.mc.TachyonAsyncPlayerDataCache;
+ import dev.tachyoncore.mc.TachyonSelfTestHarness;
+ import dev.tachyoncore.mc.TachyonSharedChunkPacketCache;
+ import java.util.function.BooleanSupplier;
+@@ -45,6 +46,7 @@ public abstract class MinecraftServerMixin {
+     @Inject(method = "stopServer", at = @At("RETURN"))
+     private void tachyon$clearCachesOnServerStop(CallbackInfo ci) {
+         // BL-17: Drop cached chunk packets and worker L1 LevelChunk refs so unloaded worlds GC cleanly!
++        TachyonAsyncPlayerDataCache.clearForServerStop();
+         TachyonSharedChunkPacketCache.invalidateAll();
+         if (!EcosystemCompatController.get().isBenchmarkObserverOnly()) {
+             TopologyAwareScheduler.get().clearAllWorkerCaches();
+diff --git a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
+index c259df9..872aec9 100644
+--- a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
++++ b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
+@@ -28,7 +28,8 @@ public abstract class PlayerDataStorageMixin {
+         TachyonAsyncPlayerDataCache.registerPlayerDir(this.playerDir);
+     }
+ 
+-    @Inject(method = "save", at = @At("HEAD"))
++    // Invalidate reads started before the save AND reads racing its file replacement.
++    @Inject(method = "save", at = {@At("HEAD"), @At("RETURN")})
+     private void tachyon$invalidateOnSave(Player player, CallbackInfo ci) {
+         if (player != null) {
+             TachyonAsyncPlayerDataCache.invalidate(player.getUUID());
+@@ -48,7 +49,7 @@ public abstract class PlayerDataStorageMixin {
+         if (!TachyonConfig.get().asyncPlayerDataPrefetchEnabled || player == null || !".dat".equals(suffix)) {
+             return;
+         }
+-        Optional<CompoundTag> prefetched = TachyonAsyncPlayerDataCache.consume(player.getUUID());
++        Optional<CompoundTag> prefetched = TachyonAsyncPlayerDataCache.consume(this.playerDir, player.getUUID());
+         if (prefetched != null) {
+             cir.setReturnValue(prefetched);
+         }
+diff --git a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
+index 20793a3..272b2d9 100644
+--- a/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
++++ b/mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
+@@ -26,6 +26,9 @@ public abstract class RegionFileMixin {
+     @Shadow
+     public abstract boolean hasChunk(ChunkPos pos);
+ 
++    @Unique
++    private final Object tachyon$regionToken = new Object();
++
+     @Unique
+     private boolean tachyon$shouldCacheAfterWrite;
+ 
+@@ -38,22 +41,27 @@ public abstract class RegionFileMixin {
+     @Inject(method = "write", at = @At("HEAD"), cancellable = true)
+     private void tachyon$dedupUnchangedRegionWriteHead(ChunkPos pos, ByteBuffer data, CallbackInfo ci) {
+         this.tachyon$shouldCacheAfterWrite = false;
+-        if (pos == null || data == null || !data.hasArray()) {
++        if (pos == null) return;
++        int regId = System.identityHashCode(this);
++        if (data == null || !data.hasArray()) {
++            AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+             return;
+         }
+         int off = data.arrayOffset() + data.position();
+         int len = data.remaining();
+         if (len <= 0) {
++            AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+             return;
+         }
+-        int regId = System.identityHashCode(this);
+         if (TachyonConfig.get().regionWriteDedupEnabled
+             && this.hasChunk(pos)
+-            && AsyncRegionIoCache.get().matchesExactCached(regId, pos.toLong(), data.array(), off, len)) {
++            && AsyncRegionIoCache.get().matchesExactCached(regId, this.tachyon$regionToken, pos.toLong(), data.array(), off, len)) {
+             CpsTelemetry.get().recordRegionWriteSkipped(len);
+             ci.cancel();
+             return;
+         }
++        // Do not trust an old snapshot after a failed or partially completed rewrite.
++        AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+         this.tachyon$writeOffset = off;
+         this.tachyon$writeLen = len;
+         this.tachyon$shouldCacheAfterWrite = true;
+@@ -66,13 +74,16 @@ public abstract class RegionFileMixin {
+         }
+         this.tachyon$shouldCacheAfterWrite = false;
+         if (pos != null && data != null && data.hasArray() && this.tachyon$writeLen > 0) {
+-            AsyncRegionIoCache.get().storeCommitted(
+-                System.identityHashCode(this),
+-                pos.toLong(),
+-                data.array(),
+-                this.tachyon$writeOffset,
+-                this.tachyon$writeLen
+-            );
++            if (TachyonConfig.get().regionWriteDedupEnabled) {
++                AsyncRegionIoCache.get().storeCommitted(
++                    System.identityHashCode(this),
++                    this.tachyon$regionToken,
++                    pos.toLong(),
++                    data.array(),
++                    this.tachyon$writeOffset,
++                    this.tachyon$writeLen
++                );
++            }
+             CpsTelemetry.get().recordRegionBytesWritten(this.tachyon$writeLen);
+         }
+     }
+diff --git a/mc1.21.11/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java b/mc1.21.11/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
+index db76e10..6cdfad1 100644
+--- a/mc1.21.11/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
++++ b/mc1.21.11/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java
+@@ -8,6 +8,7 @@ import java.util.UUID;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.TimeUnit;
++import java.util.concurrent.RejectedExecutionException;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.nbt.NbtAccounter;
+ import net.minecraft.nbt.NbtIo;
+@@ -34,12 +35,22 @@ public final class TachyonAsyncPlayerDataCache {
+ 
+     private TachyonAsyncPlayerDataCache() {}
+ 
+-    public static void registerPlayerDir(File playerDir) {
+-        if (playerDir != null) {
++    // The cache belongs to one active PlayerDataStorage. Detached reads finish
++    // against their own futures only; they cannot republish into a new world.
++    public static synchronized void registerPlayerDir(File playerDir) {
++        if (playerDir != null && !playerDir.equals(activePlayerDir)) {
++            clearForServerStop();
+             activePlayerDir = playerDir;
+         }
+     }
+ 
++    public static synchronized void clearForServerStop() {
++        activePlayerDir = null;
++        CACHE.clear();
++        lastLoginPacerEpoch = -1L;
++        loginsThisTick = 0;
++    }
++
+     public static File getActivePlayerDir() {
+         return activePlayerDir;
+     }
+@@ -51,30 +62,34 @@ public final class TachyonAsyncPlayerDataCache {
+         }
+     }
+ 
+-    public static void prefetch(File playerDir, UUID uuid) {
+-        if (playerDir == null || uuid == null) {
++    public static synchronized void prefetch(File playerDir, UUID uuid) {
++        if (playerDir == null || !playerDir.equals(activePlayerDir) || uuid == null) {
+             return;
+         }
+         if (CACHE.size() >= MAX_CACHED_ENTRIES) {
+             evictExpired();
+         }
+-        CACHE.computeIfAbsent(uuid, id -> {
+-            CompletableFuture<Optional<CompoundTag>> future = new CompletableFuture<>();
+-            TopologyAwareScheduler.get().submitBackground(() -> {
+-                try {
+-                    File file = new File(playerDir, id.toString() + ".dat");
+-                    if (file.exists() && file.isFile()) {
+-                        CompoundTag tag = NbtIo.readCompressed(file.toPath(), NbtAccounter.unlimitedHeap());
+-                        future.complete(Optional.of(tag));
+-                    } else {
+-                        future.complete(Optional.empty());
++        try {
++            CACHE.computeIfAbsent(uuid, id -> {
++                CompletableFuture<Optional<CompoundTag>> future = new CompletableFuture<>();
++                TopologyAwareScheduler.get().submitBackground(() -> {
++                    try {
++                        File file = new File(playerDir, id.toString() + ".dat");
++                        if (file.exists() && file.isFile()) {
++                            CompoundTag tag = NbtIo.readCompressed(file.toPath(), NbtAccounter.unlimitedHeap());
++                            future.complete(Optional.of(tag));
++                        } else {
++                            future.complete(Optional.empty());
++                        }
++                    } catch (Exception t) {
++                        future.completeExceptionally(t);
+                     }
+-                } catch (Throwable t) {
+-                    future.completeExceptionally(t);
+-                }
++                });
++                return new Entry(future, System.nanoTime());
+             });
+-            return new Entry(future, System.nanoTime());
+-        });
++        } catch (RejectedExecutionException unavailable) {
++            // A stopped executor is an ordinary cache miss. Vanilla stays authoritative.
++        }
+     }
+ 
+     /**
+@@ -82,21 +97,20 @@ public final class TachyonAsyncPlayerDataCache {
+      * so vanilla PlayerDataStorage executes its standard disk + .dat_old fallback untouched.
+      */
+     public static Optional<CompoundTag> consume(UUID uuid) {
+-        if (uuid == null) {
+-            return null;
+-        }
++        return consume(activePlayerDir, uuid);
++    }
++
++    public static synchronized Optional<CompoundTag> consume(File playerDir, UUID uuid) {
++        if (playerDir == null || !playerDir.equals(activePlayerDir) || uuid == null) return null;
+         Entry entry = CACHE.remove(uuid);
+-        if (entry == null) {
+-            return null;
+-        }
+-        if (System.nanoTime() - entry.createdNanos() > ENTRY_TTL_NANOS) {
+-            return null;
+-        }
++        if (entry == null || System.nanoTime() - entry.createdNanos() > ENTRY_TTL_NANOS) return null;
+         try {
+-            Optional<CompoundTag> result = entry.future().get(50L, TimeUnit.MILLISECONDS);
++            // Never block the server thread or treat a negative prefetch as authoritative.
++            Optional<CompoundTag> result = entry.future().getNow(null);
++            if (result == null || result.isEmpty()) return null;
+             TickTelemetry.get().recordAsyncPlayerDataHit();
+             return result;
+-        } catch (Throwable ignored) {
++        } catch (java.util.concurrent.CompletionException | java.util.concurrent.CancellationException ignored) {
+             return null;
+         }
+     }
+@@ -109,13 +123,13 @@ public final class TachyonAsyncPlayerDataCache {
+         return entry != null && !entry.future().isDone();
+     }
+ 
+-    public static void invalidate(UUID uuid) {
++    public static synchronized void invalidate(UUID uuid) {
+         if (uuid != null) {
+             CACHE.remove(uuid);
+         }
+     }
+ 
+-    public static boolean tryAcquireLoginSlot(long tickEpoch, int maxPerTick) {
++    public static synchronized boolean tryAcquireLoginSlot(long tickEpoch, int maxPerTick) {
+         if (tickEpoch != lastLoginPacerEpoch) {
+             lastLoginPacerEpoch = tickEpoch;
+             loginsThisTick = 0;
+diff --git a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
+index 804eb9e..a5ac28a 100644
+--- a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
++++ b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java
+@@ -1,5 +1,6 @@
+ package dev.tachyoncore.mc.mixin;
+ 
++import dev.tachyoncore.engine.chunk.RegionPresenceIndex;
+ import dev.tachyoncore.engine.config.TachyonConfig;
+ import dev.tachyoncore.mc.TachyonRegionPresenceAccess;
+ import java.nio.file.Files;
+@@ -7,7 +8,6 @@ import java.nio.file.Path;
+ import java.util.BitSet;
+ import java.util.Optional;
+ import java.util.concurrent.CompletableFuture;
+-import java.util.concurrent.ConcurrentHashMap;
+ import java.util.function.Supplier;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.nbt.StreamTagVisitor;
+@@ -43,20 +43,12 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+     private static final int MAX_REGION_PRESENCE_CACHE = 16_384;
+ 
+     @Unique
+-    private final ConcurrentHashMap<Long, Boolean> tachyon$regionPresence = new ConcurrentHashMap<>();
+-
+-    @Unique
+-    private void tachyon$putPresenceBounded(long key, Boolean value) {
+-        if (this.tachyon$regionPresence.size() >= MAX_REGION_PRESENCE_CACHE) {
+-            this.tachyon$regionPresence.clear();
+-        }
+-        this.tachyon$regionPresence.put(key, value);
+-    }
++    private final RegionPresenceIndex tachyon$regionPresence = new RegionPresenceIndex(MAX_REGION_PRESENCE_CACHE);
+ 
+     @Override
+     public boolean tachyon$mightRegionHaveSavedChunks(int regionX, int regionZ) {
+         long key = ChunkPos.asLong(regionX, regionZ);
+-        Boolean cached = this.tachyon$regionPresence.get(key);
++        Boolean cached = this.tachyon$regionPresence.lookup(key);
+         if (cached != null) {
+             return cached.booleanValue();
+         }
+@@ -68,12 +60,9 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+         if (folder == null) {
+             return true;
+         }
+-        boolean exists = Files.exists(folder.resolve("r." + regionX + "." + regionZ + ".mca"));
+-        if (this.tachyon$regionPresence.size() >= MAX_REGION_PRESENCE_CACHE) {
+-            this.tachyon$regionPresence.clear();
+-        }
+-        Boolean prev = this.tachyon$regionPresence.putIfAbsent(key, Boolean.valueOf(exists));
+-        return prev != null ? prev.booleanValue() : exists;
++        // An indeterminate stat (e.g., permission failure) must use vanilla I/O.
++        boolean possiblyPresent = !Files.notExists(folder.resolve("r." + regionX + "." + regionZ + ".mca"));
++        return this.tachyon$regionPresence.observe(key, possiblyPresent);
+     }
+ 
+     @Inject(
+@@ -86,10 +75,7 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+         CallbackInfoReturnable<CompletableFuture<Void>> cir
+     ) {
+         if (pos != null) {
+-            this.tachyon$putPresenceBounded(
+-                ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()),
+-                Boolean.TRUE
+-            );
++            this.tachyon$regionPresence.markStore(ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()));
+         }
+     }
+ 
+@@ -103,10 +89,7 @@ public abstract class IOWorkerMixin implements TachyonRegionPresenceAccess {
+         CallbackInfoReturnable<CompletableFuture<Void>> cir
+     ) {
+         if (pos != null) {
+-            this.tachyon$putPresenceBounded(
+-                ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()),
+-                Boolean.TRUE
+-            );
++            this.tachyon$regionPresence.markStore(ChunkPos.asLong(pos.getRegionX(), pos.getRegionZ()));
+         }
+     }
+ 
+diff --git a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
+index fea18dc..004ccca 100644
+--- a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
++++ b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/MinecraftServerMixin.java
+@@ -5,6 +5,7 @@ import dev.tachyoncore.engine.compat.EcosystemCompatController;
+ import dev.tachyoncore.engine.memory.AdaptiveGcAdvisor;
+ import dev.tachyoncore.engine.scheduler.TopologyAwareScheduler;
+ import dev.tachyoncore.engine.telemetry.TickTelemetry;
++import dev.tachyoncore.mc.TachyonAsyncPlayerDataCache;
+ import dev.tachyoncore.mc.TachyonSelfTestHarness;
+ import dev.tachyoncore.mc.TachyonSharedChunkPacketCache;
+ import java.util.function.BooleanSupplier;
+@@ -45,6 +46,7 @@ public abstract class MinecraftServerMixin {
+     @Inject(method = "stopServer", at = @At("RETURN"))
+     private void tachyon$clearCachesOnServerStop(CallbackInfo ci) {
+         // BL-17: Drop cached chunk packets and worker L1 LevelChunk refs so unloaded worlds GC cleanly!
++        TachyonAsyncPlayerDataCache.clearForServerStop();
+         TachyonSharedChunkPacketCache.invalidateAll();
+         if (!EcosystemCompatController.get().isBenchmarkObserverOnly()) {
+             TopologyAwareScheduler.get().clearAllWorkerCaches();
+diff --git a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
+index 15a7d0c..5739fde 100644
+--- a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
++++ b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java
+@@ -2,12 +2,15 @@ package dev.tachyoncore.mc.mixin;
+ 
+ import dev.tachyoncore.engine.config.TachyonConfig;
+ import dev.tachyoncore.mc.TachyonAsyncPlayerDataCache;
++import java.io.File;
+ import java.util.Optional;
+ import net.minecraft.nbt.CompoundTag;
+ import net.minecraft.server.players.NameAndId;
+ import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.level.storage.PlayerDataStorage;
++import org.spongepowered.asm.mixin.Final;
+ import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.Shadow;
+ import org.spongepowered.asm.mixin.injection.At;
+ import org.spongepowered.asm.mixin.injection.Inject;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+@@ -19,7 +22,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+  */
+ @Mixin(PlayerDataStorage.class)
+ public abstract class PlayerDataStorageMixin {
+-    @Inject(method = "save", at = @At("HEAD"))
++    @Shadow @Final private File playerDir;
++
++    @Inject(method = "<init>", at = @At("RETURN"))
++    private void tachyon$registerPlayerDir(CallbackInfo ci) {
++        TachyonAsyncPlayerDataCache.registerPlayerDir(this.playerDir);
++    }
++
++    // Invalidate reads started before the save AND reads racing its file replacement.
++    @Inject(method = "save", at = {@At("HEAD"), @At("RETURN")})
+     private void tachyon$invalidatePrefetchOnSave(Player player, CallbackInfo ci) {
+         if (player != null) {
+             TachyonAsyncPlayerDataCache.invalidate(player.getUUID());
+@@ -39,7 +50,7 @@ public abstract class PlayerDataStorageMixin {
+         if (!TachyonConfig.get().asyncPlayerDataPrefetchEnabled || nameAndId == null || !".dat".equals(suffix)) {
+             return;
+         }
+-        Optional<CompoundTag> prefetched = TachyonAsyncPlayerDataCache.consume(nameAndId.id());
++        Optional<CompoundTag> prefetched = TachyonAsyncPlayerDataCache.consume(this.playerDir, nameAndId.id());
+         if (prefetched != null) {
+             cir.setReturnValue(prefetched);
+         }
+diff --git a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
+index 63f32cb..8099f4c 100644
+--- a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
++++ b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java
+@@ -20,6 +20,9 @@ public abstract class RegionFileMixin {
+     @Shadow
+     public abstract boolean hasChunk(ChunkPos pos);
+ 
++    @Unique
++    private final Object tachyon$regionToken = new Object();
++
+     @Unique
+     private boolean tachyon$shouldCacheAfterWrite;
+ 
+@@ -32,22 +35,27 @@ public abstract class RegionFileMixin {
+     @Inject(method = "write", at = @At("HEAD"), cancellable = true)
+     private void tachyon$dedupUnchangedRegionWriteHead(ChunkPos pos, ByteBuffer data, CallbackInfo ci) {
+         this.tachyon$shouldCacheAfterWrite = false;
+-        if (pos == null || data == null || !data.hasArray()) {
++        if (pos == null) return;
++        int regId = System.identityHashCode(this);
++        if (data == null || !data.hasArray()) {
++            AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+             return;
+         }
+         int off = data.arrayOffset() + data.position();
+         int len = data.remaining();
+         if (len <= 0) {
++            AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+             return;
+         }
+-        int regId = System.identityHashCode(this);
+         if (TachyonConfig.get().regionWriteDedupEnabled
+             && this.hasChunk(pos)
+-            && AsyncRegionIoCache.get().matchesExactCached(regId, pos.toLong(), data.array(), off, len)) {
++            && AsyncRegionIoCache.get().matchesExactCached(regId, this.tachyon$regionToken, pos.toLong(), data.array(), off, len)) {
+             CpsTelemetry.get().recordRegionWriteSkipped(len);
+             ci.cancel();
+             return;
+         }
++        // Do not trust an old snapshot after a failed or partially completed rewrite.
++        AsyncRegionIoCache.get().invalidate(regId, pos.toLong());
+         this.tachyon$writeOffset = off;
+         this.tachyon$writeLen = len;
+         this.tachyon$shouldCacheAfterWrite = true;
+@@ -60,13 +68,16 @@ public abstract class RegionFileMixin {
+         }
+         this.tachyon$shouldCacheAfterWrite = false;
+         if (pos != null && data != null && data.hasArray() && this.tachyon$writeLen > 0) {
+-            AsyncRegionIoCache.get().storeCommitted(
+-                System.identityHashCode(this),
+-                pos.toLong(),
+-                data.array(),
+-                this.tachyon$writeOffset,
+-                this.tachyon$writeLen
+-            );
++            if (TachyonConfig.get().regionWriteDedupEnabled) {
++                AsyncRegionIoCache.get().storeCommitted(
++                    System.identityHashCode(this),
++                    this.tachyon$regionToken,
++                    pos.toLong(),
++                    data.array(),
++                    this.tachyon$writeOffset,
++                    this.tachyon$writeLen
++                );
++            }
+             CpsTelemetry.get().recordRegionBytesWritten(this.tachyon$writeLen);
+         }
+     }
+diff --git a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/ServerLoginPacketListenerMixin.java b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/ServerLoginPacketListenerMixin.java
+index 4da939f..3e78cd1 100644
+--- a/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/ServerLoginPacketListenerMixin.java
++++ b/mc1.21.11/src/main/java/dev/tachyoncore/mc/mixin/ServerLoginPacketListenerMixin.java
+@@ -34,7 +34,6 @@ public abstract class ServerLoginPacketListenerMixin {
+             return;
+         }
+         File playerDir = this.server.getWorldPath(LevelResource.PLAYER_DATA_DIR).toFile();
+-        TachyonAsyncPlayerDataCache.registerPlayerDir(playerDir);
+         TachyonAsyncPlayerDataCache.prefetch(playerDir, authenticatedProfile.id());
+     }
+ 
+@@ -45,11 +44,6 @@ public abstract class ServerLoginPacketListenerMixin {
+             return;
+         }
+         UUID id = profile.id();
+-        if (this.server != null && TachyonAsyncPlayerDataCache.getActivePlayerDir() == null) {
+-            TachyonAsyncPlayerDataCache.registerPlayerDir(
+-                this.server.getWorldPath(LevelResource.PLAYER_DATA_DIR).toFile()
+-            );
+-        }
+         TachyonAsyncPlayerDataCache.prefetch(id);
+         if (this.tick >= 400) {
+             return;

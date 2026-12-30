@@ -1,0 +1,425 @@
+{
+  "verifiedAtUtc": "2026-12-29T00:56:47.298470+00:00",
+  "purpose": "Exact matched-SHA post-BL-54..BL-64 External Zero-Observer Arena E1 (Cold 256-chunk Worldgen + .mca) and E3 (Cold Save/Reopen RegionDedup Persistence) confirmation on final locked mc1.21.1 NeoForge and Fabric dist JARs.",
+  "observerInjectedInVanilla": false,
+  "runs": {
+    "neoforge_e1": {
+      "generatedAtUtc": "2026-12-29T00:56:47.449814+00:00",
+      "loader": "neoforge",
+      "observerInjectedInCompetitors": false,
+      "rounds": 1,
+      "results": {
+        "E1": {
+          "Vanilla": [
+            {
+              "scenario": "E1_Cold256Worldgen",
+              "loader": "neoforge",
+              "label": "Vanilla",
+              "observerInjected": false,
+              "mods": [],
+              "bootSeconds": 26.354,
+              "cold256WallSeconds": 10.3522,
+              "coldCps": 24.729,
+              "windowCpuSeconds": 39.75,
+              "peakRssMiB": 2038.35,
+              "exitCode": 0,
+              "errorLogLines": 0,
+              "mcaAudit": {
+                "expectedChunks": 256,
+                "presentChunks": 256,
+                "validFullChunks": 256,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 16980663,
+                "integrityOk": true
+              }
+            }
+          ],
+          "TachyonCore_2.0.0_Final": [
+            {
+              "scenario": "E1_Cold256Worldgen",
+              "loader": "neoforge",
+              "label": "TachyonCore_2.0.0_Final",
+              "observerInjected": false,
+              "mods": [
+                {
+                  "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+                  "sha256": "db5db450ac5f92b7f000dbb2baf4d9cfcfd8449e2e9632c25f89bc737e7ad9ea"
+                }
+              ],
+              "bootSeconds": 27.452,
+              "cold256WallSeconds": 5.2314,
+              "coldCps": 48.935,
+              "windowCpuSeconds": 49.125,
+              "peakRssMiB": 2142.34,
+              "exitCode": 0,
+              "errorLogLines": 0,
+              "mcaAudit": {
+                "expectedChunks": 256,
+                "presentChunks": 256,
+                "validFullChunks": 256,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 16251531,
+                "integrityOk": true
+              }
+            }
+          ]
+        },
+        "E2": {},
+        "E3": {}
+      },
+      "runs": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Vanilla",
+          "observerInjected": false,
+          "mods": [],
+          "bootSeconds": 26.354,
+          "cold256WallSeconds": 10.3522,
+          "coldCps": 24.729,
+          "windowCpuSeconds": 39.75,
+          "peakRssMiB": 2038.35,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16980663,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "TachyonCore_2.0.0_Final",
+          "observerInjected": false,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "db5db450ac5f92b7f000dbb2baf4d9cfcfd8449e2e9632c25f89bc737e7ad9ea"
+            }
+          ],
+          "bootSeconds": 27.452,
+          "cold256WallSeconds": 5.2314,
+          "coldCps": 48.935,
+          "windowCpuSeconds": 49.125,
+          "peakRssMiB": 2142.34,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16251531,
+            "integrityOk": true
+          }
+        }
+      ],
+      "medians": {
+        "E1": {
+          "Vanilla": {
+            "runs": 1,
+            "medianCold256WallSeconds": 10.3522,
+            "medianColdCps": 24.729,
+            "medianWindowCpuSeconds": 39.75,
+            "medianPeakRssMiB": 2038.35,
+            "allMcaIntegrityOk": true
+          },
+          "TachyonCore_2.0.0_Final": {
+            "runs": 1,
+            "medianCold256WallSeconds": 5.2314,
+            "medianColdCps": 48.935,
+            "medianWindowCpuSeconds": 49.125,
+            "medianPeakRssMiB": 2142.34,
+            "allMcaIntegrityOk": true
+          }
+        },
+        "E2": {}
+      }
+    },
+    "neoforge_e3": {
+      "generatedAtUtc": "2026-12-29T00:58:06.969038+00:00",
+      "loader": "neoforge",
+      "observerInjectedInCompetitors": false,
+      "rounds": 1,
+      "results": {
+        "E1": {},
+        "E2": {},
+        "E3": {
+          "TachyonCore_2.0.0_Final": [
+            {
+              "scenario": "E3_ColdSaveReopenPersistence",
+              "loader": "neoforge",
+              "label": "TachyonCore_2.0.0_Final",
+              "session1Exit": 0,
+              "session2Exit": 0,
+              "maxRegionDedupLogged": 46,
+              "auditAfterSave1": {
+                "expectedChunks": 64,
+                "presentChunks": 64,
+                "validFullChunks": 64,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 3870895,
+                "integrityOk": true
+              },
+              "auditAfterReopenSave2": {
+                "expectedChunks": 64,
+                "presentChunks": 64,
+                "validFullChunks": 64,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 3366285,
+                "integrityOk": true
+              },
+              "session1Errors": 0,
+              "session2Errors": 0
+            }
+          ]
+        }
+      },
+      "runs": [
+        {
+          "scenario": "E3_ColdSaveReopenPersistence",
+          "loader": "neoforge",
+          "label": "TachyonCore_2.0.0_Final",
+          "session1Exit": 0,
+          "session2Exit": 0,
+          "maxRegionDedupLogged": 46,
+          "auditAfterSave1": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 3870895,
+            "integrityOk": true
+          },
+          "auditAfterReopenSave2": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 3366285,
+            "integrityOk": true
+          },
+          "session1Errors": 0,
+          "session2Errors": 0
+        }
+      ],
+      "medians": {
+        "E1": {},
+        "E2": {}
+      }
+    },
+    "fabric_e1": {
+      "generatedAtUtc": "2026-12-29T00:59:05.877222+00:00",
+      "loader": "fabric",
+      "observerInjectedInCompetitors": false,
+      "rounds": 1,
+      "results": {
+        "E1": {
+          "Vanilla": [
+            {
+              "scenario": "E1_Cold256Worldgen",
+              "loader": "fabric",
+              "label": "Vanilla",
+              "observerInjected": false,
+              "mods": [],
+              "bootSeconds": 27.31,
+              "cold256WallSeconds": 10.3082,
+              "coldCps": 24.835,
+              "windowCpuSeconds": 39.797,
+              "peakRssMiB": 2057.99,
+              "exitCode": 0,
+              "errorLogLines": 0,
+              "mcaAudit": {
+                "expectedChunks": 256,
+                "presentChunks": 256,
+                "validFullChunks": 256,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 16959977,
+                "integrityOk": true
+              }
+            }
+          ],
+          "TachyonCore_2.0.0_Final": [
+            {
+              "scenario": "E1_Cold256Worldgen",
+              "loader": "fabric",
+              "label": "TachyonCore_2.0.0_Final",
+              "observerInjected": false,
+              "mods": [
+                {
+                  "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+                  "sha256": "d4352e41b22016d12be7159b8cd5aad413328f8db87eaa793412db71345c9933"
+                }
+              ],
+              "bootSeconds": 26.895,
+              "cold256WallSeconds": 4.5382,
+              "coldCps": 56.41,
+              "windowCpuSeconds": 42.484,
+              "peakRssMiB": 2151.08,
+              "exitCode": 0,
+              "errorLogLines": 0,
+              "mcaAudit": {
+                "expectedChunks": 256,
+                "presentChunks": 256,
+                "validFullChunks": 256,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 16997826,
+                "integrityOk": true
+              }
+            }
+          ]
+        },
+        "E2": {},
+        "E3": {}
+      },
+      "runs": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "fabric",
+          "label": "Vanilla",
+          "observerInjected": false,
+          "mods": [],
+          "bootSeconds": 27.31,
+          "cold256WallSeconds": 10.3082,
+          "coldCps": 24.835,
+          "windowCpuSeconds": 39.797,
+          "peakRssMiB": 2057.99,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16959977,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "fabric",
+          "label": "TachyonCore_2.0.0_Final",
+          "observerInjected": false,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+              "sha256": "d4352e41b22016d12be7159b8cd5aad413328f8db87eaa793412db71345c9933"
+            }
+          ],
+          "bootSeconds": 26.895,
+          "cold256WallSeconds": 4.5382,
+          "coldCps": 56.41,
+          "windowCpuSeconds": 42.484,
+          "peakRssMiB": 2151.08,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16997826,
+            "integrityOk": true
+          }
+        }
+      ],
+      "medians": {
+        "E1": {
+          "Vanilla": {
+            "runs": 1,
+            "medianCold256WallSeconds": 10.3082,
+            "medianColdCps": 24.835,
+            "medianWindowCpuSeconds": 39.797,
+            "medianPeakRssMiB": 2057.99,
+            "allMcaIntegrityOk": true
+          },
+          "TachyonCore_2.0.0_Final": {
+            "runs": 1,
+            "medianCold256WallSeconds": 4.5382,
+            "medianColdCps": 56.41,
+            "medianWindowCpuSeconds": 42.484,
+            "medianPeakRssMiB": 2151.08,
+            "allMcaIntegrityOk": true
+          }
+        },
+        "E2": {}
+      }
+    },
+    "fabric_e3": {
+      "generatedAtUtc": "2026-12-29T01:00:24.409997+00:00",
+      "loader": "fabric",
+      "observerInjectedInCompetitors": false,
+      "rounds": 1,
+      "results": {
+        "E1": {},
+        "E2": {},
+        "E3": {
+          "TachyonCore_2.0.0_Final": [
+            {
+              "scenario": "E3_ColdSaveReopenPersistence",
+              "loader": "fabric",
+              "label": "TachyonCore_2.0.0_Final",
+              "session1Exit": 0,
+              "session2Exit": 0,
+              "maxRegionDedupLogged": 46,
+              "auditAfterSave1": {
+                "expectedChunks": 64,
+                "presentChunks": 64,
+                "validFullChunks": 64,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 3865868,
+                "integrityOk": true
+              },
+              "auditAfterReopenSave2": {
+                "expectedChunks": 64,
+                "presentChunks": 64,
+                "validFullChunks": 64,
+                "corruptedChunks": 0,
+                "totalDecompressedBytes": 3361088,
+                "integrityOk": true
+              },
+              "session1Errors": 0,
+              "session2Errors": 0
+            }
+          ]
+        }
+      },
+      "runs": [
+        {
+          "scenario": "E3_ColdSaveReopenPersistence",
+          "loader": "fabric",
+          "label": "TachyonCore_2.0.0_Final",
+          "session1Exit": 0,
+          "session2Exit": 0,
+          "maxRegionDedupLogged": 46,
+          "auditAfterSave1": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 3865868,
+            "integrityOk": true
+          },
+          "auditAfterReopenSave2": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 3361088,
+            "integrityOk": true
+          },
+          "session1Errors": 0,
+          "session2Errors": 0
+        }
+      ],
+      "medians": {
+        "E1": {},
+        "E2": {}
+      }
+    }
+  }
+}

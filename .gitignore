@@ -1,0 +1,16 @@
+.gradle/
+.loom-cache/
+build/
+target/
+run-selftest/
+run-seedproof-*/
+bench/cache/
+bench/runs/
+__pycache__/
+bench/build-checkouts/
+bench/handoff/
+dist/
+dist-ci/
+ci-out/
+core/src/main/resources/natives/**/*.dll
+core/src/main/resources/natives/**/*.so

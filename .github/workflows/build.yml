@@ -1,0 +1,174 @@
+name: Build & Verify Native Binaries and Mod JARs
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-release:
+    name: Build Dual-OS Rust Natives & 6 Mod JARs (Windows x64 + Linux x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify zero pre-compiled native or JAR blobs in source tree
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $blobs = Get-ChildItem -Recurse -File -Include '*.dll','*.so','*.jar' | Where-Object {
+            $_.FullName -notmatch '\\\.git\\'
+          }
+          if ($blobs.Count -gt 0) {
+            Write-Error ("Pre-compiled binary blobs found in clean checkout: " + ($blobs.FullName -join ', '))
+            exit 1
+          }
+          Write-Output "Verified clean source-only checkout: 0 pre-compiled .dll/.so/.jar files."
+
+      - name: Set up Rust toolchain (Windows MSVC + Linux x86_64 target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc, x86_64-unknown-linux-gnu
+
+      - name: Set up Temurin JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle 9.9.4
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
+
+      - name: Test and compile Dual-OS Rust SIMD native libraries from source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          rustc --version
+          cargo --version
+
+          cargo test --manifest-path native-rust/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          New-Item -ItemType Directory -Force core/src/main/resources/natives/windows-x86_64 | Out-Null
+          New-Item -ItemType Directory -Force core/src/main/resources/natives/linux-x86_64 | Out-Null
+
+          $env:RUSTFLAGS = "-C target-feature=+crt-static"
+          cargo build --release --manifest-path native-rust/Cargo.toml --target x86_64-pc-windows-msvc
+          $winRc = $LASTEXITCODE
+          Remove-Item Env:RUSTFLAGS -ErrorAction SilentlyContinue
+          if ($winRc -ne 0) { exit $winRc }
+
+          Copy-Item `
+            -LiteralPath "native-rust/target/x86_64-pc-windows-msvc/release/tachyon_native.dll" `
+            -Destination "core/src/main/resources/natives/windows-x86_64/tachyon_native.dll" `
+            -Force
+
+          $sysroot = (rustc --print sysroot).Trim()
+          $rustLld = Join-Path $sysroot "lib\rustlib\x86_64-pc-windows-msvc\bin\rust-lld.exe"
+          if (-not (Test-Path -LiteralPath $rustLld)) {
+            Write-Error "rust-lld.exe not found at $rustLld"
+            exit 1
+          }
+
+          rustc --crate-type cdylib --edition 2021 `
+            -C opt-level=3 -C lto=fat -C codegen-units=1 -C panic=abort `
+            -C relocation-model=pic -C strip=symbols `
+            --target x86_64-unknown-linux-gnu `
+            -C linker="$rustLld" -C linker-flavor=ld.lld `
+            -C link-arg=--no-undefined -C link-arg=-soname=libtachyon_native.so `
+            native-rust/src/lib.rs `
+            -o core/src/main/resources/natives/linux-x86_64/libtachyon_native.so
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          Get-ChildItem core/src/main/resources/natives -Recurse -File | ForEach-Object {
+            $h = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower()
+            Write-Output ("BUILT NATIVE: {0} ({1:N0} B) sha256={2}" -f $_.Name, $_.Length, $h)
+          }
+
+      - name: Run detached correctness fixtures (28/28 across 3 MC branches)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python bench/correctness/check.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build and test TachyonCore core engine (JUnit 5)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gradle -p core --no-daemon test jar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build MC 1.20.1 release JARs (Fabric & Forge, Java 17 bytecode)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gradle -p mc1.20.1 --no-daemon :fabric:remapJar :forge:remapJar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build MC 1.21.1 release JARs (Fabric, NeoForge & Forge, Java 21 bytecode)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gradle -p mc1.21.1 --no-daemon :fabric:remapJar :neoforge:remapJar :forge:remapJar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build MC 1.21.11 release JAR (Fabric, Java 21 bytecode)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gradle -p mc1.21.11 --no-daemon remapJar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Collect artifacts, verify bytecode/natives, and publish SHA-256 summary
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force ci-out | Out-Null
+
+          $artifacts = @(
+            "mc1.20.1/fabric/build/libs/tachyoncore-2.0.0-mc1.20.1-fabric.jar",
+            "mc1.20.1/forge/build/libs/tachyoncore-2.0.0-mc1.20.1-forge.jar",
+            "mc1.21.1/fabric/build/libs/tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+            "mc1.21.1/forge/build/libs/tachyoncore-2.0.0-mc1.21.1-forge.jar",
+            "mc1.21.1/neoforge/build/libs/tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+            "mc1.21.11/build/libs/tachyoncore-2.0.0-mc1.21.11-fabric.jar",
+            "core/src/main/resources/natives/windows-x86_64/tachyon_native.dll",
+            "core/src/main/resources/natives/linux-x86_64/libtachyon_native.so"
+          )
+          foreach ($src in $artifacts) {
+            Copy-Item -LiteralPath $src -Destination "ci-out/" -Force
+          }
+
+          python scripts/verify_release_jars.py ci-out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $lines = @(
+            "## TachyonCore Transparent CI Build Artifacts (SHA-256)",
+            "",
+            "| File | Bytes | SHA-256 |",
+            "| :--- | :---: | :--- |"
+          )
+          Get-ChildItem ci-out -File | Where-Object { $_.Extension -in '.jar','.dll','.so' } | Sort-Object Name | ForEach-Object {
+            $h = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower()
+            $lines += "| ``$($_.Name)`` | ``$($_.Length)`` | ``$h`` |"
+          }
+          $lines | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+
+      - name: Upload release JARs, native binaries, and SHA256SUMS
+        uses: actions/upload-artifact@v4
+        with:
+          name: TachyonCore-Release-JARs
+          path: ci-out/*
+          retention-days: 90
+          if-no-files-found: error

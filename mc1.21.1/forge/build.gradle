@@ -1,0 +1,57 @@
+architectury {
+    platformSetupLoomIde()
+    forge()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentForge.extendsFrom common
+}
+
+loom {
+    forge {
+        mixinConfig 'tachyoncore.mixins.json'
+    }
+    runs {
+        server {
+            server()
+            runDir 'run-selftest'
+            programArg '--nogui'
+            vmArg '-Dtachyon.selftest=true'
+            vmArg '-Dtachyon.selftest.loader=forge'
+            vmArg '-Dtachyon.selftest.mc=1.21.1'
+            vmArg "-Dtachyon.selftest.report=${rootProject.file('../reports/selftest-1.21.1-forge.json').absolutePath}"
+        }
+    }
+}
+
+def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-2.0.0.jar')
+
+dependencies {
+    forge "net.minecraftforge:forge:${rootProject.forge_version}"
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    forgeRuntimeLibrary files(coreJar)
+}
+
+jar {
+    archiveBaseName = "${rootProject.archives_name}-2.0.0-mc1.21.1-forge-dev"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes('MixinConfigs': 'tachyoncore.mixins.json')
+    }
+    from(project(':common').sourceSets.main.output)
+    from(zipTree(coreJar)) {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+}
+
+remapJar {
+    inputFile.set(jar.archiveFile)
+    archiveFileName = "${rootProject.archives_name}-${rootProject.mod_version}-mc1.21.1-forge.jar"
+    dependsOn(jar)
+}

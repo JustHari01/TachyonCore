@@ -1,0 +1,110 @@
+{
+  "lithium": {
+    "id": "DDUrRVCA",
+    "version": "mc1.21.1-0.15.4-neoforge",
+    "channel": "release",
+    "metadata": "https://api.modrinth.com/v2/version/DDUrRVCA",
+    "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar",
+    "filename": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+    "sha512": "2735da2088b88a8bdcd4ad02a2b6fffbfd3925557cefd4fa54b5477dfb9e582ea7f521300c060f57dff1325dd21bff276b7333363ad3371ed6893e3de9eca9cd",
+    "bytes": 774220,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "c2me-neoforge": {
+    "id": "VACgDPOc",
+    "version": "0.4.0-alpha.0.124+1.21.1",
+    "channel": "alpha",
+    "metadata": "https://api.modrinth.com/v2/version/VACgDPOc",
+    "url": "https://cdn.modrinth.com/data/COlSi5iR/versions/VACgDPOc/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+    "filename": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+    "sha512": "ad5675893a856663659b4d73285d154615e6c1924fef0f52513e3f07895ba474e3629778087aa8ec0edcfd802c21ee773f6483397bde858ff30a2b62887b208b",
+    "bytes": 3717706,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "moonrise": {
+    "id": "eIaUXSTm",
+    "version": "0.1.0-beta.15+2eae1b1",
+    "channel": "beta",
+    "metadata": "https://api.modrinth.com/v2/version/eIaUXSTm",
+    "url": "https://cdn.modrinth.com/data/KOHu7RCS/versions/eIaUXSTm/Moonrise-NeoForge-0.1.0-beta.15%2B2eae1b1.jar",
+    "filename": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+    "sha512": "9c93c16460e3d72236e3ab92fffbec4cbb96c207756dc0d35435789f3318f519a70a0f232dcaab32f22739947f52e7dbf7ade6bd8a16b320ab8f3caa289eff8c",
+    "bytes": 2478810,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "async": {
+    "id": "pP8zrgTu",
+    "version": "0.2.0+alpha-1.21.1",
+    "channel": "alpha",
+    "metadata": "https://api.modrinth.com/v2/version/pP8zrgTu",
+    "url": "https://cdn.modrinth.com/data/vEC2jm6I/versions/pP8zrgTu/async-neoforge-0.2.0%2Balpha-1.21.1.jar",
+    "filename": "async-neoforge-0.2.0+alpha-1.21.1.jar",
+    "sha512": "73ebe65ddc0ef6e2a6cbbaeee91b7beada7e70f45f334cde8fad9f6fe88b1489244747577c31d1ebb804cf5383e0b87e845ad153e50362f9b74c1d3941c42161",
+    "bytes": 339507,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "servercore": {
+    "id": "6N9hXiRa",
+    "version": "1.5.19+1.21.1",
+    "channel": "release",
+    "metadata": "https://api.modrinth.com/v2/version/6N9hXiRa",
+    "url": "https://cdn.modrinth.com/data/4WWQxlQP/versions/6N9hXiRa/servercore-neoforge-1.5.19%2B1.21.1.jar",
+    "filename": "servercore-neoforge-1.5.19+1.21.1.jar",
+    "sha512": "55b97df4cc46f52db85b96487188d73c62d511229d98859991c115414c5f1ab37f2f40a0f2edb5692220aa94d6c48b392b0a2d8593b3c3381b1fcbde2a728c8f",
+    "bytes": 1462674,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "ferritecore": {
+    "id": "x7kQWVju",
+    "version": "7.0.3-neoforge",
+    "channel": "release",
+    "metadata": "https://api.modrinth.com/v2/version/x7kQWVju",
+    "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+    "filename": "ferritecore-7.0.3-neoforge.jar",
+    "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417",
+    "bytes": 121559,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "modernfix": {
+    "id": "bxqTIGhS",
+    "version": "5.28.0+mc1.21.1",
+    "channel": "release",
+    "metadata": "https://api.modrinth.com/v2/version/bxqTIGhS",
+    "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/bxqTIGhS/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar",
+    "filename": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+    "sha512": "360e6f10ca3c88c65d3a579a17990bb9a385221376948e69b07856f71400b283815b746b7e8c844a1cb53830a2bf34fb7d4f2f060fda46a8355f45b3a2b88d90",
+    "bytes": 643128,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "noisium": {
+    "id": "nJBE6tif",
+    "version": "2.3.0+mc1.21-1.21.1",
+    "channel": "release",
+    "metadata": "https://api.modrinth.com/v2/version/nJBE6tif",
+    "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/nJBE6tif/noisium-neoforge-2.3.0%2Bmc1.21-1.21.1.jar",
+    "filename": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+    "sha512": "b50c37d2f69d51742d4407d272cea525b428784d2a39338d34b692937320495cd77d47b2d2321b3976713447028f50823e9ba44ca618900eba4ced907985ec84",
+    "bytes": 60296,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  },
+  "scalablelux": {
+    "id": "j10HNoNf",
+    "version": "0.1.0.1+neoforge.1cb1e91",
+    "channel": "release",
+    "metadata": "https://api.modrinth.com/v2/version/j10HNoNf",
+    "url": "https://cdn.modrinth.com/data/Ps1zyz6x/versions/j10HNoNf/ScalableLux-0.1.0.1%2Bneoforge.1cb1e91-all.jar",
+    "filename": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+    "sha512": "9378b6a70eca81b018121c01a1467c16245ee3f0bb3cfeece6e9045508ae18834256aed4a72d045df9fc3feca94f006518788260e47094173fa64c39d8450223",
+    "bytes": 176443,
+    "requiredDependencies": [],
+    "downloadedAndHashed": true
+  }
+}

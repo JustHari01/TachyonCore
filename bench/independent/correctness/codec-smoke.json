@@ -1,0 +1,55 @@
+{
+  "scope": "Format smoke only. Closed rejected network benchmark; NOT performance, save/reload or a passing test of the mod.",
+  "fixture": "20261217T034501Z-2b51c2f1/r01-nochange/generated-world",
+  "script": "cd9f3759d115ce4cbde05d8b1e6572afb82c1df1bc21c09249f30ae90f4ba2f1",
+  "sectors": [
+    {
+      "mca": "r.-1.-1.mca",
+      "slot": 1023,
+      "sha256": "826503c1a646a35a5114d78737ee6c6f52caf94d6ff8f9aa8e9b2ef3b87afd3f",
+      "chunk": [
+        -1,
+        -1
+      ],
+      "dataVersion": 3955,
+      "status": "minecraft:full",
+      "has_block_entities_field": true
+    },
+    {
+      "mca": "r.-1.0.mca",
+      "slot": 31,
+      "sha256": "0c135e1b150ad877b2194770cb2b0df1d7077e4ed9d8c190fa881c51b953003d",
+      "chunk": [
+        -1,
+        0
+      ],
+      "dataVersion": 3955,
+      "status": "minecraft:full",
+      "has_block_entities_field": true
+    },
+    {
+      "mca": "r.0.-1.mca",
+      "slot": 992,
+      "sha256": "a615c594ba879daf186558272b9aa5a98bc08de745fa5bbc4e44064e7cd2640f",
+      "chunk": [
+        0,
+        -1
+      ],
+      "dataVersion": 3955,
+      "status": "minecraft:full",
+      "has_block_entities_field": true
+    },
+    {
+      "mca": "r.0.0.mca",
+      "slot": 0,
+      "sha256": "23a13a81ab4ee8cc16608f6b770b972b096ca9e71a0ca00edc1510cc690bcf0b",
+      "chunk": [
+        0,
+        0
+      ],
+      "dataVersion": 3955,
+      "status": "minecraft:full",
+      "has_block_entities_field": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "tachyon_native"
+version = "2.0.0"
+edition = "2021"
+description = "Zero-dependency Dual-OS (Windows DLL + Linux ELF64 SO) Rust AVX2/FMA/BMI2/SSE4.2 JNI acceleration core for TachyonCore Minecraft Mod"
+
+[lib]
+name = "tachyon_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="tachyoncore"
+version="2.0.0"
+displayName="TachyonCore"
+authors="TachyonCore Engineering"
+displayTest="IGNORE_ALL_VERSION"
+description='''TachyonCore v2.0.0 (Omega Ceiling) — Pure Server-Side Optional Multi-Core, Dual-OS Rust SIMD (AVX2/BMI2/SSE4.2), Hybrid OpenCL GPU & 100-Player MMO Engine for Minecraft 1.21.1 NeoForge with native compatibility for Lithium, Valkyrien Skies 2, Distant Horizons, Create, Immersive Portals, and createportal.'''
+
+[[mixins]]
+config="tachyoncore.mixins.json"
+
+[[dependencies.tachyoncore]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tachyoncore]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

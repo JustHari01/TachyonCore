@@ -1,0 +1,180 @@
+diff --git a/core/src/main/java/dev/tachyoncore/engine/scheduler/ParallelWaveBarrier.java b/core/src/main/java/dev/tachyoncore/engine/scheduler/ParallelWaveBarrier.java
+index 9765c53..7fca4fc 100644
+--- a/core/src/main/java/dev/tachyoncore/engine/scheduler/ParallelWaveBarrier.java
++++ b/core/src/main/java/dev/tachyoncore/engine/scheduler/ParallelWaveBarrier.java
+@@ -1,6 +1,7 @@
+ package dev.tachyoncore.engine.scheduler;
+ 
+ import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicBoolean;
+ import java.util.concurrent.locks.LockSupport;
+ import java.util.function.BooleanSupplier;
+ import java.util.function.IntConsumer;
+@@ -32,6 +33,22 @@ public final class ParallelWaveBarrier {
+         final Thread waiter;
+         final AtomicInteger nextIndex = new AtomicInteger(0);
+         final AtomicInteger remaining;
++        volatile Throwable failure;
++
++        synchronized void fail(Throwable cause) {
++            if (failure == null) failure = cause;
++        }
++
++        boolean pump(BooleanSupplier pump) {
++            if (pump == null) return false;
++            try {
++                return pump.getAsBoolean();
++            } catch (Throwable fault) {
++                // Keep servicing the queue while already running tasks finish.
++                fail(fault);
++                return false;
++            }
++        }
+ 
+         WaveDescriptor(int generation, IntConsumer task, int count, int grain, Thread waiter) {
+             this.generation = generation;
+@@ -45,6 +62,7 @@ public final class ParallelWaveBarrier {
+ 
+     private final TachyonWorkerThread[] workers;
+     private final AtomicInteger waveGeneration = new AtomicInteger(0);
++    private final AtomicBoolean active = new AtomicBoolean();
+     private volatile WaveDescriptor currentWave;
+     private volatile boolean shutdown = false;
+ 
+@@ -92,6 +110,18 @@ public final class ParallelWaveBarrier {
+         if (count <= 0) {
+             return;
+         }
++        if (!active.compareAndSet(false, true)) {
++            throw new IllegalStateException("A wave is already active on this barrier");
++        }
++        try {
++            runWave(count, task, queueOnlyPump);
++        } finally {
++            currentWave = null;
++            active.set(false);
++        }
++    }
++
++    private void runWave(int count, IntConsumer task, BooleanSupplier queueOnlyPump) {
+         if (count == 1 || shutdown) {
+             for (int i = 0; i < count; i++) {
+                 task.accept(i);
+@@ -119,7 +149,7 @@ public final class ParallelWaveBarrier {
+         // Wait for remaining worker items in THIS wave's isolated descriptor while servicing safe main-thread chunk requests
+         int spins = 0;
+         while (wave.remaining.get() > 0) {
+-            if (queueOnlyPump != null && queueOnlyPump.getAsBoolean()) {
++            if (wave.pump(queueOnlyPump)) {
+                 spins = 0;
+                 continue;
+             }
+@@ -131,28 +161,39 @@ public final class ParallelWaveBarrier {
+                 spins = 0;
+             }
+         }
+-        this.currentWave = null;
++        Throwable failure = wave.failure;
++        if (failure != null) {
++            // No worker may publish an old deferred mutation into the next wave.
++            // This does not roll back in-place writes and must never trigger retry.
++            for (TachyonWorkerThread worker : workers) worker.getJournal().discard();
++            if (failure instanceof RuntimeException ex) throw ex;
++            if (failure instanceof Error err) throw err;
++            throw new IllegalStateException("Wave callback failed", failure);
++        }
+     }
+ 
+     private void drainWorkSlice(WaveDescriptor wave, BooleanSupplier queueOnlyPump) {
+         final IntConsumer task = wave.task;
+         final int count = wave.count;
+         final int grain = wave.grain;
++        TachyonWorkerThread worker = Thread.currentThread() instanceof TachyonWorkerThread w ? w : null;
+         while (true) {
+-            if (queueOnlyPump != null) {
+-                queueOnlyPump.getAsBoolean();
+-            }
++            wave.pump(queueOnlyPump);
+             int start = wave.nextIndex.getAndAdd(grain);
+             if (start >= count) {
+                 return;
+             }
+             int end = Math.min(count, start + grain);
+             try {
+-                for (int i = start; i < end; i++) {
++                for (int i = start; i < end && wave.failure == null; i++) {
++                    if (worker != null) worker.getJournal().beginTask(i);
+                     task.accept(i);
+                 }
++            } catch (Throwable fault) {
++                // Skip undispatched work, but account for it and join in-flight callbacks.
++                wave.fail(fault);
+             } finally {
+-                // Disjoint slices partition [0, count) exactly -> sum(claimed) == count invariant!
++                // Disjoint slices partition [0, count) exactly -> sum(claimed) == count, not an execution count on failure.
+                 int claimed = end - start;
+                 int after = wave.remaining.addAndGet(-claimed);
+                 if (after <= 0) {
+diff --git a/core/src/main/java/dev/tachyoncore/engine/spatial/DeferredMutationJournal.java b/core/src/main/java/dev/tachyoncore/engine/spatial/DeferredMutationJournal.java
+index d5ba816..36fc5e3 100644
+--- a/core/src/main/java/dev/tachyoncore/engine/spatial/DeferredMutationJournal.java
++++ b/core/src/main/java/dev/tachyoncore/engine/spatial/DeferredMutationJournal.java
+@@ -5,19 +5,37 @@ import java.util.Comparator;
+ 
+ /**
+  * Per-worker zero-contention mutation journal inspired by Software Transactional Memory.
+- * Captures deferred world/entity mutations tagged with (entityId, sequence) so parallel
++ * Captures deferred world/entity mutations tagged with (entityId, taskOrdinal, sequence) so parallel
+  * wave commits replay deterministically in canonical order on the main server thread.
+  */
+ public final class DeferredMutationJournal {
+-    public record Entry(int entityId, int sequence, Runnable action) {}
++    public record Entry(int entityId, int taskOrdinal, int sequence, Runnable action) {
++        public Entry(int entityId, int sequence, Runnable action) {
++            this(entityId, 0, sequence, action);
++        }
++    }
+ 
+     private static final Comparator<Entry> CANONICAL_ORDER = (a, b) -> {
+         int cmp = Integer.compare(a.entityId, b.entityId);
++        if (cmp == 0) cmp = Integer.compare(a.taskOrdinal, b.taskOrdinal);
+         return cmp != 0 ? cmp : Integer.compare(a.sequence, b.sequence);
+     };
+ 
+     private Entry[] buffer = new Entry[64];
+     private int size = 0;
++    private int taskOrdinal;
++
++    /** Stable input ordinal, independent of which worker steals this task. */
++    public void beginTask(int ordinal) {
++        taskOrdinal = ordinal;
++    }
++
++    /** Called only after all callbacks have quiesced, never racing a worker. */
++    public void discard() {
++        Arrays.fill(buffer, 0, size, null);
++        size = 0;
++        taskOrdinal = 0;
++    }
+ 
+     public void record(int entityId, Runnable action) {
+         if (action == null) {
+@@ -27,7 +45,7 @@ public final class DeferredMutationJournal {
+         if (s == buffer.length) {
+             buffer = Arrays.copyOf(buffer, buffer.length << 1);
+         }
+-        buffer[s] = new Entry(entityId, s, action);
++        buffer[s] = new Entry(entityId, taskOrdinal, s, action);
+         size = s + 1;
+     }
+ 
+@@ -41,8 +59,7 @@ public final class DeferredMutationJournal {
+             return 0;
+         }
+         System.arraycopy(buffer, 0, dst, offset, count);
+-        Arrays.fill(buffer, 0, count, null);
+-        size = 0;
++        discard();
+         return count;
+     }
+ 

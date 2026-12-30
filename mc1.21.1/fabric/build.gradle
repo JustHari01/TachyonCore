@@ -1,0 +1,66 @@
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+}
+
+loom {
+    runs {
+        server {
+            server()
+            runDir 'run-selftest'
+            programArg '--nogui'
+            vmArg '-Dtachyon.selftest=true'
+            vmArg '-Dtachyon.selftest.loader=fabric'
+            vmArg '-Dtachyon.selftest.mc=1.21.1'
+            vmArg "-Dtachyon.selftest.report=${rootProject.file('../reports/selftest-1.21.1-fabric.json').absolutePath}"
+        }
+        seedProofVanilla {
+            server()
+            runDir 'run-seedproof-vanilla'
+            programArg '--nogui'
+            vmArg '-Dtachyon.forceVanillaWorldgen=true'
+            vmArg '-Dtachyon.selftest.loader=fabric'
+            vmArg "-Dtachyon.seedproof.report=${rootProject.file('../reports/seedproof-1.21.1-vanilla.json').absolutePath}"
+        }
+        seedProofTachyon {
+            server()
+            runDir 'run-seedproof-tachyon'
+            programArg '--nogui'
+            vmArg '-Dtachyon.forceVanillaWorldgen=false'
+            vmArg '-Dtachyon.selftest.loader=fabric'
+            vmArg "-Dtachyon.seedproof.report=${rootProject.file('../reports/seedproof-1.21.1-tachyon.json').absolutePath}"
+        }
+    }
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+}
+
+def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-2.0.0.jar')
+
+jar {
+    archiveBaseName = "${rootProject.archives_name}-2.0.0-mc1.21.1-fabric-dev"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(project(':common').sourceSets.main.output)
+    from(zipTree(coreJar)) {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+}
+
+remapJar {
+    inputFile.set(jar.archiveFile)
+    archiveFileName = "${rootProject.archives_name}-${rootProject.mod_version}-mc1.21.1-fabric.jar"
+    dependsOn(jar)
+}

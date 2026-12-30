@@ -1,0 +1,7 @@
+architectury {
+    common('fabric', 'forge')
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+}

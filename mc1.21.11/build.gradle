@@ -1,0 +1,53 @@
+plugins {
+    id 'fabric-loom' version '1.14.10'
+}
+
+group = project.maven_group
+version = project.mod_version
+
+loom {
+    runs {
+        server {
+            server()
+            runDir 'run-selftest'
+            programArg '--nogui'
+            vmArg '-Dtachyon.selftest=true'
+            vmArg '-Dtachyon.selftest.loader=fabric'
+            vmArg '-Dtachyon.selftest.mc=1.21.11'
+            vmArg "-Dtachyon.selftest.report=${file('../reports/selftest-1.21.11-fabric.json').absolutePath}"
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+def coreJar = file('../core/build/libs/tachyoncore-core-2.0.0.jar')
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    implementation files(coreJar)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    archiveBaseName.set("${project.archives_name}-2.0.0-mc1.21.11-fabric-dev")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(zipTree(coreJar)) {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+}
+
+remapJar {
+    inputFile.set(jar.archiveFile)
+    archiveFileName.set("${project.archives_name}-${project.mod_version}-mc1.21.11-fabric.jar")
+    dependsOn(jar)
+}

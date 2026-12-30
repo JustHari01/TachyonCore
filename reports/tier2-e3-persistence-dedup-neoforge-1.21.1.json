@@ -1,0 +1,187 @@
+{
+  "generatedAtUtc": "2026-12-30T14:43:49.443118+00:00",
+  "loader": "neoforge",
+  "observerInjectedInCompetitors": false,
+  "win32ProcessHighQos": true,
+  "rounds": 1,
+  "results": {
+    "E1": {},
+    "E2": {},
+    "E3": {
+      "Pure_Vanilla": [
+        {
+          "scenario": "E3_ColdSaveReopenPersistence",
+          "loader": "neoforge",
+          "label": "Pure_Vanilla",
+          "win32ProcessHighQos": true,
+          "session1Exit": 0,
+          "session2Exit": 0,
+          "maxRegionDedupLogged": 0,
+          "auditAfterSave1": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 2929481,
+            "integrityOk": true
+          },
+          "auditAfterReopenSave2": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 2923230,
+            "integrityOk": true
+          },
+          "session1Errors": 0,
+          "session2Errors": 0
+        }
+      ],
+      "TachyonCore_Standalone_1JAR": [
+        {
+          "scenario": "E3_ColdSaveReopenPersistence",
+          "loader": "neoforge",
+          "label": "TachyonCore_Standalone_1JAR",
+          "win32ProcessHighQos": true,
+          "session1Exit": 0,
+          "session2Exit": 0,
+          "maxRegionDedupLogged": 46,
+          "auditAfterSave1": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 2934546,
+            "integrityOk": true
+          },
+          "auditAfterReopenSave2": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 2930006,
+            "integrityOk": true
+          },
+          "session1Errors": 0,
+          "session2Errors": 0
+        }
+      ],
+      "TachyonCore_Plus_Lithium": [
+        {
+          "scenario": "E3_ColdSaveReopenPersistence",
+          "loader": "neoforge",
+          "label": "TachyonCore_Plus_Lithium",
+          "win32ProcessHighQos": true,
+          "session1Exit": 0,
+          "session2Exit": 0,
+          "maxRegionDedupLogged": 46,
+          "auditAfterSave1": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 3370746,
+            "integrityOk": true
+          },
+          "auditAfterReopenSave2": {
+            "expectedChunks": 64,
+            "presentChunks": 64,
+            "validFullChunks": 64,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 3100249,
+            "integrityOk": true
+          },
+          "session1Errors": 0,
+          "session2Errors": 0
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "scenario": "E3_ColdSaveReopenPersistence",
+      "loader": "neoforge",
+      "label": "Pure_Vanilla",
+      "win32ProcessHighQos": true,
+      "session1Exit": 0,
+      "session2Exit": 0,
+      "maxRegionDedupLogged": 0,
+      "auditAfterSave1": {
+        "expectedChunks": 64,
+        "presentChunks": 64,
+        "validFullChunks": 64,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 2929481,
+        "integrityOk": true
+      },
+      "auditAfterReopenSave2": {
+        "expectedChunks": 64,
+        "presentChunks": 64,
+        "validFullChunks": 64,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 2923230,
+        "integrityOk": true
+      },
+      "session1Errors": 0,
+      "session2Errors": 0
+    },
+    {
+      "scenario": "E3_ColdSaveReopenPersistence",
+      "loader": "neoforge",
+      "label": "TachyonCore_Standalone_1JAR",
+      "win32ProcessHighQos": true,
+      "session1Exit": 0,
+      "session2Exit": 0,
+      "maxRegionDedupLogged": 46,
+      "auditAfterSave1": {
+        "expectedChunks": 64,
+        "presentChunks": 64,
+        "validFullChunks": 64,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 2934546,
+        "integrityOk": true
+      },
+      "auditAfterReopenSave2": {
+        "expectedChunks": 64,
+        "presentChunks": 64,
+        "validFullChunks": 64,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 2930006,
+        "integrityOk": true
+      },
+      "session1Errors": 0,
+      "session2Errors": 0
+    },
+    {
+      "scenario": "E3_ColdSaveReopenPersistence",
+      "loader": "neoforge",
+      "label": "TachyonCore_Plus_Lithium",
+      "win32ProcessHighQos": true,
+      "session1Exit": 0,
+      "session2Exit": 0,
+      "maxRegionDedupLogged": 46,
+      "auditAfterSave1": {
+        "expectedChunks": 64,
+        "presentChunks": 64,
+        "validFullChunks": 64,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 3370746,
+        "integrityOk": true
+      },
+      "auditAfterReopenSave2": {
+        "expectedChunks": 64,
+        "presentChunks": 64,
+        "validFullChunks": 64,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 3100249,
+        "integrityOk": true
+      },
+      "session1Errors": 0,
+      "session2Errors": 0
+    }
+  ],
+  "medians": {
+    "E1": {},
+    "E2": {}
+  }
+}

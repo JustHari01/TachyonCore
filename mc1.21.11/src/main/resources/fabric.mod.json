@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tachyoncore",
+  "version": "2.0.0",
+  "name": "TachyonCore",
+  "description": "TachyonCore v2.0.0 Omega Ceiling — 1-JAR Zero-Dependency Multi-Core, Dual-OS Rust SIMD (Windows PE64 + Linux ELF64), Hybrid OpenCL GPU & Mass-Multiplayer (100+ Players) Server Acceleration Engine for Minecraft 1.21.11 with Alpha Best-of-Best routing and native compatibility for Lithium, Valkyrien Skies 2, Distant Horizons, Create, and Immersive Portals.",
+  "authors": ["TachyonCore Engineering"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.tachyoncore.fabric.TachyonFabricMod"]
+  },
+  "mixins": [
+    "tachyoncore.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21.11 <1.21.12",
+    "java": ">=21"
+  }
+}

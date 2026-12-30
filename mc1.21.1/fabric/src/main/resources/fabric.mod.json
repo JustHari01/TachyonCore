@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tachyoncore",
+  "version": "2.0.0",
+  "name": "TachyonCore",
+  "description": "TachyonCore v2.0.0 (Omega Ceiling) — Pure Server-Side Optional Multi-Core, Dual-OS Rust SIMD (AVX2/BMI2/SSE4.2), Hybrid OpenCL GPU & 100-Player MMO Engine for Minecraft 1.21.1 Fabric with native compatibility for Lithium, Valkyrien Skies 2, Distant Horizons, Create, Immersive Portals, and createportal.",
+  "authors": ["TachyonCore Engineering"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.tachyoncore.fabric.TachyonFabricMod"]
+  },
+  "mixins": [
+    "tachyoncore.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": ">=1.21.1 <1.21.2",
+    "java": ">=21"
+  }
+}

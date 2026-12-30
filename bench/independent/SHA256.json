@@ -1,0 +1,77 @@
+{
+  "correctness/01-storage.patch": {
+    "sha256": "cda84b8e8929c38963202f2b89991894f77b31e7cfc55c2771a302ccf65787f6",
+    "peerHashAgreed": true,
+    "bytes": 73596
+  },
+  "correctness/storage-16.json": {
+    "sha256": "eb2dbe85d2c2a864af9cf16257f2580a275df1689e7cd491209ee60bad3e57a5",
+    "peerHashAgreed": true,
+    "bytes": 8992
+  },
+  "correctness/STORAGE-LEDGER.md": {
+    "sha256": "90fa05638358f14a6b061b780ab890110c99428704d9d7ef4634a75dca59fd9c",
+    "peerHashAgreed": false,
+    "bytes": 3766
+  },
+  "correctness/README.md": {
+    "sha256": "9ab2bed7bf10d2488e0548439ebb2134cbaf087bdb3206ecbc22419886bed7d2",
+    "peerHashAgreed": false,
+    "bytes": 8182
+  },
+  "correctness/check.py": {
+    "sha256": "b6b85aceb4f9805fc0c5051e5fc4e10967d4591cc17b855551a8cb7beca718e6",
+    "peerHashAgreed": false,
+    "bytes": 8811
+  },
+  "correctness/Regression.java": {
+    "sha256": "48815ce4f61f28dfecfd69116b5e77ac578d6aaa894988398c11751a875ab496",
+    "peerHashAgreed": false,
+    "bytes": 7424
+  },
+  "correctness/neoforge_world.py": {
+    "sha256": "cd9f3759d115ce4cbde05d8b1e6572afb82c1df1bc21c09249f30ae90f4ba2f1",
+    "peerHashAgreed": false,
+    "bytes": 15132
+  },
+  "correctness/codec-smoke.json": {
+    "sha256": "07ccc51e524988ce1c147a8a3cc82278f3d0e4897a51e9e1747753ba78206ae4",
+    "peerHashAgreed": false,
+    "bytes": 1515
+  },
+  "correctness/expanded-28.json": {
+    "sha256": "0e669e89fff3c3f91cb38e4fb3cccbd483ad0127d0775c9213bf52f030310523",
+    "peerHashAgreed": false,
+    "bytes": 11618
+  },
+  "correctness/02-wave.patch": {
+    "sha256": "098277133e20f3ff3e51e6113b56ff1909c0fd4e71a9add0a0cbe67746b9654b",
+    "peerHashAgreed": false,
+    "bytes": 7783
+  },
+  "correctness/03-extra-case.patch": {
+    "sha256": "a2e93e1e329550479a0e49b813d0ad4cf31dbf8c20ef731d72fb73d2cf64fc3e",
+    "peerHashAgreed": false,
+    "bytes": 8947
+  },
+  "correctness/storage-build-inventory.json": {
+    "sha256": "7cf445088fabfd8381da422c132ace1a840d9444aec1f79503f215e3ef830c88",
+    "peerHashAgreed": false,
+    "bytes": 25750
+  },
+  "hash-cache/probe.cjs": {
+    "sha256": "2a3c55cbe70ad6d155defee8954a1a9f9dc6db964e58acd352dca2734d155add",
+    "peerHashAgreed": true,
+    "bytes": 6157
+  },
+  "hash-cache/observed.json": {
+    "sha256": "af7de6b06ef56b17b59175466c1678a81ea0a2de5c93712acb60cf4a0067195b",
+    "peerHashAgreed": true,
+    "bytes": 161241
+  },
+  "hash-cache/README.md": {
+    "sha256": "f654d6e064bf3361e28c993cb7552910f19c675725ca9fb6e8a4ae9b07662805",
+    "peerHashAgreed": true,
+    "bytes": 12983
+  }
+}

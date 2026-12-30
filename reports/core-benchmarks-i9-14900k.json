@@ -1,0 +1,14 @@
+{
+  "simdTier": "Tier-1 Rust Native (AVX2+FMA+BMI2+SSE4.2+POPCNT)",
+  "nativeActive": true,
+  "topology": "Tier=EXTREME_HYBRID | CPU=32T/63GB (Reserved=2, P-Wave=16, BgEco=12, IO=Java21-VT) | QoS=TURBO_HARVEST (SysCPU=0%, GameCPU=3%, OtherApps=0%, WorkerScale=100%, Win32EcoQoS=ON(E-Core))",
+  "benchmarks": [
+    {"name": "AABB Entity Broadphase (N=2500)", "vanillaMs": 7.6423, "tachyonMs": 0.3414, "speedup": 22.38, "notes": "Tier-1 Rust Native (AVX2+FMA+BMI2+SSE4.2+POPCNT), SoA Sweep-and-Prune vs O(N^2) Object AABB"},
+    {"name": "3D Worldgen Noise (65536 samples)", "vanillaMs": 1.6363, "tachyonMs": 0.5057, "speedup": 3.24, "notes": "Tier-1 Rust Native (AVX2+FMA+BMI2+SSE4.2+POPCNT) AVX2+FMA batch vs Vanilla 2D GRADIENT[][]"},
+    {"name": "Multi-Core Spatial Entity Tick (N=6000)", "vanillaMs": 2.2144, "tachyonMs": 0.7460, "speedup": 2.97, "notes": "16 P-Wave workers, 16 islands, 1 wave(s)"},
+    {"name": "A* Pathfinding Node Cache (600x256 lookups)", "vanillaMs": 7.7292, "tachyonMs": 2.4632, "speedup": 3.14, "notes": "O(1) EpochLongObjectTable vs boxed computeIfAbsent + clear()"},
+    {"name": "Network VarInt Encode (1000000 ints)", "vanillaMs": 1.1885, "tachyonMs": 0.7666, "speedup": 1.55, "notes": "Branchless FastVarInt unrolled vs vanilla while loop"},
+    {"name": "Chunk 64KB Buffer Alloc (6000 chunks)", "vanillaMs": 26.8643, "tachyonMs": 0.2660, "speedup": 100.99, "notes": "Thread-Local SlabBufferPool (0 B GC) vs heap new byte[65536]"},
+    {"name": "Hybrid GPU+CPU 3D Field (131072 pts)", "vanillaMs": 3.2734, "tachyonMs": 1.5112, "speedup": 2.17, "notes": "HYBRID CPU+GPU Active [OpenCL GPU: NVIDIA GeForce GTX 1050 Ti (6 CUs, 4095 MB VRAM) | GPU=76.0 Msamples/s (85% split) + CPU=8.6 Msamples/s | Dispatches=15, GPUSamples=1671165]"}
+  ]
+}

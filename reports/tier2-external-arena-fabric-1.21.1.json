@@ -1,0 +1,648 @@
+{
+  "generatedAtUtc": "2026-12-30T14:45:32.915354+00:00",
+  "loader": "fabric",
+  "observerInjectedInCompetitors": false,
+  "win32ProcessHighQos": true,
+  "rounds": 2,
+  "results": {
+    "E1": {
+      "Pure_Vanilla_Fabric": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "fabric",
+          "label": "Pure_Vanilla_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 15.067,
+          "cold256WallSeconds": 5.594,
+          "coldCps": 45.763,
+          "windowCpuSeconds": 29.078,
+          "peakRssMiB": 2071.55,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16181181,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "fabric",
+          "label": "Pure_Vanilla_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 15.308,
+          "cold256WallSeconds": 5.749,
+          "coldCps": 44.529,
+          "windowCpuSeconds": 27.562,
+          "peakRssMiB": 2035.0,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16922920,
+            "integrityOk": true
+          }
+        }
+      ],
+      "TachyonCore_Standalone_Fabric": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "fabric",
+          "label": "TachyonCore_Standalone_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+              "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+            }
+          ],
+          "bootSeconds": 16.156,
+          "cold256WallSeconds": 2.253,
+          "coldCps": 113.627,
+          "windowCpuSeconds": 46.219,
+          "peakRssMiB": 2148.61,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16154020,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "fabric",
+          "label": "TachyonCore_Standalone_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+              "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+            }
+          ],
+          "bootSeconds": 15.54,
+          "cold256WallSeconds": 2.1939,
+          "coldCps": 116.687,
+          "windowCpuSeconds": 50.516,
+          "peakRssMiB": 2127.27,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16992737,
+            "integrityOk": true
+          }
+        }
+      ]
+    },
+    "E2": {
+      "Pure_Vanilla_Fabric": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "fabric",
+          "label": "Pure_Vanilla_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 12.43,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2171.64,
+          "wholeRunCpuSeconds": 232.3281,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.54847,
+            "wallSeconds": 25.132,
+            "tickSamples": 500,
+            "avgMspt": 51.0276,
+            "rollingAvgMspt": 54.0292,
+            "p50Mspt": 38.6243,
+            "p95Mspt": 114.7752,
+            "p99Mspt": 132.5056,
+            "maxMspt": 160.4809,
+            "effectiveTps": 19.597,
+            "windowCpuSeconds": 75.6094,
+            "gcCountDelta": 8,
+            "gcTimeDeltaMs": 57,
+            "peakHeapUsedMiB": 1488.68
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 1979.4,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 669.93,
+            "medianChunk25Ms": 953.05,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "fabric",
+          "label": "Pure_Vanilla_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 12.501,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2181.25,
+          "wholeRunCpuSeconds": 215.2969,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.267794,
+            "wallSeconds": 25.13,
+            "tickSamples": 500,
+            "avgMspt": 42.8065,
+            "rollingAvgMspt": 48.3952,
+            "p50Mspt": 31.561,
+            "p95Mspt": 115.3534,
+            "p99Mspt": 125.0241,
+            "maxMspt": 156.4207,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 71.125,
+            "gcCountDelta": 8,
+            "gcTimeDeltaMs": 57,
+            "peakHeapUsedMiB": 1498.11
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 1854.61,
+            "totalChunksReceived": 4835,
+            "minChunksPerBot": 199,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 621.75,
+            "medianChunk25Ms": 873.95,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ],
+      "TachyonCore_Standalone_Fabric": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "fabric",
+          "label": "TachyonCore_Standalone_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+              "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+            }
+          ],
+          "bootSeconds": 13.548,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2237.35,
+          "wholeRunCpuSeconds": 240.8125,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": true,
+            "jmxScaleErrMs": 0.891258,
+            "wallSeconds": 25.134,
+            "tickSamples": 500,
+            "avgMspt": 36.012,
+            "rollingAvgMspt": 37.8141,
+            "p50Mspt": 25.313,
+            "p95Mspt": 102.6124,
+            "p99Mspt": 116.0469,
+            "maxMspt": 126.2754,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 62.9063,
+            "gcCountDelta": 2,
+            "gcTimeDeltaMs": 19,
+            "peakHeapUsedMiB": 1524.92
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2066.12,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 748.65,
+            "medianChunk25Ms": 1041.29,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "fabric",
+          "label": "TachyonCore_Standalone_Fabric",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+              "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+            }
+          ],
+          "bootSeconds": 13.919,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2226.59,
+          "wholeRunCpuSeconds": 247.9375,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 2.420654,
+            "wallSeconds": 25.135,
+            "tickSamples": 500,
+            "avgMspt": 40.8585,
+            "rollingAvgMspt": 41.7057,
+            "p50Mspt": 29.8234,
+            "p95Mspt": 109.2164,
+            "p99Mspt": 124.9409,
+            "maxMspt": 198.0778,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 70.9219,
+            "gcCountDelta": 3,
+            "gcTimeDeltaMs": 29,
+            "peakHeapUsedMiB": 1507.97
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2106.68,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 736.14,
+            "medianChunk25Ms": 957.07,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ]
+    },
+    "E3": {}
+  },
+  "runs": [
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "fabric",
+      "label": "Pure_Vanilla_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 15.067,
+      "cold256WallSeconds": 5.594,
+      "coldCps": 45.763,
+      "windowCpuSeconds": 29.078,
+      "peakRssMiB": 2071.55,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16181181,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "fabric",
+      "label": "TachyonCore_Standalone_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+          "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+        }
+      ],
+      "bootSeconds": 16.156,
+      "cold256WallSeconds": 2.253,
+      "coldCps": 113.627,
+      "windowCpuSeconds": 46.219,
+      "peakRssMiB": 2148.61,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16154020,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "fabric",
+      "label": "TachyonCore_Standalone_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+          "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+        }
+      ],
+      "bootSeconds": 15.54,
+      "cold256WallSeconds": 2.1939,
+      "coldCps": 116.687,
+      "windowCpuSeconds": 50.516,
+      "peakRssMiB": 2127.27,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16992737,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "fabric",
+      "label": "Pure_Vanilla_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 15.308,
+      "cold256WallSeconds": 5.749,
+      "coldCps": 44.529,
+      "windowCpuSeconds": 27.562,
+      "peakRssMiB": 2035.0,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16922920,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "fabric",
+      "label": "Pure_Vanilla_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 12.43,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2171.64,
+      "wholeRunCpuSeconds": 232.3281,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.54847,
+        "wallSeconds": 25.132,
+        "tickSamples": 500,
+        "avgMspt": 51.0276,
+        "rollingAvgMspt": 54.0292,
+        "p50Mspt": 38.6243,
+        "p95Mspt": 114.7752,
+        "p99Mspt": 132.5056,
+        "maxMspt": 160.4809,
+        "effectiveTps": 19.597,
+        "windowCpuSeconds": 75.6094,
+        "gcCountDelta": 8,
+        "gcTimeDeltaMs": 57,
+        "peakHeapUsedMiB": 1488.68
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 1979.4,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 669.93,
+        "medianChunk25Ms": 953.05,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "fabric",
+      "label": "TachyonCore_Standalone_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+          "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+        }
+      ],
+      "bootSeconds": 13.548,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2237.35,
+      "wholeRunCpuSeconds": 240.8125,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": true,
+        "jmxScaleErrMs": 0.891258,
+        "wallSeconds": 25.134,
+        "tickSamples": 500,
+        "avgMspt": 36.012,
+        "rollingAvgMspt": 37.8141,
+        "p50Mspt": 25.313,
+        "p95Mspt": 102.6124,
+        "p99Mspt": 116.0469,
+        "maxMspt": 126.2754,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 62.9063,
+        "gcCountDelta": 2,
+        "gcTimeDeltaMs": 19,
+        "peakHeapUsedMiB": 1524.92
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2066.12,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 748.65,
+        "medianChunk25Ms": 1041.29,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "fabric",
+      "label": "TachyonCore_Standalone_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
+          "sha256": "e2d497da1634d3709045bce5816b58a657e078cae96487e95c1380749c163619"
+        }
+      ],
+      "bootSeconds": 13.919,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2226.59,
+      "wholeRunCpuSeconds": 247.9375,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 2.420654,
+        "wallSeconds": 25.135,
+        "tickSamples": 500,
+        "avgMspt": 40.8585,
+        "rollingAvgMspt": 41.7057,
+        "p50Mspt": 29.8234,
+        "p95Mspt": 109.2164,
+        "p99Mspt": 124.9409,
+        "maxMspt": 198.0778,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 70.9219,
+        "gcCountDelta": 3,
+        "gcTimeDeltaMs": 29,
+        "peakHeapUsedMiB": 1507.97
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2106.68,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 736.14,
+        "medianChunk25Ms": 957.07,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "fabric",
+      "label": "Pure_Vanilla_Fabric",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 12.501,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2181.25,
+      "wholeRunCpuSeconds": 215.2969,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.267794,
+        "wallSeconds": 25.13,
+        "tickSamples": 500,
+        "avgMspt": 42.8065,
+        "rollingAvgMspt": 48.3952,
+        "p50Mspt": 31.561,
+        "p95Mspt": 115.3534,
+        "p99Mspt": 125.0241,
+        "maxMspt": 156.4207,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 71.125,
+        "gcCountDelta": 8,
+        "gcTimeDeltaMs": 57,
+        "peakHeapUsedMiB": 1498.11
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 1854.61,
+        "totalChunksReceived": 4835,
+        "minChunksPerBot": 199,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 621.75,
+        "medianChunk25Ms": 873.95,
+        "errorCount": 0,
+        "errors": []
+      }
+    }
+  ],
+  "medians": {
+    "E1": {
+      "Pure_Vanilla_Fabric": {
+        "runs": 2,
+        "medianCold256WallSeconds": 5.6715,
+        "medianColdCps": 45.146,
+        "medianWindowCpuSeconds": 28.32,
+        "medianPeakRssMiB": 2053.28,
+        "allMcaIntegrityOk": true
+      },
+      "TachyonCore_Standalone_Fabric": {
+        "runs": 2,
+        "medianCold256WallSeconds": 2.2235,
+        "medianColdCps": 115.157,
+        "medianWindowCpuSeconds": 48.367,
+        "medianPeakRssMiB": 2137.94,
+        "allMcaIntegrityOk": true
+      }
+    },
+    "E2": {
+      "Pure_Vanilla_Fabric": {
+        "runs": 2,
+        "medianAvgMspt": 46.9171,
+        "medianRollingAvgMspt": 51.2122,
+        "medianP50Mspt": 35.0926,
+        "medianP95Mspt": 115.0643,
+        "medianP99Mspt": 128.7648,
+        "medianEffectiveTps": 19.799,
+        "medianWindowCpuSeconds": 73.367,
+        "medianPeakRssMiB": 2176.44,
+        "medianBotJoinReadyMs": 1917.01,
+        "allBotsReady": true
+      },
+      "TachyonCore_Standalone_Fabric": {
+        "runs": 2,
+        "medianAvgMspt": 38.4352,
+        "medianRollingAvgMspt": 39.7599,
+        "medianP50Mspt": 27.5682,
+        "medianP95Mspt": 105.9144,
+        "medianP99Mspt": 120.4939,
+        "medianEffectiveTps": 20.0,
+        "medianWindowCpuSeconds": 66.914,
+        "medianPeakRssMiB": 2231.97,
+        "medianBotJoinReadyMs": 2086.4,
+        "allBotsReady": true
+      }
+    }
+  }
+}

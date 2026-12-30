@@ -1,0 +1,52 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'dev.tachyoncore'
+version = '2.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+jar {
+    archiveBaseName = 'tachyoncore-core'
+    manifest {
+        attributes(
+            'Implementation-Title': 'TachyonCore Engine',
+            'Implementation-Version': project.version,
+            'Automatic-Module-Name': 'dev.tachyoncore.engine'
+        )
+    }
+}
+
+test {
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = true
+    }
+}
+
+tasks.register('runBenchmarks', JavaExec) {
+    group = 'verification'
+    description = 'Runs TachyonCore quantitative benchmark suite on host CPU'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.tachyoncore.engine.benchmark.TachyonBenchmarkSuite'
+    jvmArgs = ['-Xms1g', '-Xmx2g', '-XX:+UseG1GC']
+    args = [
+        file('../reports/core-benchmarks-i9-14900k.json').absolutePath,
+        file('../reports/core-benchmarks-i9-14900k.txt').absolutePath
+    ]
+}

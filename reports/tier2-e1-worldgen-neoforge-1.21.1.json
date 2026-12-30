@@ -1,0 +1,1014 @@
+{
+  "generatedAtUtc": "2026-12-30T14:17:51.945812+00:00",
+  "loader": "neoforge",
+  "observerInjectedInCompetitors": false,
+  "win32ProcessHighQos": true,
+  "rounds": 2,
+  "results": {
+    "E1": {
+      "Pure_Vanilla": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Pure_Vanilla",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 11.731,
+          "cold256WallSeconds": 5.8123,
+          "coldCps": 44.045,
+          "windowCpuSeconds": 30.984,
+          "peakRssMiB": 2011.06,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16986858,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Pure_Vanilla",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 11.484,
+          "cold256WallSeconds": 5.7015,
+          "coldCps": 44.901,
+          "windowCpuSeconds": 26.313,
+          "peakRssMiB": 2023.8,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16951496,
+            "integrityOk": true
+          }
+        }
+      ],
+      "Lithium": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 12.075,
+          "cold256WallSeconds": 5.3415,
+          "coldCps": 47.927,
+          "windowCpuSeconds": 28.922,
+          "peakRssMiB": 2141.46,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16978707,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 12.532,
+          "cold256WallSeconds": 5.4019,
+          "coldCps": 47.391,
+          "windowCpuSeconds": 28.609,
+          "peakRssMiB": 2095.09,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 17019700,
+            "integrityOk": true
+          }
+        }
+      ],
+      "Moonrise_Plus_Lithium": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Moonrise_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+              "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 11.322,
+          "cold256WallSeconds": 3.1746,
+          "coldCps": 80.641,
+          "windowCpuSeconds": 33.813,
+          "peakRssMiB": 2131.92,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16361472,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Moonrise_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+              "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 11.554,
+          "cold256WallSeconds": 3.3765,
+          "coldCps": 75.818,
+          "windowCpuSeconds": 33.438,
+          "peakRssMiB": 2144.53,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16370539,
+            "integrityOk": true
+          }
+        }
+      ],
+      "C2ME_ScalableLux_Noisium_Lithium": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "C2ME_ScalableLux_Noisium_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 13.145,
+          "cold256WallSeconds": 2.7188,
+          "coldCps": 94.159,
+          "windowCpuSeconds": 30.547,
+          "peakRssMiB": 2162.12,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16514905,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "C2ME_ScalableLux_Noisium_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 12.876,
+          "cold256WallSeconds": 2.7171,
+          "coldCps": 94.219,
+          "windowCpuSeconds": 28.844,
+          "peakRssMiB": 2109.35,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16484761,
+            "integrityOk": true
+          }
+        }
+      ],
+      "Ultimate_6Mod_Meta_Stack": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Ultimate_6Mod_Meta_Stack",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            },
+            {
+              "file": "ferritecore-7.0.3-neoforge.jar",
+              "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+            },
+            {
+              "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+              "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+            }
+          ],
+          "bootSeconds": 12.136,
+          "cold256WallSeconds": 2.4672,
+          "coldCps": 103.759,
+          "windowCpuSeconds": 27.266,
+          "peakRssMiB": 2053.42,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 17332173,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "Ultimate_6Mod_Meta_Stack",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            },
+            {
+              "file": "ferritecore-7.0.3-neoforge.jar",
+              "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+            },
+            {
+              "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+              "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+            }
+          ],
+          "bootSeconds": 12.543,
+          "cold256WallSeconds": 2.5698,
+          "coldCps": 99.619,
+          "windowCpuSeconds": 27.328,
+          "peakRssMiB": 2088.47,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16456342,
+            "integrityOk": true
+          }
+        }
+      ],
+      "TachyonCore_Standalone_1JAR": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "TachyonCore_Standalone_1JAR",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            }
+          ],
+          "bootSeconds": 12.127,
+          "cold256WallSeconds": 2.5709,
+          "coldCps": 99.574,
+          "windowCpuSeconds": 56.031,
+          "peakRssMiB": 2086.69,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16058393,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "TachyonCore_Standalone_1JAR",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            }
+          ],
+          "bootSeconds": 12.14,
+          "cold256WallSeconds": 2.449,
+          "coldCps": 104.534,
+          "windowCpuSeconds": 54.172,
+          "peakRssMiB": 2114.84,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16156664,
+            "integrityOk": true
+          }
+        }
+      ],
+      "TachyonCore_Plus_Lithium": [
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "TachyonCore_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 12.07,
+          "cold256WallSeconds": 2.0958,
+          "coldCps": 122.148,
+          "windowCpuSeconds": 43.859,
+          "peakRssMiB": 2094.85,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16993325,
+            "integrityOk": true
+          }
+        },
+        {
+          "scenario": "E1_Cold256Worldgen",
+          "loader": "neoforge",
+          "label": "TachyonCore_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 12.182,
+          "cold256WallSeconds": 2.6336,
+          "coldCps": 97.205,
+          "windowCpuSeconds": 53.453,
+          "peakRssMiB": 2131.36,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "mcaAudit": {
+            "expectedChunks": 256,
+            "presentChunks": 256,
+            "validFullChunks": 256,
+            "corruptedChunks": 0,
+            "totalDecompressedBytes": 16131427,
+            "integrityOk": true
+          }
+        }
+      ]
+    },
+    "E2": {},
+    "E3": {}
+  },
+  "runs": [
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Pure_Vanilla",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 11.731,
+      "cold256WallSeconds": 5.8123,
+      "coldCps": 44.045,
+      "windowCpuSeconds": 30.984,
+      "peakRssMiB": 2011.06,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16986858,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 12.075,
+      "cold256WallSeconds": 5.3415,
+      "coldCps": 47.927,
+      "windowCpuSeconds": 28.922,
+      "peakRssMiB": 2141.46,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16978707,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Moonrise_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+          "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 11.322,
+      "cold256WallSeconds": 3.1746,
+      "coldCps": 80.641,
+      "windowCpuSeconds": 33.813,
+      "peakRssMiB": 2131.92,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16361472,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "C2ME_ScalableLux_Noisium_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 13.145,
+      "cold256WallSeconds": 2.7188,
+      "coldCps": 94.159,
+      "windowCpuSeconds": 30.547,
+      "peakRssMiB": 2162.12,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16514905,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Ultimate_6Mod_Meta_Stack",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        },
+        {
+          "file": "ferritecore-7.0.3-neoforge.jar",
+          "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+        },
+        {
+          "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+          "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+        }
+      ],
+      "bootSeconds": 12.136,
+      "cold256WallSeconds": 2.4672,
+      "coldCps": 103.759,
+      "windowCpuSeconds": 27.266,
+      "peakRssMiB": 2053.42,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 17332173,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "TachyonCore_Standalone_1JAR",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        }
+      ],
+      "bootSeconds": 12.127,
+      "cold256WallSeconds": 2.5709,
+      "coldCps": 99.574,
+      "windowCpuSeconds": 56.031,
+      "peakRssMiB": 2086.69,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16058393,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "TachyonCore_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 12.07,
+      "cold256WallSeconds": 2.0958,
+      "coldCps": 122.148,
+      "windowCpuSeconds": 43.859,
+      "peakRssMiB": 2094.85,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16993325,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "TachyonCore_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 12.182,
+      "cold256WallSeconds": 2.6336,
+      "coldCps": 97.205,
+      "windowCpuSeconds": 53.453,
+      "peakRssMiB": 2131.36,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16131427,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "TachyonCore_Standalone_1JAR",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        }
+      ],
+      "bootSeconds": 12.14,
+      "cold256WallSeconds": 2.449,
+      "coldCps": 104.534,
+      "windowCpuSeconds": 54.172,
+      "peakRssMiB": 2114.84,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16156664,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Ultimate_6Mod_Meta_Stack",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        },
+        {
+          "file": "ferritecore-7.0.3-neoforge.jar",
+          "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+        },
+        {
+          "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+          "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+        }
+      ],
+      "bootSeconds": 12.543,
+      "cold256WallSeconds": 2.5698,
+      "coldCps": 99.619,
+      "windowCpuSeconds": 27.328,
+      "peakRssMiB": 2088.47,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16456342,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "C2ME_ScalableLux_Noisium_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 12.876,
+      "cold256WallSeconds": 2.7171,
+      "coldCps": 94.219,
+      "windowCpuSeconds": 28.844,
+      "peakRssMiB": 2109.35,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16484761,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Moonrise_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+          "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 11.554,
+      "cold256WallSeconds": 3.3765,
+      "coldCps": 75.818,
+      "windowCpuSeconds": 33.438,
+      "peakRssMiB": 2144.53,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16370539,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 12.532,
+      "cold256WallSeconds": 5.4019,
+      "coldCps": 47.391,
+      "windowCpuSeconds": 28.609,
+      "peakRssMiB": 2095.09,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 17019700,
+        "integrityOk": true
+      }
+    },
+    {
+      "scenario": "E1_Cold256Worldgen",
+      "loader": "neoforge",
+      "label": "Pure_Vanilla",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 11.484,
+      "cold256WallSeconds": 5.7015,
+      "coldCps": 44.901,
+      "windowCpuSeconds": 26.313,
+      "peakRssMiB": 2023.8,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "mcaAudit": {
+        "expectedChunks": 256,
+        "presentChunks": 256,
+        "validFullChunks": 256,
+        "corruptedChunks": 0,
+        "totalDecompressedBytes": 16951496,
+        "integrityOk": true
+      }
+    }
+  ],
+  "medians": {
+    "E1": {
+      "Pure_Vanilla": {
+        "runs": 2,
+        "medianCold256WallSeconds": 5.7569,
+        "medianColdCps": 44.473,
+        "medianWindowCpuSeconds": 28.648,
+        "medianPeakRssMiB": 2017.43,
+        "allMcaIntegrityOk": true
+      },
+      "Lithium": {
+        "runs": 2,
+        "medianCold256WallSeconds": 5.3717,
+        "medianColdCps": 47.659,
+        "medianWindowCpuSeconds": 28.766,
+        "medianPeakRssMiB": 2118.28,
+        "allMcaIntegrityOk": true
+      },
+      "Moonrise_Plus_Lithium": {
+        "runs": 2,
+        "medianCold256WallSeconds": 3.2755,
+        "medianColdCps": 78.23,
+        "medianWindowCpuSeconds": 33.626,
+        "medianPeakRssMiB": 2138.23,
+        "allMcaIntegrityOk": true
+      },
+      "C2ME_ScalableLux_Noisium_Lithium": {
+        "runs": 2,
+        "medianCold256WallSeconds": 2.718,
+        "medianColdCps": 94.189,
+        "medianWindowCpuSeconds": 29.696,
+        "medianPeakRssMiB": 2135.73,
+        "allMcaIntegrityOk": true
+      },
+      "Ultimate_6Mod_Meta_Stack": {
+        "runs": 2,
+        "medianCold256WallSeconds": 2.5185,
+        "medianColdCps": 101.689,
+        "medianWindowCpuSeconds": 27.297,
+        "medianPeakRssMiB": 2070.94,
+        "allMcaIntegrityOk": true
+      },
+      "TachyonCore_Standalone_1JAR": {
+        "runs": 2,
+        "medianCold256WallSeconds": 2.5099,
+        "medianColdCps": 102.054,
+        "medianWindowCpuSeconds": 55.102,
+        "medianPeakRssMiB": 2100.77,
+        "allMcaIntegrityOk": true
+      },
+      "TachyonCore_Plus_Lithium": {
+        "runs": 2,
+        "medianCold256WallSeconds": 2.3647,
+        "medianColdCps": 109.677,
+        "medianWindowCpuSeconds": 48.656,
+        "medianPeakRssMiB": 2113.11,
+        "allMcaIntegrityOk": true
+      }
+    },
+    "E2": {}
+  }
+}

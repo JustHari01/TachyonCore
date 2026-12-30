@@ -1,0 +1,95 @@
+{
+  "scope": "Synthetic stubbed loader callbacks and real JVM core source. Not a server, NBT, Mixin injection or timing benchmark.",
+  "jdk": "javac 21.0.9",
+  "fixture_sha256": {
+    "Regression.java": "48815ce4f61f28dfecfd69116b5e77ac578d6aaa894988398c11751a875ab496",
+    "check.py": "b6b85aceb4f9805fc0c5051e5fc4e10967d4591cc17b855551a8cb7beca718e6"
+  },
+  "baseline": [
+    {
+      "version": "mc1.21.1/common",
+      "revision": "7cb07d941932bbb3585bc1d2e6e9f96b475cc956",
+      "sha256": {
+        "core/src/main/java/dev/tachyoncore/engine/chunk/AsyncRegionIoCache.java": "bd9be26e39f21988d4160b4085bdc9899854efe478452e51745801faa5784d5e",
+        "core/src/main/java/dev/tachyoncore/engine/config/TachyonConfig.java": "38f345e626f3f55711cd4bde4974f2f083f2e709790173ea91fb528d4c6d3eab",
+        "core/src/main/java/dev/tachyoncore/engine/nativeaccel/NativeBridge.java": "c040497145818b3f9a073ada2964fd39df4888389575fcd7cfd7391f585d58c5",
+        "core/src/main/java/dev/tachyoncore/engine/nativeaccel/JavaSuperwordKernel.java": "8ec3b3e95b8b69d3872fe9ac0e81cdb3b7b62fa014956199c137af5a9e0deec4",
+        "core/src/main/java/dev/tachyoncore/engine/nativeaccel/SimdKernel.java": "d4303c7ecaeb4aac3315d703c6a2b3ac735b764d58c3611facd658ca3613eeb3",
+        "core/src/main/java/dev/tachyoncore/engine/telemetry/CpsTelemetry.java": "1455897eb5e369b17b9a9f243197c6c6e3a9e2e20abdda8d1bd15a3b96501c00",
+        "core/src/main/java/dev/tachyoncore/engine/telemetry/TickTelemetry.java": "69665b7970c9c3aff42ae1cc64debed400dc728fe82be90533dd1d5a98953c23",
+        "core/src/main/java/dev/tachyoncore/engine/spatial/DeferredMutationJournal.java": "9b9430b41d48dbf2a9635d833c785c2cf2f74540e52a1765e89e4f838e3f870d",
+        "core/src/main/java/dev/tachyoncore/engine/scheduler/TachyonWorkerThread.java": "a5e491e4fac1545e98ada0a5cf86ab367196018575761046d91dd166fe8b533e",
+        "core/src/main/java/dev/tachyoncore/engine/scheduler/ParallelWaveBarrier.java": "50cd9ed8a7bb107494a9ee39375df5f3b94e597ccc88e7e5a17630a62c9e3a45",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java": "22c4146b3b1e9fc40abb89a5cf8c53726887bd3c82a9020909840b7545f07195",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileStorageAccessor.java": "e12d448a49027d726be010ad315d044bad9a1726699eb86614897836cfde808e",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java": "a577a78db4f7944e55c4ab91b0acce0f064cab9bb77b0198e06883bc8f40a7a6",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonRegionPresenceAccess.java": "b956b66f4bbd8de9894d29c6b25db11660ac9e83e7bbd51d76420fc68ef77000",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java": "626057c9662c0fd1f6ba8521d9e1271a48bde284bdeeb383e250ff6b05eb86b1",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java": "100170890dfe8290b4af20edf06cac90c40c32107fdec95726e0d2a10eddc370"
+      },
+      "raw": "absent-region\tOK\tinitial index, empty fixture directory\r\nstore-over-negative\tOK\tabsent then store HEAD\r\nstore-at-capacity\tFAIL\tstore markers=16384; disk still absent; first queued region visible=false\r\nsnapshot-from-caller\tFAIL\tcaller changed index 1, cache returned 9\r\nsnapshot-to-caller\tFAIL\tconsumer changed index 1, cache returned 7\r\nlru-lock\tFAIL\tobserved gets=5, gets without exclusive lock=4\r\nidentical-commit-1\tOK\tsame committed bytes\r\ndirect-buffer-rewrite\tFAIL\tsubsequent old bytes skipped=true\r\nidentical-commit-2\tOK\tsame committed bytes\r\nfailed-rewrite\tFAIL\tsubsequent old bytes skipped=true\r\nprefetch-once\tOK\tvalid prefetch=A\r\nsame-uuid-new-world\tFAIL\tB received=A\r\nabsent-prefetch\tFAIL\tfile created after absent probe: cancelled-empty\r\nsave-window\tFAIL\tprefetch between HEAD and save RETURN: B0\r\ndetached-future\tFAIL\tA received late read from B: B1\r\nexecutor-rejected\tFAIL\tescaped rejection=true\r\n",
+      "cases": {
+        "absent-region": "OK",
+        "store-over-negative": "OK",
+        "store-at-capacity": "FAIL",
+        "snapshot-from-caller": "FAIL",
+        "snapshot-to-caller": "FAIL",
+        "lru-lock": "FAIL",
+        "identical-commit-1": "OK",
+        "direct-buffer-rewrite": "FAIL",
+        "identical-commit-2": "OK",
+        "failed-rewrite": "FAIL",
+        "prefetch-once": "OK",
+        "same-uuid-new-world": "FAIL",
+        "absent-prefetch": "FAIL",
+        "save-window": "FAIL",
+        "detached-future": "FAIL",
+        "executor-rejected": "FAIL"
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "version": "mc1.21.1/common",
+      "revision": "working_tree",
+      "sha256": {
+        "core/src/main/java/dev/tachyoncore/engine/chunk/AsyncRegionIoCache.java": "dbfba9a0dd1dc5de929ae74521e80baa7f8f2fc195965698d761b9c100a2b842",
+        "core/src/main/java/dev/tachyoncore/engine/config/TachyonConfig.java": "38f345e626f3f55711cd4bde4974f2f083f2e709790173ea91fb528d4c6d3eab",
+        "core/src/main/java/dev/tachyoncore/engine/nativeaccel/NativeBridge.java": "c040497145818b3f9a073ada2964fd39df4888389575fcd7cfd7391f585d58c5",
+        "core/src/main/java/dev/tachyoncore/engine/nativeaccel/JavaSuperwordKernel.java": "8ec3b3e95b8b69d3872fe9ac0e81cdb3b7b62fa014956199c137af5a9e0deec4",
+        "core/src/main/java/dev/tachyoncore/engine/nativeaccel/SimdKernel.java": "d4303c7ecaeb4aac3315d703c6a2b3ac735b764d58c3611facd658ca3613eeb3",
+        "core/src/main/java/dev/tachyoncore/engine/telemetry/CpsTelemetry.java": "1455897eb5e369b17b9a9f243197c6c6e3a9e2e20abdda8d1bd15a3b96501c00",
+        "core/src/main/java/dev/tachyoncore/engine/telemetry/TickTelemetry.java": "69665b7970c9c3aff42ae1cc64debed400dc728fe82be90533dd1d5a98953c23",
+        "core/src/main/java/dev/tachyoncore/engine/spatial/DeferredMutationJournal.java": "9b9430b41d48dbf2a9635d833c785c2cf2f74540e52a1765e89e4f838e3f870d",
+        "core/src/main/java/dev/tachyoncore/engine/scheduler/TachyonWorkerThread.java": "a5e491e4fac1545e98ada0a5cf86ab367196018575761046d91dd166fe8b533e",
+        "core/src/main/java/dev/tachyoncore/engine/scheduler/ParallelWaveBarrier.java": "50cd9ed8a7bb107494a9ee39375df5f3b94e597ccc88e7e5a17630a62c9e3a45",
+        "core/src/main/java/dev/tachyoncore/engine/chunk/RegionPresenceIndex.java": "83319cb2898984ff16961b367df9f0ea723cb1a2953aa6c83778e1c165a6870c",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/IOWorkerMixin.java": "cce4e9de93bd87ada9610e8463644f3ea765118816e86d714afb7afe137778f8",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileStorageAccessor.java": "e12d448a49027d726be010ad315d044bad9a1726699eb86614897836cfde808e",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/RegionFileMixin.java": "988f59f3768fee3002645a6ada1057aa76564e89338577889dead75224109d68",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonRegionPresenceAccess.java": "b956b66f4bbd8de9894d29c6b25db11660ac9e83e7bbd51d76420fc68ef77000",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/TachyonAsyncPlayerDataCache.java": "8e1dacf2ff1c41f623ad707881d985762bb6981537260ff2024457d360940144",
+        "mc1.21.1/common/src/main/java/dev/tachyoncore/mc/mixin/PlayerDataStorageMixin.java": "df83679aec3b58c36ba03d2b8a6e7d7cf7bec09c395ee400005d98dabcc3dd83"
+      },
+      "raw": "absent-region\tOK\tinitial index, empty fixture directory\r\nstore-over-negative\tOK\tabsent then store HEAD\r\nstore-at-capacity\tOK\tstore markers=16384; disk still absent; first queued region visible=true\r\nsnapshot-from-caller\tOK\tcaller changed index 1, cache returned 2\r\nsnapshot-to-caller\tOK\tconsumer changed index 1, cache returned 2\r\nlru-lock\tOK\tobserved gets=5, gets without exclusive lock=0\r\nidentical-commit-1\tOK\tsame committed bytes\r\ndirect-buffer-rewrite\tOK\tsubsequent old bytes skipped=false\r\nidentical-commit-2\tOK\tsame committed bytes\r\nfailed-rewrite\tOK\tsubsequent old bytes skipped=false\r\nprefetch-once\tOK\tvalid prefetch=A\r\nsame-uuid-new-world\tOK\tB received=fallback\r\nabsent-prefetch\tOK\tfile created after absent probe: fallback\r\nsave-window\tOK\tprefetch between HEAD and save RETURN: fallback\r\ndetached-future\tOK\tA received late read from B: fallback\r\nexecutor-rejected\tOK\tescaped rejection=false\r\n",
+      "cases": {
+        "absent-region": "OK",
+        "store-over-negative": "OK",
+        "store-at-capacity": "OK",
+        "snapshot-from-caller": "OK",
+        "snapshot-to-caller": "OK",
+        "lru-lock": "OK",
+        "identical-commit-1": "OK",
+        "direct-buffer-rewrite": "OK",
+        "identical-commit-2": "OK",
+        "failed-rewrite": "OK",
+        "prefetch-once": "OK",
+        "same-uuid-new-world": "OK",
+        "absent-prefetch": "OK",
+        "save-window": "OK",
+        "detached-future": "OK",
+        "executor-rejected": "OK"
+      }
+    }
+  ]
+}

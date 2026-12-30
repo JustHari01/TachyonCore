@@ -1,0 +1,2393 @@
+{
+  "generatedAtUtc": "2026-12-30T14:22:38.546408+00:00",
+  "loader": "neoforge",
+  "observerInjectedInCompetitors": false,
+  "win32ProcessHighQos": true,
+  "rounds": 3,
+  "results": {
+    "E1": {},
+    "E2": {
+      "Pure_Vanilla": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Pure_Vanilla",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 10.813,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2163.34,
+          "wholeRunCpuSeconds": 243.8594,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": true,
+            "jmxScaleErrMs": 3.009472,
+            "wallSeconds": 25.466,
+            "tickSamples": 400,
+            "avgMspt": 54.5697,
+            "rollingAvgMspt": 62.4776,
+            "p50Mspt": 39.6987,
+            "p95Mspt": 134.3637,
+            "p99Mspt": 149.8233,
+            "maxMspt": 232.8637,
+            "effectiveTps": 18.325,
+            "windowCpuSeconds": 89.8594,
+            "gcCountDelta": 9,
+            "gcTimeDeltaMs": 72,
+            "peakHeapUsedMiB": 1470.82
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2751.83,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 1181.05,
+            "medianChunk25Ms": 1696.01,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Pure_Vanilla",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 8.948,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2103.41,
+          "wholeRunCpuSeconds": 217.7656,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": true,
+            "jmxScaleErrMs": 0.174194,
+            "wallSeconds": 25.47,
+            "tickSamples": 400,
+            "avgMspt": 53.6895,
+            "rollingAvgMspt": 55.6066,
+            "p50Mspt": 46.9284,
+            "p95Mspt": 121.8245,
+            "p99Mspt": 135.8587,
+            "maxMspt": 152.0375,
+            "effectiveTps": 18.626,
+            "windowCpuSeconds": 77.1719,
+            "gcCountDelta": 7,
+            "gcTimeDeltaMs": 54,
+            "peakHeapUsedMiB": 1437.29
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2021.64,
+            "totalChunksReceived": 4869,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 833.28,
+            "medianChunk25Ms": 1190.47,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Pure_Vanilla",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [],
+          "bootSeconds": 9.257,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2146.68,
+          "wholeRunCpuSeconds": 216.9219,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": true,
+            "jmxScaleErrMs": 0.136459,
+            "wallSeconds": 25.159,
+            "tickSamples": 400,
+            "avgMspt": 50.4792,
+            "rollingAvgMspt": 55.0969,
+            "p50Mspt": 35.4561,
+            "p95Mspt": 129.408,
+            "p99Mspt": 142.6635,
+            "maxMspt": 168.0683,
+            "effectiveTps": 19.81,
+            "windowCpuSeconds": 71.8438,
+            "gcCountDelta": 10,
+            "gcTimeDeltaMs": 92,
+            "peakHeapUsedMiB": 1502.69
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2240.12,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 864.17,
+            "medianChunk25Ms": 1203.85,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ],
+      "TachyonCore_Standalone_1JAR": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "TachyonCore_Standalone_1JAR",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            }
+          ],
+          "bootSeconds": 9.752,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2205.25,
+          "wholeRunCpuSeconds": 237.5469,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.88029,
+            "wallSeconds": 25.428,
+            "tickSamples": 500,
+            "avgMspt": 41.289,
+            "rollingAvgMspt": 45.1361,
+            "p50Mspt": 27.6214,
+            "p95Mspt": 112.1447,
+            "p99Mspt": 133.43,
+            "maxMspt": 169.4556,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 73.9375,
+            "gcCountDelta": 6,
+            "gcTimeDeltaMs": 54,
+            "peakHeapUsedMiB": 1473.51
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2009.45,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 852.53,
+            "medianChunk25Ms": 1148.03,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "TachyonCore_Standalone_1JAR",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            }
+          ],
+          "bootSeconds": 9.84,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2234.36,
+          "wholeRunCpuSeconds": 241.0781,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.974362,
+            "wallSeconds": 25.144,
+            "tickSamples": 500,
+            "avgMspt": 43.4859,
+            "rollingAvgMspt": 45.4907,
+            "p50Mspt": 31.0016,
+            "p95Mspt": 110.1367,
+            "p99Mspt": 134.0693,
+            "maxMspt": 224.3761,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 72.125,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 40,
+            "peakHeapUsedMiB": 1515.66
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2077.96,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4008,
+            "medianPlayLoginMs": 903.34,
+            "medianChunk25Ms": 1185.26,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "TachyonCore_Standalone_1JAR",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            }
+          ],
+          "bootSeconds": 9.743,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2219.81,
+          "wholeRunCpuSeconds": 250.7344,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 1.834511,
+            "wallSeconds": 25.136,
+            "tickSamples": 500,
+            "avgMspt": 47.9142,
+            "rollingAvgMspt": 49.8794,
+            "p50Mspt": 37.8939,
+            "p95Mspt": 107.6169,
+            "p99Mspt": 127.6655,
+            "maxMspt": 149.4786,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 79.2344,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 34,
+            "peakHeapUsedMiB": 1495.75
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2015,
+            "totalChunksReceived": 4869,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 784.21,
+            "medianChunk25Ms": 1054.54,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ],
+      "Lithium": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 9.598,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2161.2,
+          "wholeRunCpuSeconds": 237.9844,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.826483,
+            "wallSeconds": 25.141,
+            "tickSamples": 500,
+            "avgMspt": 46.2608,
+            "rollingAvgMspt": 48.7307,
+            "p50Mspt": 35.0867,
+            "p95Mspt": 113.9036,
+            "p99Mspt": 136.2481,
+            "maxMspt": 156.0845,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 81.7813,
+            "gcCountDelta": 7,
+            "gcTimeDeltaMs": 51,
+            "peakHeapUsedMiB": 1457.99
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2026.62,
+            "totalChunksReceived": 4864,
+            "minChunksPerBot": 198,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 817.66,
+            "medianChunk25Ms": 1150.29,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 9.843,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2146.87,
+          "wholeRunCpuSeconds": 278.8594,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 7.985407,
+            "wallSeconds": 25.151,
+            "tickSamples": 400,
+            "avgMspt": 60.4215,
+            "rollingAvgMspt": 60.3376,
+            "p50Mspt": 53.6926,
+            "p95Mspt": 121.894,
+            "p99Mspt": 142.1142,
+            "maxMspt": 212.88,
+            "effectiveTps": 16.55,
+            "windowCpuSeconds": 108.3125,
+            "gcCountDelta": 6,
+            "gcTimeDeltaMs": 54,
+            "peakHeapUsedMiB": 1422.91
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2080.2,
+            "totalChunksReceived": 4814,
+            "minChunksPerBot": 193,
+            "totalMovesSent": 4008,
+            "medianPlayLoginMs": 812.83,
+            "medianChunk25Ms": 1147,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 9.57,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2141.87,
+          "wholeRunCpuSeconds": 215.7969,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.370605,
+            "wallSeconds": 25.133,
+            "tickSamples": 500,
+            "avgMspt": 37.168,
+            "rollingAvgMspt": 41.5578,
+            "p50Mspt": 24.6207,
+            "p95Mspt": 113.0168,
+            "p99Mspt": 123.8268,
+            "maxMspt": 165.1605,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 72.1719,
+            "gcCountDelta": 7,
+            "gcTimeDeltaMs": 44,
+            "peakHeapUsedMiB": 1436.11
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2192.2,
+            "totalChunksReceived": 4858,
+            "minChunksPerBot": 193,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 838.82,
+            "medianChunk25Ms": 1154.57,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ],
+      "TachyonCore_Plus_Lithium": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "TachyonCore_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 10.249,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2207.03,
+          "wholeRunCpuSeconds": 256.5938,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": true,
+            "jmxScaleErrMs": 0.236658,
+            "wallSeconds": 25.135,
+            "tickSamples": 500,
+            "avgMspt": 44.9311,
+            "rollingAvgMspt": 46.4327,
+            "p50Mspt": 33.8789,
+            "p95Mspt": 107.5926,
+            "p99Mspt": 124.941,
+            "maxMspt": 133.9191,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 74.2031,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 37,
+            "peakHeapUsedMiB": 1502.49
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2864.21,
+            "totalChunksReceived": 4869,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 1142.39,
+            "medianChunk25Ms": 1486.71,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "TachyonCore_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 10.482,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2187.2,
+          "wholeRunCpuSeconds": 242.0781,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 1.513223,
+            "wallSeconds": 25.137,
+            "tickSamples": 500,
+            "avgMspt": 43.2827,
+            "rollingAvgMspt": 44.5176,
+            "p50Mspt": 34.357,
+            "p95Mspt": 108.7309,
+            "p99Mspt": 127.6112,
+            "maxMspt": 148.0188,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 73.1094,
+            "gcCountDelta": 2,
+            "gcTimeDeltaMs": 13,
+            "peakHeapUsedMiB": 1480.33
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2013.72,
+            "totalChunksReceived": 4914,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 755.61,
+            "medianChunk25Ms": 1009.62,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "TachyonCore_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+              "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 10.183,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2190.48,
+          "wholeRunCpuSeconds": 224.3906,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.553488,
+            "wallSeconds": 25.129,
+            "tickSamples": 500,
+            "avgMspt": 34.6349,
+            "rollingAvgMspt": 35.7318,
+            "p50Mspt": 23.919,
+            "p95Mspt": 94.6009,
+            "p99Mspt": 116.0911,
+            "maxMspt": 142.3521,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 60.7813,
+            "gcCountDelta": 2,
+            "gcTimeDeltaMs": 14,
+            "peakHeapUsedMiB": 1494.95
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2396.71,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 907.21,
+            "medianChunk25Ms": 1233.65,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ],
+      "Moonrise_Plus_Lithium": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Moonrise_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+              "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 9.934,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2194.16,
+          "wholeRunCpuSeconds": 236.1562,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": true,
+            "jmxScaleErrMs": 1.306619,
+            "wallSeconds": 25.131,
+            "tickSamples": 500,
+            "avgMspt": 46.0543,
+            "rollingAvgMspt": 48.2688,
+            "p50Mspt": 33.8206,
+            "p95Mspt": 109.4946,
+            "p99Mspt": 119.8666,
+            "maxMspt": 135.8905,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 69.4375,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 36,
+            "peakHeapUsedMiB": 1520.7
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2787.43,
+            "totalChunksReceived": 4869,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4008,
+            "medianPlayLoginMs": 880.23,
+            "medianChunk25Ms": 1470.08,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Moonrise_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+              "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 9.538,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2369.09,
+          "wholeRunCpuSeconds": 227.3906,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.485118,
+            "wallSeconds": 25.128,
+            "tickSamples": 500,
+            "avgMspt": 42.5348,
+            "rollingAvgMspt": 47.5002,
+            "p50Mspt": 31.3832,
+            "p95Mspt": 110.5357,
+            "p99Mspt": 121.3599,
+            "maxMspt": 132.9203,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 68.6875,
+            "gcCountDelta": 4,
+            "gcTimeDeltaMs": 27,
+            "peakHeapUsedMiB": 1662.78
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2511.28,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 828.17,
+            "medianChunk25Ms": 1441.64,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Moonrise_Plus_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+              "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 9.61,
+          "exitCode": 0,
+          "errorLogLines": 0,
+          "peakRssMiB": 2213.12,
+          "wholeRunCpuSeconds": 237.5625,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 1.295037,
+            "wallSeconds": 25.372,
+            "tickSamples": 500,
+            "avgMspt": 50.5329,
+            "rollingAvgMspt": 53.1013,
+            "p50Mspt": 39.1054,
+            "p95Mspt": 113.1339,
+            "p99Mspt": 124.3157,
+            "maxMspt": 130.1633,
+            "effectiveTps": 19.789,
+            "windowCpuSeconds": 76.9531,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 32,
+            "peakHeapUsedMiB": 1511.6
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2513.48,
+            "totalChunksReceived": 4824,
+            "minChunksPerBot": 201,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 718.13,
+            "medianChunk25Ms": 1343.04,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ],
+      "C2ME_ScalableLux_Noisium_Lithium": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "C2ME_ScalableLux_Noisium_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 11.36,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "peakRssMiB": 2297.53,
+          "wholeRunCpuSeconds": 258.1875,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 0.37034,
+            "wallSeconds": 25.485,
+            "tickSamples": 500,
+            "avgMspt": 41.5284,
+            "rollingAvgMspt": 43.1156,
+            "p50Mspt": 32.0376,
+            "p95Mspt": 106.2974,
+            "p99Mspt": 121.4557,
+            "maxMspt": 124.7115,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 68.4375,
+            "gcCountDelta": 3,
+            "gcTimeDeltaMs": 21,
+            "peakHeapUsedMiB": 1546.95
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2464.14,
+            "totalChunksReceived": 5542,
+            "minChunksPerBot": 223,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 850.78,
+            "medianChunk25Ms": 1232.53,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "C2ME_ScalableLux_Noisium_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 11.417,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "peakRssMiB": 2332.46,
+          "wholeRunCpuSeconds": 273.5156,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 1.437046,
+            "wallSeconds": 25.13,
+            "tickSamples": 500,
+            "avgMspt": 48.4327,
+            "rollingAvgMspt": 48.7252,
+            "p50Mspt": 39.9187,
+            "p95Mspt": 106.2615,
+            "p99Mspt": 118.9119,
+            "maxMspt": 129.0348,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 75.1563,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 40,
+            "peakHeapUsedMiB": 1566.79
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2515.26,
+            "totalChunksReceived": 5537,
+            "minChunksPerBot": 223,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 984.78,
+            "medianChunk25Ms": 1369.11,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "C2ME_ScalableLux_Noisium_Lithium",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            }
+          ],
+          "bootSeconds": 11.451,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "peakRssMiB": 2293.0,
+          "wholeRunCpuSeconds": 287.3438,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 1.339288,
+            "wallSeconds": 25.135,
+            "tickSamples": 500,
+            "avgMspt": 51.9607,
+            "rollingAvgMspt": 54.5847,
+            "p50Mspt": 41.5362,
+            "p95Mspt": 111.6353,
+            "p99Mspt": 124.3393,
+            "maxMspt": 133.3879,
+            "effectiveTps": 19.245,
+            "windowCpuSeconds": 77.1094,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 41,
+            "peakHeapUsedMiB": 1568.81
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2860.2,
+            "totalChunksReceived": 5537,
+            "minChunksPerBot": 223,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 1060.18,
+            "medianChunk25Ms": 1490.36,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ],
+      "Ultimate_6Mod_Meta_Stack": [
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Ultimate_6Mod_Meta_Stack",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            },
+            {
+              "file": "ferritecore-7.0.3-neoforge.jar",
+              "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+            },
+            {
+              "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+              "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+            }
+          ],
+          "bootSeconds": 11.104,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "peakRssMiB": 2346.95,
+          "wholeRunCpuSeconds": 261.1875,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 1.82085,
+            "wallSeconds": 25.136,
+            "tickSamples": 500,
+            "avgMspt": 48.0214,
+            "rollingAvgMspt": 50.0641,
+            "p50Mspt": 38.5023,
+            "p95Mspt": 107.8113,
+            "p99Mspt": 116.7856,
+            "maxMspt": 121.4092,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 69.6094,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 31,
+            "peakHeapUsedMiB": 1552.92
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2243.53,
+            "totalChunksReceived": 5520,
+            "minChunksPerBot": 223,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 703.9,
+            "medianChunk25Ms": 1014.93,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Ultimate_6Mod_Meta_Stack",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            },
+            {
+              "file": "ferritecore-7.0.3-neoforge.jar",
+              "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+            },
+            {
+              "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+              "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+            }
+          ],
+          "bootSeconds": 11.167,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "peakRssMiB": 2355.56,
+          "wholeRunCpuSeconds": 265.7812,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 3.445531,
+            "wallSeconds": 25.138,
+            "tickSamples": 500,
+            "avgMspt": 49.3675,
+            "rollingAvgMspt": 50.4558,
+            "p50Mspt": 38.4961,
+            "p95Mspt": 108.388,
+            "p99Mspt": 120.3467,
+            "maxMspt": 145.1288,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 74.6406,
+            "gcCountDelta": 3,
+            "gcTimeDeltaMs": 18,
+            "peakHeapUsedMiB": 1560.28
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2587.97,
+            "totalChunksReceived": 5499,
+            "minChunksPerBot": 223,
+            "totalMovesSent": 4032,
+            "medianPlayLoginMs": 880.46,
+            "medianChunk25Ms": 1214.98,
+            "errorCount": 0,
+            "errors": []
+          }
+        },
+        {
+          "scenario": "E2_Live24Bot600Mob256HopperArena",
+          "loader": "neoforge",
+          "label": "Ultimate_6Mod_Meta_Stack",
+          "observerInjected": false,
+          "win32ProcessHighQos": true,
+          "mods": [
+            {
+              "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+              "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+            },
+            {
+              "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+              "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+            },
+            {
+              "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+              "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+            },
+            {
+              "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+              "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+            },
+            {
+              "file": "ferritecore-7.0.3-neoforge.jar",
+              "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+            },
+            {
+              "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+              "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+            }
+          ],
+          "bootSeconds": 10.996,
+          "exitCode": 0,
+          "errorLogLines": 2,
+          "peakRssMiB": 2301.17,
+          "wholeRunCpuSeconds": 267.5938,
+          "jmx": {
+            "observerInjected": false,
+            "jmxMBean": "net.minecraft.server:type=Server",
+            "jmxScaleVerified": false,
+            "jmxScaleErrMs": 6.335071,
+            "wallSeconds": 25.128,
+            "tickSamples": 500,
+            "avgMspt": 49.5042,
+            "rollingAvgMspt": 50.407,
+            "p50Mspt": 41.8162,
+            "p95Mspt": 107.4773,
+            "p99Mspt": 118.9591,
+            "maxMspt": 126.4236,
+            "effectiveTps": 20.0,
+            "windowCpuSeconds": 76.9063,
+            "gcCountDelta": 5,
+            "gcTimeDeltaMs": 32,
+            "peakHeapUsedMiB": 1502.25
+          },
+          "tcpBots": {
+            "botCount": 24,
+            "readyCount": 24,
+            "allReadyMs": 2434.14,
+            "totalChunksReceived": 5596,
+            "minChunksPerBot": 223,
+            "totalMovesSent": 4056,
+            "medianPlayLoginMs": 769.87,
+            "medianChunk25Ms": 1090.35,
+            "errorCount": 0,
+            "errors": []
+          }
+        }
+      ]
+    },
+    "E3": {}
+  },
+  "runs": [
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Pure_Vanilla",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 10.813,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2163.34,
+      "wholeRunCpuSeconds": 243.8594,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": true,
+        "jmxScaleErrMs": 3.009472,
+        "wallSeconds": 25.466,
+        "tickSamples": 400,
+        "avgMspt": 54.5697,
+        "rollingAvgMspt": 62.4776,
+        "p50Mspt": 39.6987,
+        "p95Mspt": 134.3637,
+        "p99Mspt": 149.8233,
+        "maxMspt": 232.8637,
+        "effectiveTps": 18.325,
+        "windowCpuSeconds": 89.8594,
+        "gcCountDelta": 9,
+        "gcTimeDeltaMs": 72,
+        "peakHeapUsedMiB": 1470.82
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2751.83,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 1181.05,
+        "medianChunk25Ms": 1696.01,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "TachyonCore_Standalone_1JAR",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        }
+      ],
+      "bootSeconds": 9.752,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2205.25,
+      "wholeRunCpuSeconds": 237.5469,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.88029,
+        "wallSeconds": 25.428,
+        "tickSamples": 500,
+        "avgMspt": 41.289,
+        "rollingAvgMspt": 45.1361,
+        "p50Mspt": 27.6214,
+        "p95Mspt": 112.1447,
+        "p99Mspt": 133.43,
+        "maxMspt": 169.4556,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 73.9375,
+        "gcCountDelta": 6,
+        "gcTimeDeltaMs": 54,
+        "peakHeapUsedMiB": 1473.51
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2009.45,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 852.53,
+        "medianChunk25Ms": 1148.03,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 9.598,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2161.2,
+      "wholeRunCpuSeconds": 237.9844,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.826483,
+        "wallSeconds": 25.141,
+        "tickSamples": 500,
+        "avgMspt": 46.2608,
+        "rollingAvgMspt": 48.7307,
+        "p50Mspt": 35.0867,
+        "p95Mspt": 113.9036,
+        "p99Mspt": 136.2481,
+        "maxMspt": 156.0845,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 81.7813,
+        "gcCountDelta": 7,
+        "gcTimeDeltaMs": 51,
+        "peakHeapUsedMiB": 1457.99
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2026.62,
+        "totalChunksReceived": 4864,
+        "minChunksPerBot": 198,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 817.66,
+        "medianChunk25Ms": 1150.29,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "TachyonCore_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 10.249,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2207.03,
+      "wholeRunCpuSeconds": 256.5938,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": true,
+        "jmxScaleErrMs": 0.236658,
+        "wallSeconds": 25.135,
+        "tickSamples": 500,
+        "avgMspt": 44.9311,
+        "rollingAvgMspt": 46.4327,
+        "p50Mspt": 33.8789,
+        "p95Mspt": 107.5926,
+        "p99Mspt": 124.941,
+        "maxMspt": 133.9191,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 74.2031,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 37,
+        "peakHeapUsedMiB": 1502.49
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2864.21,
+        "totalChunksReceived": 4869,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 1142.39,
+        "medianChunk25Ms": 1486.71,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Moonrise_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+          "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 9.934,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2194.16,
+      "wholeRunCpuSeconds": 236.1562,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": true,
+        "jmxScaleErrMs": 1.306619,
+        "wallSeconds": 25.131,
+        "tickSamples": 500,
+        "avgMspt": 46.0543,
+        "rollingAvgMspt": 48.2688,
+        "p50Mspt": 33.8206,
+        "p95Mspt": 109.4946,
+        "p99Mspt": 119.8666,
+        "maxMspt": 135.8905,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 69.4375,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 36,
+        "peakHeapUsedMiB": 1520.7
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2787.43,
+        "totalChunksReceived": 4869,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4008,
+        "medianPlayLoginMs": 880.23,
+        "medianChunk25Ms": 1470.08,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "C2ME_ScalableLux_Noisium_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 11.36,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "peakRssMiB": 2297.53,
+      "wholeRunCpuSeconds": 258.1875,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.37034,
+        "wallSeconds": 25.485,
+        "tickSamples": 500,
+        "avgMspt": 41.5284,
+        "rollingAvgMspt": 43.1156,
+        "p50Mspt": 32.0376,
+        "p95Mspt": 106.2974,
+        "p99Mspt": 121.4557,
+        "maxMspt": 124.7115,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 68.4375,
+        "gcCountDelta": 3,
+        "gcTimeDeltaMs": 21,
+        "peakHeapUsedMiB": 1546.95
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2464.14,
+        "totalChunksReceived": 5542,
+        "minChunksPerBot": 223,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 850.78,
+        "medianChunk25Ms": 1232.53,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Ultimate_6Mod_Meta_Stack",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        },
+        {
+          "file": "ferritecore-7.0.3-neoforge.jar",
+          "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+        },
+        {
+          "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+          "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+        }
+      ],
+      "bootSeconds": 11.104,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "peakRssMiB": 2346.95,
+      "wholeRunCpuSeconds": 261.1875,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 1.82085,
+        "wallSeconds": 25.136,
+        "tickSamples": 500,
+        "avgMspt": 48.0214,
+        "rollingAvgMspt": 50.0641,
+        "p50Mspt": 38.5023,
+        "p95Mspt": 107.8113,
+        "p99Mspt": 116.7856,
+        "maxMspt": 121.4092,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 69.6094,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 31,
+        "peakHeapUsedMiB": 1552.92
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2243.53,
+        "totalChunksReceived": 5520,
+        "minChunksPerBot": 223,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 703.9,
+        "medianChunk25Ms": 1014.93,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Ultimate_6Mod_Meta_Stack",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        },
+        {
+          "file": "ferritecore-7.0.3-neoforge.jar",
+          "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+        },
+        {
+          "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+          "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+        }
+      ],
+      "bootSeconds": 11.167,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "peakRssMiB": 2355.56,
+      "wholeRunCpuSeconds": 265.7812,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 3.445531,
+        "wallSeconds": 25.138,
+        "tickSamples": 500,
+        "avgMspt": 49.3675,
+        "rollingAvgMspt": 50.4558,
+        "p50Mspt": 38.4961,
+        "p95Mspt": 108.388,
+        "p99Mspt": 120.3467,
+        "maxMspt": 145.1288,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 74.6406,
+        "gcCountDelta": 3,
+        "gcTimeDeltaMs": 18,
+        "peakHeapUsedMiB": 1560.28
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2587.97,
+        "totalChunksReceived": 5499,
+        "minChunksPerBot": 223,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 880.46,
+        "medianChunk25Ms": 1214.98,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "C2ME_ScalableLux_Noisium_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 11.417,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "peakRssMiB": 2332.46,
+      "wholeRunCpuSeconds": 273.5156,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 1.437046,
+        "wallSeconds": 25.13,
+        "tickSamples": 500,
+        "avgMspt": 48.4327,
+        "rollingAvgMspt": 48.7252,
+        "p50Mspt": 39.9187,
+        "p95Mspt": 106.2615,
+        "p99Mspt": 118.9119,
+        "maxMspt": 129.0348,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 75.1563,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 40,
+        "peakHeapUsedMiB": 1566.79
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2515.26,
+        "totalChunksReceived": 5537,
+        "minChunksPerBot": 223,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 984.78,
+        "medianChunk25Ms": 1369.11,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Moonrise_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+          "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 9.538,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2369.09,
+      "wholeRunCpuSeconds": 227.3906,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.485118,
+        "wallSeconds": 25.128,
+        "tickSamples": 500,
+        "avgMspt": 42.5348,
+        "rollingAvgMspt": 47.5002,
+        "p50Mspt": 31.3832,
+        "p95Mspt": 110.5357,
+        "p99Mspt": 121.3599,
+        "maxMspt": 132.9203,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 68.6875,
+        "gcCountDelta": 4,
+        "gcTimeDeltaMs": 27,
+        "peakHeapUsedMiB": 1662.78
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2511.28,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 828.17,
+        "medianChunk25Ms": 1441.64,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "TachyonCore_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 10.482,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2187.2,
+      "wholeRunCpuSeconds": 242.0781,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 1.513223,
+        "wallSeconds": 25.137,
+        "tickSamples": 500,
+        "avgMspt": 43.2827,
+        "rollingAvgMspt": 44.5176,
+        "p50Mspt": 34.357,
+        "p95Mspt": 108.7309,
+        "p99Mspt": 127.6112,
+        "maxMspt": 148.0188,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 73.1094,
+        "gcCountDelta": 2,
+        "gcTimeDeltaMs": 13,
+        "peakHeapUsedMiB": 1480.33
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2013.72,
+        "totalChunksReceived": 4914,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 755.61,
+        "medianChunk25Ms": 1009.62,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 9.843,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2146.87,
+      "wholeRunCpuSeconds": 278.8594,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 7.985407,
+        "wallSeconds": 25.151,
+        "tickSamples": 400,
+        "avgMspt": 60.4215,
+        "rollingAvgMspt": 60.3376,
+        "p50Mspt": 53.6926,
+        "p95Mspt": 121.894,
+        "p99Mspt": 142.1142,
+        "maxMspt": 212.88,
+        "effectiveTps": 16.55,
+        "windowCpuSeconds": 108.3125,
+        "gcCountDelta": 6,
+        "gcTimeDeltaMs": 54,
+        "peakHeapUsedMiB": 1422.91
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2080.2,
+        "totalChunksReceived": 4814,
+        "minChunksPerBot": 193,
+        "totalMovesSent": 4008,
+        "medianPlayLoginMs": 812.83,
+        "medianChunk25Ms": 1147,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "TachyonCore_Standalone_1JAR",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        }
+      ],
+      "bootSeconds": 9.84,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2234.36,
+      "wholeRunCpuSeconds": 241.0781,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.974362,
+        "wallSeconds": 25.144,
+        "tickSamples": 500,
+        "avgMspt": 43.4859,
+        "rollingAvgMspt": 45.4907,
+        "p50Mspt": 31.0016,
+        "p95Mspt": 110.1367,
+        "p99Mspt": 134.0693,
+        "maxMspt": 224.3761,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 72.125,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 40,
+        "peakHeapUsedMiB": 1515.66
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2077.96,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4008,
+        "medianPlayLoginMs": 903.34,
+        "medianChunk25Ms": 1185.26,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Pure_Vanilla",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 8.948,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2103.41,
+      "wholeRunCpuSeconds": 217.7656,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": true,
+        "jmxScaleErrMs": 0.174194,
+        "wallSeconds": 25.47,
+        "tickSamples": 400,
+        "avgMspt": 53.6895,
+        "rollingAvgMspt": 55.6066,
+        "p50Mspt": 46.9284,
+        "p95Mspt": 121.8245,
+        "p99Mspt": 135.8587,
+        "maxMspt": 152.0375,
+        "effectiveTps": 18.626,
+        "windowCpuSeconds": 77.1719,
+        "gcCountDelta": 7,
+        "gcTimeDeltaMs": 54,
+        "peakHeapUsedMiB": 1437.29
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2021.64,
+        "totalChunksReceived": 4869,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 833.28,
+        "medianChunk25Ms": 1190.47,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Pure_Vanilla",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [],
+      "bootSeconds": 9.257,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2146.68,
+      "wholeRunCpuSeconds": 216.9219,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": true,
+        "jmxScaleErrMs": 0.136459,
+        "wallSeconds": 25.159,
+        "tickSamples": 400,
+        "avgMspt": 50.4792,
+        "rollingAvgMspt": 55.0969,
+        "p50Mspt": 35.4561,
+        "p95Mspt": 129.408,
+        "p99Mspt": 142.6635,
+        "maxMspt": 168.0683,
+        "effectiveTps": 19.81,
+        "windowCpuSeconds": 71.8438,
+        "gcCountDelta": 10,
+        "gcTimeDeltaMs": 92,
+        "peakHeapUsedMiB": 1502.69
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2240.12,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 864.17,
+        "medianChunk25Ms": 1203.85,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "TachyonCore_Standalone_1JAR",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        }
+      ],
+      "bootSeconds": 9.743,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2219.81,
+      "wholeRunCpuSeconds": 250.7344,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 1.834511,
+        "wallSeconds": 25.136,
+        "tickSamples": 500,
+        "avgMspt": 47.9142,
+        "rollingAvgMspt": 49.8794,
+        "p50Mspt": 37.8939,
+        "p95Mspt": 107.6169,
+        "p99Mspt": 127.6655,
+        "maxMspt": 149.4786,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 79.2344,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 34,
+        "peakHeapUsedMiB": 1495.75
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2015,
+        "totalChunksReceived": 4869,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 784.21,
+        "medianChunk25Ms": 1054.54,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 9.57,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2141.87,
+      "wholeRunCpuSeconds": 215.7969,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.370605,
+        "wallSeconds": 25.133,
+        "tickSamples": 500,
+        "avgMspt": 37.168,
+        "rollingAvgMspt": 41.5578,
+        "p50Mspt": 24.6207,
+        "p95Mspt": 113.0168,
+        "p99Mspt": 123.8268,
+        "maxMspt": 165.1605,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 72.1719,
+        "gcCountDelta": 7,
+        "gcTimeDeltaMs": 44,
+        "peakHeapUsedMiB": 1436.11
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2192.2,
+        "totalChunksReceived": 4858,
+        "minChunksPerBot": 193,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 838.82,
+        "medianChunk25Ms": 1154.57,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "TachyonCore_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
+          "sha256": "f58c49ff6aef7c0f6fb3c47ff91255893f2abe59a8e37a47f8d4db362599c132"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 10.183,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2190.48,
+      "wholeRunCpuSeconds": 224.3906,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 0.553488,
+        "wallSeconds": 25.129,
+        "tickSamples": 500,
+        "avgMspt": 34.6349,
+        "rollingAvgMspt": 35.7318,
+        "p50Mspt": 23.919,
+        "p95Mspt": 94.6009,
+        "p99Mspt": 116.0911,
+        "maxMspt": 142.3521,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 60.7813,
+        "gcCountDelta": 2,
+        "gcTimeDeltaMs": 14,
+        "peakHeapUsedMiB": 1494.95
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2396.71,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 907.21,
+        "medianChunk25Ms": 1233.65,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Moonrise_Plus_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "Moonrise-NeoForge-0.1.0-beta.15+2eae1b1.jar",
+          "sha256": "70f2f968efe0e577f364bcc0718c9c80f305d3c8a1751d17bd90cb5d83bc284b"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 9.61,
+      "exitCode": 0,
+      "errorLogLines": 0,
+      "peakRssMiB": 2213.12,
+      "wholeRunCpuSeconds": 237.5625,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 1.295037,
+        "wallSeconds": 25.372,
+        "tickSamples": 500,
+        "avgMspt": 50.5329,
+        "rollingAvgMspt": 53.1013,
+        "p50Mspt": 39.1054,
+        "p95Mspt": 113.1339,
+        "p99Mspt": 124.3157,
+        "maxMspt": 130.1633,
+        "effectiveTps": 19.789,
+        "windowCpuSeconds": 76.9531,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 32,
+        "peakHeapUsedMiB": 1511.6
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2513.48,
+        "totalChunksReceived": 4824,
+        "minChunksPerBot": 201,
+        "totalMovesSent": 4032,
+        "medianPlayLoginMs": 718.13,
+        "medianChunk25Ms": 1343.04,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "C2ME_ScalableLux_Noisium_Lithium",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        }
+      ],
+      "bootSeconds": 11.451,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "peakRssMiB": 2293.0,
+      "wholeRunCpuSeconds": 287.3438,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 1.339288,
+        "wallSeconds": 25.135,
+        "tickSamples": 500,
+        "avgMspt": 51.9607,
+        "rollingAvgMspt": 54.5847,
+        "p50Mspt": 41.5362,
+        "p95Mspt": 111.6353,
+        "p99Mspt": 124.3393,
+        "maxMspt": 133.3879,
+        "effectiveTps": 19.245,
+        "windowCpuSeconds": 77.1094,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 41,
+        "peakHeapUsedMiB": 1568.81
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2860.2,
+        "totalChunksReceived": 5537,
+        "minChunksPerBot": 223,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 1060.18,
+        "medianChunk25Ms": 1490.36,
+        "errorCount": 0,
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E2_Live24Bot600Mob256HopperArena",
+      "loader": "neoforge",
+      "label": "Ultimate_6Mod_Meta_Stack",
+      "observerInjected": false,
+      "win32ProcessHighQos": true,
+      "mods": [
+        {
+          "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+          "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+        },
+        {
+          "file": "ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar",
+          "sha256": "74340a37af858014ecf66068054bed3ab778b22d24956d348a2ec2bc3c585cb5"
+        },
+        {
+          "file": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+          "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c"
+        },
+        {
+          "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+          "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+        },
+        {
+          "file": "ferritecore-7.0.3-neoforge.jar",
+          "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+        },
+        {
+          "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+          "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
+        }
+      ],
+      "bootSeconds": 10.996,
+      "exitCode": 0,
+      "errorLogLines": 2,
+      "peakRssMiB": 2301.17,
+      "wholeRunCpuSeconds": 267.5938,
+      "jmx": {
+        "observerInjected": false,
+        "jmxMBean": "net.minecraft.server:type=Server",
+        "jmxScaleVerified": false,
+        "jmxScaleErrMs": 6.335071,
+        "wallSeconds": 25.128,
+        "tickSamples": 500,
+        "avgMspt": 49.5042,
+        "rollingAvgMspt": 50.407,
+        "p50Mspt": 41.8162,
+        "p95Mspt": 107.4773,
+        "p99Mspt": 118.9591,
+        "maxMspt": 126.4236,
+        "effectiveTps": 20.0,
+        "windowCpuSeconds": 76.9063,
+        "gcCountDelta": 5,
+        "gcTimeDeltaMs": 32,
+        "peakHeapUsedMiB": 1502.25
+      },
+      "tcpBots": {
+        "botCount": 24,
+        "readyCount": 24,
+        "allReadyMs": 2434.14,
+        "totalChunksReceived": 5596,
+        "minChunksPerBot": 223,
+        "totalMovesSent": 4056,
+        "medianPlayLoginMs": 769.87,
+        "medianChunk25Ms": 1090.35,
+        "errorCount": 0,
+        "errors": []
+      }
+    }
+  ],
+  "medians": {
+    "E1": {},
+    "E2": {
+      "Pure_Vanilla": {
+        "runs": 3,
+        "medianAvgMspt": 53.6895,
+        "medianRollingAvgMspt": 55.6066,
+        "medianP50Mspt": 39.6987,
+        "medianP95Mspt": 129.408,
+        "medianP99Mspt": 142.6635,
+        "medianEffectiveTps": 18.626,
+        "medianWindowCpuSeconds": 77.172,
+        "medianPeakRssMiB": 2146.68,
+        "medianBotJoinReadyMs": 2240.12,
+        "allBotsReady": true
+      },
+      "TachyonCore_Standalone_1JAR": {
+        "runs": 3,
+        "medianAvgMspt": 43.4859,
+        "medianRollingAvgMspt": 45.4907,
+        "medianP50Mspt": 31.0016,
+        "medianP95Mspt": 110.1367,
+        "medianP99Mspt": 133.43,
+        "medianEffectiveTps": 20.0,
+        "medianWindowCpuSeconds": 73.938,
+        "medianPeakRssMiB": 2219.81,
+        "medianBotJoinReadyMs": 2015,
+        "allBotsReady": true
+      },
+      "Lithium": {
+        "runs": 3,
+        "medianAvgMspt": 46.2608,
+        "medianRollingAvgMspt": 48.7307,
+        "medianP50Mspt": 35.0867,
+        "medianP95Mspt": 113.9036,
+        "medianP99Mspt": 136.2481,
+        "medianEffectiveTps": 20.0,
+        "medianWindowCpuSeconds": 81.781,
+        "medianPeakRssMiB": 2146.87,
+        "medianBotJoinReadyMs": 2080.2,
+        "allBotsReady": true
+      },
+      "TachyonCore_Plus_Lithium": {
+        "runs": 3,
+        "medianAvgMspt": 43.2827,
+        "medianRollingAvgMspt": 44.5176,
+        "medianP50Mspt": 33.8789,
+        "medianP95Mspt": 107.5926,
+        "medianP99Mspt": 124.941,
+        "medianEffectiveTps": 20.0,
+        "medianWindowCpuSeconds": 73.109,
+        "medianPeakRssMiB": 2190.48,
+        "medianBotJoinReadyMs": 2396.71,
+        "allBotsReady": true
+      },
+      "Moonrise_Plus_Lithium": {
+        "runs": 3,
+        "medianAvgMspt": 46.0543,
+        "medianRollingAvgMspt": 48.2688,
+        "medianP50Mspt": 33.8206,
+        "medianP95Mspt": 110.5357,
+        "medianP99Mspt": 121.3599,
+        "medianEffectiveTps": 20.0,
+        "medianWindowCpuSeconds": 69.438,
+        "medianPeakRssMiB": 2213.12,
+        "medianBotJoinReadyMs": 2513.48,
+        "allBotsReady": true
+      },
+      "C2ME_ScalableLux_Noisium_Lithium": {
+        "runs": 3,
+        "medianAvgMspt": 48.4327,
+        "medianRollingAvgMspt": 48.7252,
+        "medianP50Mspt": 39.9187,
+        "medianP95Mspt": 106.2974,
+        "medianP99Mspt": 121.4557,
+        "medianEffectiveTps": 20.0,
+        "medianWindowCpuSeconds": 75.156,
+        "medianPeakRssMiB": 2297.53,
+        "medianBotJoinReadyMs": 2515.26,
+        "allBotsReady": true
+      },
+      "Ultimate_6Mod_Meta_Stack": {
+        "runs": 3,
+        "medianAvgMspt": 49.3675,
+        "medianRollingAvgMspt": 50.407,
+        "medianP50Mspt": 38.5023,
+        "medianP95Mspt": 107.8113,
+        "medianP99Mspt": 118.9591,
+        "medianEffectiveTps": 20.0,
+        "medianWindowCpuSeconds": 74.641,
+        "medianPeakRssMiB": 2346.95,
+        "medianBotJoinReadyMs": 2434.14,
+        "allBotsReady": true
+      }
+    }
+  }
+}

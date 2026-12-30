@@ -1,0 +1,145 @@
+diff --git a/bench/correctness/Regression.java b/bench/correctness/Regression.java
+index 6c8a906..ba2bed8 100644
+--- a/bench/correctness/Regression.java
++++ b/bench/correctness/Regression.java
+@@ -132,7 +132,125 @@ public final class Regression {
+         try { TachyonAsyncPlayerDataCache.prefetch(ID); } catch(RejectedExecutionException e){thrown=true;}
+         check("executor-rejected",!thrown&&"fallback".equals(consume()),"escaped rejection="+thrown);
+     }
++    static void extraStorage() throws Exception {
++        RF r=new RF();
++        byte[] bytes={0,1,2,3,4,5};
++        ByteBuffer slice=ByteBuffer.wrap(bytes,1,4).slice().position(1).limit(3);
++        if(r.head(20,slice))throw new AssertionError();
++        slice.position(slice.limit());
++        r.commit(20,slice);
++        check("slice-offset-and-position",r.head(20,ByteBuffer.wrap(new byte[]{2,3})),"expected exact [2,3] after original slice consumed");
++        var ro=ByteBuffer.wrap(new byte[]{7,8}).asReadOnlyBuffer();
++        if(r.head(20,ro))throw new AssertionError();
++        r.commit(20,ro);
++        check("read-only-rewrite",!r.head(20,ByteBuffer.wrap(new byte[]{2,3})),"read-only heap replacement invalidates old bytes");
++        var cfg=dev.tachyoncore.engine.config.TachyonConfig.get();
++        var a=ByteBuffer.wrap(new byte[]{8});
++        cfg.regionWriteDedupEnabled=false;
++        try {if(r.head(22,a))throw new AssertionError(); r.commit(22,a);}
++        finally {cfg.regionWriteDedupEnabled=true;}
++        check("disabled-does-not-admit",!r.head(22,a),"no dedup state produced when disabled");
++        r.commit(22,a);
++        hook(RegionFileMixin.class,"invalidateClosedRegion").invoke(r,new CallbackInfo());
++        check("close-invalidates",!r.head(22,a),"no old commit after close");
++        var c=new AsyncRegionIoCache(1<<20);
++        Object t1=new Object(),t2=new Object();
++        boolean same,other;
++        try {
++            Class<?>[] signature={int.class,Object.class,long.class,byte[].class,int.class,int.class};
++            var test=AsyncRegionIoCache.class.getMethod("matchesExactCached",signature);
++            AsyncRegionIoCache.class.getMethod("storeCommitted",signature).invoke(c,-7,t1,7L,bytes,0,6);
++            same=(boolean)test.invoke(c,-7,t1,7L,bytes,0,6);
++            other=(boolean)test.invoke(c,-7,t2,7L,bytes,0,6);
++        }catch(NoSuchMethodException e){
++            c.storeCommitted(-7,7L,bytes,0,6);
++            same=c.matchesExactCached(-7,7L,bytes,0,6);
++            other=c.matchesExactCached(-7,7L,bytes,0,6);
++        }
++        check("region-token-collision",same&&!other,"forced same signed region hash; same owner="+same+", different owner="+other);
++        TopologyAwareScheduler.reject=false;
++        TachyonAsyncPlayerDataCache.prefetch(ID);
++        try{TachyonAsyncPlayerDataCache.class.getMethod("clearForServerStop").invoke(null);}
++        catch(NoSuchMethodException ignored){}
++        TachyonAsyncPlayerDataCache.registerPlayerDir(Path.of("world-a").toFile());
++        check("same-path-restart",consume().equals("fallback"),"direct call to stop helper, if present, not transformed server callback");
++    }
++    static void await(CountDownLatch l) {
++        try { if(!l.await(4,TimeUnit.SECONDS))throw new AssertionError("fixture latch timeout"); }
++        catch(InterruptedException e){ throw new AssertionError(e); }
++    }
++    static void close(ParallelWaveBarrier b) throws Exception {
++        b.shutdown();
++        for(Thread t:b.getWorkers()){t.join(3000);if(t.isAlive())throw new AssertionError("worker remains live");}
++    }
++    static void waves() throws Exception {
++        Thread main=Thread.currentThread();
++        ParallelWaveBarrier b=new ParallelWaveBarrier(1,"test-worker-failure-");
++        try {
++            var failure=new IllegalStateException("worker callback");
++            AtomicReference<Throwable> unhandled=new AtomicReference<>();
++            var worker=b.getWorkers()[0];
++            worker.setUncaughtExceptionHandler((t,e)->unhandled.set(e));
++            CountDownLatch started=new CountDownLatch(1);
++            Throwable owner=null;
++            try {
++                b.executeWave(16,index->{
++                    if(Thread.currentThread()!=main) {
++                        worker.getJournal().record(4,()->{});
++                        started.countDown();
++                        throw failure;
++                    }
++                },()->{await(started);return false;});
++            }catch(Throwable t){owner=t;}
++            if(owner==null)worker.join(1000);
++            check("worker-propagates",owner==failure,"owner="+owner+"; uncaught="+unhandled.get());
++            check("worker-survives",worker.isAlive(),"alive="+worker.isAlive());
++            check("journal-is-empty-after-abort",worker.getJournal().size()==0,"uncommitted actions="+worker.getJournal().size());
++            AtomicInteger total=new AtomicInteger();
++            b.executeWave(8,index->total.incrementAndGet(),null);
++            check("next-wave",total.get()==8,"next-wave work="+total.get());
++        } finally {close(b);}
++        b=new ParallelWaveBarrier(1,"test-pump-failure-");
++        try {
++            CountDownLatch started=new CountDownLatch(1), release=new CountDownLatch(1), stopped=new CountDownLatch(1);
++            AtomicInteger pumps=new AtomicInteger();
++            var fault=new IllegalArgumentException("owner pump");
++            Throwable caught=null;
++            try {
++                b.executeWave(2,index->{
++                    if(Thread.currentThread()!=main) {
++                        started.countDown();await(release);stopped.countDown();
++                    }
++                },()->{
++                    if(pumps.incrementAndGet()==1){await(started);throw fault;}
++                    release.countDown();
++                    return false;
++                });
++            } catch(Throwable t){caught=t;}
++            finally {
++                check("pump-joins-workers",caught==fault&&stopped.getCount()==0,"propagated="+(caught==fault)+"; running at return="+stopped.getCount());
++                release.countDown();
++            }
++        }finally{close(b);}
++        b=new ParallelWaveBarrier(2,"test-journal-order-");
++        try{
++            CountDownLatch both=new CountDownLatch(2);
++            List<String> seq=new ArrayList<>();
++            b.executeWave(3,index->{
++                if(index==2)return;
++                var w=(dev.tachyoncore.engine.scheduler.TachyonWorkerThread) Thread.currentThread();
++                if(index==0)w.getJournal().record(99,()->{});
++                if(index<2){
++                    w.getJournal().record(42,()->seq.add(String.valueOf(index)));
++                    both.countDown();await(both);
++                }
++            },()->{await(both);return false;});
++            var js=Arrays.stream(b.getWorkers()).map(w->w.getJournal()).toArray(dev.tachyoncore.engine.spatial.DeferredMutationJournal[]::new);
++            dev.tachyoncore.engine.spatial.DeferredMutationJournal.replayDeterministically(js);
++            check("journal-worker-task-order",seq.equals(List.of("0","1")),"same-key worker order="+seq);
++        }finally{close(b);}
++    }
+     public static void main(String[] args) throws Exception {
+-        presence(); storage(); player();
++        presence(); storage(); player(); extraStorage(); waves();
+     }
+ }
+diff --git a/bench/correctness/check.py b/bench/correctness/check.py
+index f07c18e..d9f4675 100644
+--- a/bench/correctness/check.py
++++ b/bench/correctness/check.py
+@@ -103,7 +103,8 @@ def check(version, revision):
+         if not lines or any(len(row)!=3 or row[1] not in ['OK','FAIL'] for row in lines):
+             raise RuntimeError('Unexpected fixture output: ' + raw)
+         cases = {row[0]:row[1] for row in lines}
+-        if len(cases)!=len(lines): raise RuntimeError('Duplicate fixture ID')
++        expected=set(["absent-prefetch","absent-region","close-invalidates","detached-future","direct-buffer-rewrite","disabled-does-not-admit","executor-rejected","failed-rewrite","identical-commit-1","identical-commit-2","journal-is-empty-after-abort","journal-worker-task-order","lru-lock","next-wave","prefetch-once","pump-joins-workers","read-only-rewrite","region-token-collision","same-path-restart","same-uuid-new-world","save-window","slice-offset-and-position","snapshot-from-caller","snapshot-to-caller","store-at-capacity","store-over-negative","worker-propagates","worker-survives"])
++        if len(cases)!=len(lines) or set(cases)!=expected: raise RuntimeError('Duplicate or changed fixture IDs: '+str(set(cases)^expected))
+         print(version, revision or 'candidate', sum(s=='OK' for s in cases.values()),'/',len(cases), 'failed:', [k for k,v in cases.items() if v!='OK'])
+         return {'version':version,'revision':revision or 'working_tree','sha256':inputs,'raw':raw,'cases':cases}
+ 
