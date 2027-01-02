@@ -30,7 +30,7 @@ loom {
     }
 }
 
-def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-2.0.0.jar')
+def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-3.0.0.jar')
 
 dependencies {
     forge "net.minecraftforge:forge:${rootProject.forge_version}"
@@ -39,7 +39,7 @@ dependencies {
 }
 
 jar {
-    archiveBaseName = "${rootProject.archives_name}-2.0.0-mc1.20.1-forge-dev"
+    archiveBaseName = "${rootProject.archives_name}-3.0.0-mc1.20.1-forge-dev"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes('MixinConfigs': 'tachyoncore.mixins.json')

@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class TachyonCoreMod {
     public static final String MOD_ID = "tachyoncore";
-    public static final String VERSION = "2.0.0";
+    public static final String VERSION = "3.0.0";
     public static final String MC_VERSION = "1.21.1";
 
     private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);

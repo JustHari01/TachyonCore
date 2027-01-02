@@ -115,6 +115,14 @@
     "FriendlyByteBufMixin",
     "CommandsMixin"
   ],
+  "client": [
+    "ClientEntityRenderMixin",
+    "ClientBlockEntityRenderMixin",
+    "ClientParticleRenderMixin",
+    "ClientBlockFaceCullMixin",
+    "ClientMinecraftFrameMixin",
+    "ClientLevelOpacityMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

@@ -24,7 +24,7 @@ repositories {
     maven { url = 'https://maven.fabricmc.net/' }
 }
 
-def coreJar = file('../core/build/libs/tachyoncore-core-2.0.0.jar')
+def coreJar = file('../core/build/libs/tachyoncore-core-3.0.0.jar')
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -39,7 +39,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 jar {
-    archiveBaseName.set("${project.archives_name}-2.0.0-mc1.21.11-fabric-dev")
+    archiveBaseName.set("${project.archives_name}-3.0.0-mc1.21.11-fabric-dev")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(zipTree(coreJar)) {
         exclude 'META-INF/MANIFEST.MF'

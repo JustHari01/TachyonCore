@@ -1,0 +1,39 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-3.0.0.jar')
+
+loom {
+    runs {
+        server {
+            server()
+            runDir 'run-selftest'
+            programArg '--nogui'
+            vmArg '--enable-native-access=ALL-UNNAMED'
+            vmArg '-Dtachyon.selftest=true'
+            vmArg '-Dtachyon.selftest.loader=fabric'
+            vmArg '-Dtachyon.selftest.mc=26.4.1'
+            vmArg "-Dtachyon.selftest.report=${rootProject.file('../reports/selftest-26.4.1-fabric.json').absolutePath}"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation project(':common')
+    implementation files(coreJar)
+}
+
+jar {
+    archiveFileName.set("${rootProject.archives_name}-${rootProject.mod_version}-mc26.4.1-fabric.jar")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes('Enable-Native-Access': 'ALL-UNNAMED')
+    }
+    from(project(':common').sourceSets.main.output)
+    from(zipTree(coreJar)) {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+}

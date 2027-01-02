@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="tachyoncore"
-version="2.0.0"
+version="3.0.0"
 displayName="TachyonCore"
 displayTest="IGNORE_ALL_VERSION"
-description='''TachyonCore v2.0.0 Omega Ceiling — 1-JAR Zero-Dependency Multi-Core, Dual-OS Rust SIMD (Windows PE64 + Linux ELF64), Hybrid OpenCL GPU & Mass-Multiplayer (100+ Players) Server Acceleration Engine for Minecraft 1.20.1 Forge with Alpha Best-of-Best routing and native compatibility for Harium, Valkyrien Skies 2, Distant Horizons, Create 6.0.8, Immersive Portals, and createportal.'''
+description='''TachyonCore v3.0.0 (Horizon Omni-Engine) — 16-Pillar Multi-Core Server + Client FPS Rust SIMD (AVX2/BMI2/SSE4.2/3D-DDA), Hybrid OpenCL GPU & 100-Player Engine for Minecraft 1.20.1 Forge with native compatibility for Harium, Embeddium/Oculus, Adrenaline, Valkyrien Skies 2, Distant Horizons, Create 6.0.8, Immersive Portals, and createportal.'''
 
 [[dependencies.tachyoncore]]
 modId="forge"

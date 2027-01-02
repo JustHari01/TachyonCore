@@ -48,10 +48,10 @@ dependencies {
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
 }
 
-def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-2.0.0.jar')
+def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-3.0.0.jar')
 
 jar {
-    archiveBaseName = "${rootProject.archives_name}-2.0.0-mc1.21.1-fabric-dev"
+    archiveBaseName = "${rootProject.archives_name}-3.0.0-mc1.21.1-fabric-dev"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(':common').sourceSets.main.output)
     from(zipTree(coreJar)) {

@@ -1,0 +1,16 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    neoFormVersion = rootProject.neoform_version
+}
+
+def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-3.0.0.jar')
+
+dependencies {
+    compileOnly 'org.spongepowered:mixin:0.8.7'
+    compileOnly 'org.ow2.asm:asm-tree:9.8'
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.5.5'
+    implementation files(coreJar)
+}

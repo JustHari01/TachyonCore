@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "tachyoncore",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "name": "TachyonCore",
-  "description": "TachyonCore v2.0.0 (Omega Ceiling) — Pure Server-Side Optional Multi-Core, Dual-OS Rust SIMD (AVX2/BMI2/SSE4.2), Hybrid OpenCL GPU & 100-Player MMO Engine for Minecraft 1.21.1 Fabric with native compatibility for Lithium, Valkyrien Skies 2, Distant Horizons, Create, Immersive Portals, and createportal.",
+  "description": "TachyonCore v3.0.0 (Horizon Omni-Engine) — 16-Pillar Multi-Core Server + Client FPS Rust SIMD (AVX2/BMI2/SSE4.2/3D-DDA), Hybrid OpenCL GPU & 100-Player Engine for Minecraft 1.21.1 Fabric with native compatibility for Lithium, Sodium, Iris, Adrenaline, Valkyrien Skies 2, Distant Horizons, Create, Immersive Portals, and createportal.",
   "authors": ["TachyonCore Engineering"],
   "license": "All Rights Reserved",
   "environment": "*",

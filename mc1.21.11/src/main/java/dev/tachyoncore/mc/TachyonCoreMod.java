@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class TachyonCoreMod {
     public static final String MOD_ID = "tachyoncore";
-    public static final String VERSION = "2.0.0";
+    public static final String VERSION = "3.0.0";
     public static final String MC_VERSION = "1.21.11";
 
     private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
@@ -38,13 +38,12 @@ public final class TachyonCoreMod {
         }
         TachyonConfig.get().loadOrCreate(Paths.get("config", "tachyoncore.properties"));
         TopologyAwareScheduler scheduler = TopologyAwareScheduler.get();
-        HybridComputeRouter hybrid = HybridComputeRouter.get();
-        hybrid.ensureCalibrated();
+        String hybrid = scheduler.isHybridDeferred() ? "deferred until requested" : HybridComputeRouter.get().describeHybridEngine();
 
         System.out.println(
             "[TachyonCore] Initialized v" + VERSION + " (MC " + MC_VERSION + " / " + loaderName + ")"
             + " | SIMD=" + SimdKernel.describeTier()
-            + " | Hybrid=" + hybrid.describeHybridEngine()
+            + " | Hybrid=" + hybrid
             + " | " + scheduler.describeTopology()
             + " | " + AdaptiveGcAdvisor.get().formatMemorySummary()
             + " | Companions=[" + CompanionModMatrix.get().formatSummary() + "]"

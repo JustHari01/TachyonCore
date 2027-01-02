@@ -306,6 +306,22 @@ public final class TachyonMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".LegacyRandomSourceMixin")) {
             return compat.shouldApplyLegacyRandomSourceMixin();
         }
+        if (mixinClassName.endsWith(".ClientEntityRenderMixin")) {
+            return compat.shouldApplyClientEntityOcclusionMixin();
+        }
+        if (mixinClassName.endsWith(".ClientBlockEntityRenderMixin")) {
+            return compat.shouldApplyClientBlockEntityOcclusionMixin();
+        }
+        if (mixinClassName.endsWith(".ClientParticleRenderMixin")) {
+            return compat.shouldApplyClientParticleFastMixin();
+        }
+        if (mixinClassName.endsWith(".ClientBlockFaceCullMixin")) {
+            return compat.shouldApplyClientBlockFaceOcclusionMixin();
+        }
+        if (mixinClassName.endsWith(".ClientMinecraftFrameMixin")
+            || mixinClassName.endsWith(".ClientLevelOpacityMixin")) {
+            return compat.shouldApplyClientFramePacingMixin();
+        }
         return true;
     }
 

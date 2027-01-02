@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build-release:
-    name: Build Dual-OS Rust Natives & 6 Mod JARs (Windows x64 + Linux x64)
+    name: Build Dual-OS Rust Natives & 8 Mod JARs (MC 1.20.1, 1.21.1, 1.21.11, 26.4.1)
     runs-on: windows-latest
 
     steps:
@@ -130,6 +130,20 @@ jobs:
           gradle -p mc1.21.11 --no-daemon remapJar
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Set up Temurin JDK 25 (for MC 26.4.1 Unobfuscated + Project Panama Critical)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Build MC 26.4.1 release JARs (Fabric & NeoForge, Java 25 bytecode)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          java -version
+          gradle -p mc26.4.1 --no-daemon :fabric:jar :neoforge:jar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Collect artifacts, verify bytecode/natives, and publish SHA-256 summary
         shell: pwsh
         run: |
@@ -137,12 +151,14 @@ jobs:
           New-Item -ItemType Directory -Force ci-out | Out-Null
 
           $artifacts = @(
-            "mc1.20.1/fabric/build/libs/tachyoncore-2.0.0-mc1.20.1-fabric.jar",
-            "mc1.20.1/forge/build/libs/tachyoncore-2.0.0-mc1.20.1-forge.jar",
-            "mc1.21.1/fabric/build/libs/tachyoncore-2.0.0-mc1.21.1-fabric.jar",
-            "mc1.21.1/forge/build/libs/tachyoncore-2.0.0-mc1.21.1-forge.jar",
-            "mc1.21.1/neoforge/build/libs/tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
-            "mc1.21.11/build/libs/tachyoncore-2.0.0-mc1.21.11-fabric.jar",
+            "mc1.20.1/fabric/build/libs/tachyoncore-3.0.0-mc1.20.1-fabric.jar",
+            "mc1.20.1/forge/build/libs/tachyoncore-3.0.0-mc1.20.1-forge.jar",
+            "mc1.21.1/fabric/build/libs/tachyoncore-3.0.0-mc1.21.1-fabric.jar",
+            "mc1.21.1/forge/build/libs/tachyoncore-3.0.0-mc1.21.1-forge.jar",
+            "mc1.21.1/neoforge/build/libs/tachyoncore-3.0.0-mc1.21.1-neoforge.jar",
+            "mc1.21.11/build/libs/tachyoncore-3.0.0-mc1.21.11-fabric.jar",
+            "mc26.4.1/fabric/build/libs/tachyoncore-3.0.0-mc26.4.1-fabric.jar",
+            "mc26.4.1/neoforge/build/libs/tachyoncore-3.0.0-mc26.4.1-neoforge.jar",
             "core/src/main/resources/natives/windows-x86_64/tachyon_native.dll",
             "core/src/main/resources/natives/linux-x86_64/libtachyon_native.so"
           )

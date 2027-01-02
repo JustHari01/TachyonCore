@@ -1,6 +1,25 @@
-# TachyonCore v2.1.14 ("Absolute Apex #1") — Deep Research & SOTA Multi-Core / Dual-OS Rust SIMD / Hybrid GPU+CPU / Worldgen & JFR-Driven Architecture
+# TachyonCore v3.0.0 ("Horizon Omni-Engine") — Full-Stack Server + Client FPS, Dual-OS Rust SIMD, Java 25 Project Panama Critical & 0.0-ULP Architecture
 
-## 1. Executive Summary
+## 0. v3.0.0 Architectural Expansion Summary
+
+Building on the proven v2.1.14 25-pillar server engine (`BL-01`–`BL-82`), **TachyonCore v3.0.0** expands to **4 Minecraft generations (8 release JARs)** and adds three core subsystems backed by live hardware receipts in `reports/v3-*.json`:
+
+1. **Client FPS & Native Rust Culling Engine (Pillars 13–15, strictly `"client"`-isolated in `tachyoncore.mixins.json`)**:
+   - `native-rust/src/client_fps.rs` (`#![no_std]`, zero-alloc): 8-wide AVX2 frustum culling, lock-free 1-bit-per-block 3D Amanatides-Woo voxel DDA occlusion culling (`SectionOpacityBitCache`, 512 bytes/section), and 8-wide AVX2 frustum + sub-pixel solid-angle particle culling.
+   - `ClientFpsEngine`, `FramePacingGovernor`, and 6 flat client mixins (`ClientEntityRenderMixin`, `ClientBlockEntityRenderMixin`, `ClientParticleRenderMixin`, `ClientBlockFaceCullMixin`, `ClientMinecraftFrameMixin`, `ClientLevelOpacityMixin`) with 3-frame hysteresis grace, instant block-mutation opacity updates, Iris/Oculus shadow-pass bypass, and Boss/Player/Beacon/Create/VS2/IP exemptions.
+   - Verified live on MC `26.4.1` Vulkan (`NVIDIA GeForce GTX 1050 Ti`): **`585.74 FPS` Standalone (`3.45×` Vanilla `169.79 FPS`, `3.00×` Solo Sodium `195.31 FPS`)** and **`612.29 FPS` with Sodium `0.9.4`** (`#1` P99 frame time `8.412 ms`).
+2. **MC `26.4.1` Unobfuscated Java 25 LTS Module + Project Panama `Linker.Option.critical(true)` (`mc26.4.1/`, `PanamaCriticalBridge`, `SimdKernel.FastNativeProvider`)**:
+   - Standard JDK 25 `java.lang.foreign.Linker.Option.critical(true)` binding 8 raw C-ABI symbols (`tachyon_c_*`) with zero JVMCI/Nalim dependency (Java 27+ safe).
+   - Verified on `i9-14900K`: **`3.97 ns`** bare downcall, **`64.18 ns` vs `177.44 ns` JNI (`2.76×`)** for 1-AABB crossing, **`73.74 ns` vs `192.81 ns` JNI (`2.61×`)** for 8-AABB AVX2 crossing, and **`10.22 ns` vs `17.66 ns` Java** for 64-byte hashing.
+   - Verified live on MC `26.4.1` Fabric (`reports/v3-mc26.4.1-java25-head-to-head.json`): Standalone (1 JAR) leads Stream32 (`79.44 CPS`), `+Lithium` leads Avg/P50/P95/P99 MSPT (`5.876 / 5.710 / 7.154 / 8.346 ms`), while `Oxidizium 1.4.0-panama + Lithium` regresses below Vanilla (`50.84 CPS`, `12.830 ms`).
+3. **Server Micro-Gap Closure & 26-Mod Companion Matrix**:
+   - `O(1)` Degenerate Single-Cluster Bypass in `TachyonParallelEntityRunner` closes the `VillagerHall 128` micro-gap (`2.43 ms/tick` / `410 TPS` with `+Lithium` vs `2.61 ms/tick` / `382 TPS` Solo Lithium, `-6.9%`).
+   - Adaptive Tick-Deadline Tail-Latency Pacer in `PlayerChunkSenderMixin`.
+   - 7 new mod probes (`ADRENALINE`, `ENTITY_CULLING`, `MORE_CULLING`, `IMMEDIATELY_FAST`, `ASYNC_PARTICLES`, `ACCELERATED_RENDERING`, `IRIS_OR_OCULUS`) with verified live `TachyonCore 3.0.0 + Adrenaline 0.1.4.3` boot (`0` `@Redirect` crash, `0` corrupted sections).
+
+---
+
+## 1. Executive Summary (v2.1.14 Server Foundation)
 
 **TachyonCore v2.1.14 ("Absolute Apex #1")** (`modid: tachyoncore`) is a zero-dependency, single-file drop-in, **Pure Server-Side Optional** multithreading & server simulation engine for **Minecraft `1.20.1` (Fabric/Forge, Java 17)**, **`1.21.1` (Fabric/NeoForge/Forge, Java 21)**, and **`1.21.11` (Fabric, Java 21)**. Vanilla clients connect seamlessly with zero mods installed, while Integrated Singleplayer and LAN worlds benefit identically.
 

@@ -1,6 +1,8 @@
 #![allow(non_snake_case)]
 #![cfg_attr(all(not(target_os = "windows"), not(test)), no_std)]
 
+pub mod client_fps;
+
 #[cfg(target_os = "windows")]
 mod gpu_qos;
 
@@ -1164,6 +1166,431 @@ pub unsafe extern "system" fn Java_dev_tachyoncore_engine_nativeaccel_NativeBrid
 }
 
 // ============================================================================
+// 7. Client FPS SIMD Culling JNI Exports + Raw C-ABI Exports (Java 25 Panama)
+// ============================================================================
+#[inline(always)]
+unsafe fn dispatch_frustum_cull(
+    planes24: *const f32,
+    min_x: *const f32,
+    min_y: *const f32,
+    min_z: *const f32,
+    max_x: *const f32,
+    max_y: *const f32,
+    max_z: *const f32,
+    out_vis: *mut u8,
+    count: usize,
+) -> usize {
+    #[cfg(target_arch = "x86_64")]
+    {
+        if has_cap(CAP_AVX2) {
+            return client_fps::batch_frustum_cull_avx2(
+                planes24, min_x, min_y, min_z, max_x, max_y, max_z, out_vis, count,
+            );
+        }
+    }
+    client_fps::batch_frustum_cull_scalar(
+        planes24, min_x, min_y, min_z, max_x, max_y, max_z, out_vis, count,
+    )
+}
+
+#[inline(always)]
+unsafe fn dispatch_particle_cull(
+    planes24: *const f32,
+    cam_x: f32,
+    cam_y: f32,
+    cam_z: f32,
+    px: *const f32,
+    py: *const f32,
+    pz: *const f32,
+    radius: *const f32,
+    min_tan_sq: f32,
+    max_dist_sq: f32,
+    out_vis: *mut u8,
+    count: usize,
+) -> usize {
+    #[cfg(target_arch = "x86_64")]
+    {
+        if has_cap(CAP_AVX2) {
+            return client_fps::batch_particle_cull_avx2(
+                planes24, cam_x, cam_y, cam_z, px, py, pz, radius, min_tan_sq, max_dist_sq, out_vis, count,
+            );
+        }
+    }
+    client_fps::batch_particle_cull_scalar(
+        planes24, cam_x, cam_y, cam_z, px, py, pz, radius, min_tan_sq, max_dist_sq, out_vis, count,
+    )
+}
+
+#[no_mangle]
+pub unsafe extern "system" fn Java_dev_tachyoncore_engine_nativeaccel_NativeBridge_nativeBatchFrustumCull(
+    env: JNIEnv,
+    _class: JClass,
+    planes_arr: JFloatArray,
+    min_x_arr: JFloatArray,
+    min_y_arr: JFloatArray,
+    min_z_arr: JFloatArray,
+    max_x_arr: JFloatArray,
+    max_y_arr: JFloatArray,
+    max_z_arr: JFloatArray,
+    out_vis_arr: JByteArray,
+    count: JInt,
+) -> JInt {
+    if count <= 0 {
+        return 0;
+    }
+    if jni_get_array_length(env, planes_arr) < 24
+        || jni_get_array_length(env, min_x_arr) < count
+        || jni_get_array_length(env, min_y_arr) < count
+        || jni_get_array_length(env, min_z_arr) < count
+        || jni_get_array_length(env, max_x_arr) < count
+        || jni_get_array_length(env, max_y_arr) < count
+        || jni_get_array_length(env, max_z_arr) < count
+        || jni_get_array_length(env, out_vis_arr) < count
+    {
+        return 0;
+    }
+    let planes = match CriticalGuard::<f32>::acquire(env, planes_arr, false) { Some(g) => g, None => return 0 };
+    let min_x = match CriticalGuard::<f32>::acquire(env, min_x_arr, false) { Some(g) => g, None => return 0 };
+    let min_y = match CriticalGuard::<f32>::acquire(env, min_y_arr, false) { Some(g) => g, None => return 0 };
+    let min_z = match CriticalGuard::<f32>::acquire(env, min_z_arr, false) { Some(g) => g, None => return 0 };
+    let max_x = match CriticalGuard::<f32>::acquire(env, max_x_arr, false) { Some(g) => g, None => return 0 };
+    let max_y = match CriticalGuard::<f32>::acquire(env, max_y_arr, false) { Some(g) => g, None => return 0 };
+    let max_z = match CriticalGuard::<f32>::acquire(env, max_z_arr, false) { Some(g) => g, None => return 0 };
+    let mut out_vis = match CriticalGuard::<u8>::acquire(env, out_vis_arr, true) { Some(g) => g, None => return 0 };
+
+    dispatch_frustum_cull(
+        planes.as_ptr(),
+        min_x.as_ptr(),
+        min_y.as_ptr(),
+        min_z.as_ptr(),
+        max_x.as_ptr(),
+        max_y.as_ptr(),
+        max_z.as_ptr(),
+        out_vis.as_mut_ptr(),
+        count as usize,
+    ) as JInt
+}
+
+#[no_mangle]
+pub unsafe extern "system" fn Java_dev_tachyoncore_engine_nativeaccel_NativeBridge_nativeBatchVoxelOcclusionDda(
+    env: JNIEnv,
+    _class: JClass,
+    cam_x: JFloat,
+    cam_y: JFloat,
+    cam_z: JFloat,
+    sec_keys_arr: JLongArray,
+    sec_bits_arr: JLongArray,
+    table_mask: JInt,
+    min_x_arr: JFloatArray,
+    min_y_arr: JFloatArray,
+    min_z_arr: JFloatArray,
+    max_x_arr: JFloatArray,
+    max_y_arr: JFloatArray,
+    max_z_arr: JFloatArray,
+    out_vis_arr: JByteArray,
+    count: JInt,
+    max_steps: JInt,
+) -> JInt {
+    if count <= 0 || table_mask < 0 {
+        return 0;
+    }
+    let table_cap = (table_mask as usize).saturating_add(1);
+    let req_bits = match table_cap.checked_mul(64) {
+        Some(v) if v <= i32::MAX as usize => v as JInt,
+        _ => return 0,
+    };
+    if jni_get_array_length(env, sec_keys_arr) < table_cap as JInt
+        || jni_get_array_length(env, sec_bits_arr) < req_bits
+        || jni_get_array_length(env, min_x_arr) < count
+        || jni_get_array_length(env, min_y_arr) < count
+        || jni_get_array_length(env, min_z_arr) < count
+        || jni_get_array_length(env, max_x_arr) < count
+        || jni_get_array_length(env, max_y_arr) < count
+        || jni_get_array_length(env, max_z_arr) < count
+        || jni_get_array_length(env, out_vis_arr) < count
+    {
+        return 0;
+    }
+    let sec_keys = match CriticalGuard::<i64>::acquire(env, sec_keys_arr, false) { Some(g) => g, None => return 0 };
+    let sec_bits = match CriticalGuard::<u64>::acquire(env, sec_bits_arr, false) { Some(g) => g, None => return 0 };
+    let min_x = match CriticalGuard::<f32>::acquire(env, min_x_arr, false) { Some(g) => g, None => return 0 };
+    let min_y = match CriticalGuard::<f32>::acquire(env, min_y_arr, false) { Some(g) => g, None => return 0 };
+    let min_z = match CriticalGuard::<f32>::acquire(env, min_z_arr, false) { Some(g) => g, None => return 0 };
+    let max_x = match CriticalGuard::<f32>::acquire(env, max_x_arr, false) { Some(g) => g, None => return 0 };
+    let max_y = match CriticalGuard::<f32>::acquire(env, max_y_arr, false) { Some(g) => g, None => return 0 };
+    let max_z = match CriticalGuard::<f32>::acquire(env, max_z_arr, false) { Some(g) => g, None => return 0 };
+    let mut out_vis = match CriticalGuard::<u8>::acquire(env, out_vis_arr, true) { Some(g) => g, None => return 0 };
+
+    client_fps::batch_voxel_occlusion_dda(
+        cam_x,
+        cam_y,
+        cam_z,
+        sec_keys.as_ptr(),
+        sec_bits.as_ptr(),
+        table_mask as usize,
+        min_x.as_ptr(),
+        min_y.as_ptr(),
+        min_z.as_ptr(),
+        max_x.as_ptr(),
+        max_y.as_ptr(),
+        max_z.as_ptr(),
+        out_vis.as_mut_ptr(),
+        count as usize,
+        if max_steps > 0 { max_steps as usize } else { 96 },
+    ) as JInt
+}
+
+#[no_mangle]
+pub unsafe extern "system" fn Java_dev_tachyoncore_engine_nativeaccel_NativeBridge_nativeBatchParticleCull(
+    env: JNIEnv,
+    _class: JClass,
+    planes_arr: JFloatArray,
+    cam_x: JFloat,
+    cam_y: JFloat,
+    cam_z: JFloat,
+    px_arr: JFloatArray,
+    py_arr: JFloatArray,
+    pz_arr: JFloatArray,
+    radius_arr: JFloatArray,
+    min_tan_sq: JFloat,
+    max_dist_sq: JFloat,
+    out_vis_arr: JByteArray,
+    count: JInt,
+) -> JInt {
+    if count <= 0 {
+        return 0;
+    }
+    if jni_get_array_length(env, planes_arr) < 24
+        || jni_get_array_length(env, px_arr) < count
+        || jni_get_array_length(env, py_arr) < count
+        || jni_get_array_length(env, pz_arr) < count
+        || jni_get_array_length(env, radius_arr) < count
+        || jni_get_array_length(env, out_vis_arr) < count
+    {
+        return 0;
+    }
+    let planes = match CriticalGuard::<f32>::acquire(env, planes_arr, false) { Some(g) => g, None => return 0 };
+    let px = match CriticalGuard::<f32>::acquire(env, px_arr, false) { Some(g) => g, None => return 0 };
+    let py = match CriticalGuard::<f32>::acquire(env, py_arr, false) { Some(g) => g, None => return 0 };
+    let pz = match CriticalGuard::<f32>::acquire(env, pz_arr, false) { Some(g) => g, None => return 0 };
+    let radius = match CriticalGuard::<f32>::acquire(env, radius_arr, false) { Some(g) => g, None => return 0 };
+    let mut out_vis = match CriticalGuard::<u8>::acquire(env, out_vis_arr, true) { Some(g) => g, None => return 0 };
+
+    dispatch_particle_cull(
+        planes.as_ptr(),
+        cam_x,
+        cam_y,
+        cam_z,
+        px.as_ptr(),
+        py.as_ptr(),
+        pz.as_ptr(),
+        radius.as_ptr(),
+        min_tan_sq,
+        max_dist_sq,
+        out_vis.as_mut_ptr(),
+        count as usize,
+    ) as JInt
+}
+
+// ============================================================================
+// Raw C-ABI Exports for Java 25 Project Panama Linker.Option.critical(true)
+// ============================================================================
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_get_simd_caps() -> i32 {
+    detect_simd_capabilities()
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_batch_morton3d(
+    xs: *const i32,
+    ys: *const i32,
+    zs: *const i32,
+    out: *mut i64,
+    count: i32,
+) {
+    if count <= 0 || xs.is_null() || ys.is_null() || zs.is_null() || out.is_null() {
+        return;
+    }
+    batch_morton3d_dispatch(xs, ys, zs, out, count as usize);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_batch_aabb_broadphase(
+    min_x: *const f32,
+    min_y: *const f32,
+    min_z: *const f32,
+    max_x: *const f32,
+    max_y: *const f32,
+    max_z: *const f32,
+    orig_idx: *const i32,
+    count: i32,
+    max_per: i32,
+    out_pairs: *mut i32,
+    max_total: i32,
+) -> i32 {
+    if count <= 1 || max_per <= 0 || max_total <= 0 {
+        return 0;
+    }
+    if (count as usize) > STACK_AABB_COUNT_CAP {
+        return -1;
+    }
+    if min_x.is_null() || min_y.is_null() || min_z.is_null()
+        || max_x.is_null() || max_y.is_null() || max_z.is_null()
+        || orig_idx.is_null() || out_pairs.is_null()
+    {
+        return 0;
+    }
+    #[cfg(target_arch = "x86_64")]
+    {
+        if has_cap(CAP_AVX2) {
+            return batch_aabb_broadphase_avx2(
+                min_x, min_y, min_z, max_x, max_y, max_z, orig_idx,
+                count as usize, max_per as usize, out_pairs, max_total as usize,
+            ) as i32;
+        }
+    }
+    batch_aabb_broadphase_scalar(
+        min_x, min_y, min_z, max_x, max_y, max_z, orig_idx,
+        count as usize, max_per as usize, out_pairs, max_total as usize,
+    ) as i32
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_batch_improved_noise(
+    perm512: *const i32,
+    xo: f64,
+    yo: f64,
+    zo: f64,
+    xs: *const f64,
+    ys: *const f64,
+    zs: *const f64,
+    out: *mut f64,
+    count: i32,
+) {
+    if count <= 0 || perm512.is_null() || xs.is_null() || ys.is_null() || zs.is_null() || out.is_null() {
+        return;
+    }
+    let n = count as usize;
+    #[cfg(target_arch = "x86_64")]
+    {
+        if has_cap(CAP_AVX2) {
+            batch_improved_noise_avx2(perm512, xo, yo, zo, xs, ys, zs, out, n);
+            return;
+        }
+    }
+    for i in 0..n {
+        *out.add(i) = improved_noise_scalar(perm512, xo, yo, zo, *xs.add(i), *ys.add(i), *zs.add(i));
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_fast_hash64(
+    bytes: *const u8,
+    offset: i32,
+    len: i32,
+    seed: i64,
+) -> i64 {
+    if bytes.is_null() || offset < 0 || len < 0 {
+        return 0;
+    }
+    let slice_ptr = bytes.add(offset as usize);
+    #[cfg(target_arch = "x86_64")]
+    {
+        if has_cap(CAP_SSE42) {
+            return fast_hash64_sse42(slice_ptr, len as usize, seed as u64) as i64;
+        }
+    }
+    fast_hash64_scalar(slice_ptr, len as usize, seed as u64) as i64
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_batch_frustum_cull(
+    planes24: *const f32,
+    min_x: *const f32,
+    min_y: *const f32,
+    min_z: *const f32,
+    max_x: *const f32,
+    max_y: *const f32,
+    max_z: *const f32,
+    out_vis: *mut u8,
+    count: i32,
+) -> i32 {
+    if count <= 0 || planes24.is_null() || min_x.is_null() || min_y.is_null() || min_z.is_null()
+        || max_x.is_null() || max_y.is_null() || max_z.is_null() || out_vis.is_null()
+    {
+        return 0;
+    }
+    dispatch_frustum_cull(planes24, min_x, min_y, min_z, max_x, max_y, max_z, out_vis, count as usize) as i32
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_batch_voxel_dda(
+    cam_x: f32,
+    cam_y: f32,
+    cam_z: f32,
+    sec_keys: *const i64,
+    sec_bits: *const u64,
+    table_mask: i32,
+    min_x: *const f32,
+    min_y: *const f32,
+    min_z: *const f32,
+    max_x: *const f32,
+    max_y: *const f32,
+    max_z: *const f32,
+    out_vis: *mut u8,
+    count: i32,
+    max_steps: i32,
+) -> i32 {
+    if count <= 0 || table_mask < 0 || min_x.is_null() || min_y.is_null() || min_z.is_null()
+        || max_x.is_null() || max_y.is_null() || max_z.is_null() || out_vis.is_null()
+    {
+        return 0;
+    }
+    client_fps::batch_voxel_occlusion_dda(
+        cam_x,
+        cam_y,
+        cam_z,
+        sec_keys,
+        sec_bits,
+        table_mask as usize,
+        min_x,
+        min_y,
+        min_z,
+        max_x,
+        max_y,
+        max_z,
+        out_vis,
+        count as usize,
+        if max_steps > 0 { max_steps as usize } else { 96 },
+    ) as i32
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn tachyon_c_batch_particle_cull(
+    planes24: *const f32,
+    cam_x: f32,
+    cam_y: f32,
+    cam_z: f32,
+    px: *const f32,
+    py: *const f32,
+    pz: *const f32,
+    radius: *const f32,
+    min_tan_sq: f32,
+    max_dist_sq: f32,
+    out_vis: *mut u8,
+    count: i32,
+) -> i32 {
+    if count <= 0 || planes24.is_null() || px.is_null() || py.is_null() || pz.is_null()
+        || radius.is_null() || out_vis.is_null()
+    {
+        return 0;
+    }
+    dispatch_particle_cull(
+        planes24, cam_x, cam_y, cam_z, px, py, pz, radius, min_tan_sq, max_dist_sq, out_vis, count as usize,
+    ) as i32
+}
+
+// ============================================================================
 // Unit Tests: Verify Exact Hardware SIMD vs Scalar Mathematical Parity
 // ============================================================================
 #[cfg(test)]
@@ -1389,5 +1816,132 @@ mod tests {
             let diff = (gpu_out[i] - cpu_ref).abs();
             assert!(diff < 2e-4, "GPU vs CPU Perlin mismatch at {}: gpu={} cpu={}", i, gpu_out[i], cpu_ref);
         }
+    }
+
+    #[test]
+    fn test_client_frustum_and_particle_avx2_vs_scalar_parity() {
+        // Simple axis-aligned frustum box: x in [-20, 20], y in [-15, 15], z in [1, 100]
+        let planes: [f32; 24] = [
+             1.0,  0.0,  0.0,  20.0,
+            -1.0,  0.0,  0.0,  20.0,
+             0.0,  1.0,  0.0,  15.0,
+             0.0, -1.0,  0.0,  15.0,
+             0.0,  0.0,  1.0,  -1.0,
+             0.0,  0.0, -1.0, 100.0,
+        ];
+        let n = 519usize;
+        let mut min_x = Vec::with_capacity(n);
+        let mut min_y = Vec::with_capacity(n);
+        let mut min_z = Vec::with_capacity(n);
+        let mut max_x = Vec::with_capacity(n);
+        let mut max_y = Vec::with_capacity(n);
+        let mut max_z = Vec::with_capacity(n);
+        let mut rad = Vec::with_capacity(n);
+        for i in 0..n {
+            let x = ((i as i32 % 61) - 30) as f32;
+            let y = ((i as i32 % 41) - 20) as f32;
+            let z = ((i as i32 % 130) - 10) as f32;
+            min_x.push(x - 0.5);
+            min_y.push(y - 0.5);
+            min_z.push(z - 0.5);
+            max_x.push(x + 0.5);
+            max_y.push(y + 0.5);
+            max_z.push(z + 0.5);
+            rad.push(0.05 + ((i % 7) as f32) * 0.04);
+        }
+        let mut out_scalar = vec![0u8; n];
+        let mut out_avx2 = vec![0u8; n];
+        let vis_s = unsafe {
+            client_fps::batch_frustum_cull_scalar(
+                planes.as_ptr(), min_x.as_ptr(), min_y.as_ptr(), min_z.as_ptr(),
+                max_x.as_ptr(), max_y.as_ptr(), max_z.as_ptr(), out_scalar.as_mut_ptr(), n,
+            )
+        };
+        let vis_a = unsafe {
+            dispatch_frustum_cull(
+                planes.as_ptr(), min_x.as_ptr(), min_y.as_ptr(), min_z.as_ptr(),
+                max_x.as_ptr(), max_y.as_ptr(), max_z.as_ptr(), out_avx2.as_mut_ptr(), n,
+            )
+        };
+        assert_eq!(vis_a, vis_s);
+        assert_eq!(out_avx2, out_scalar);
+        assert!(vis_s > 50 && vis_s < n);
+
+        let mut p_s = vec![0u8; n];
+        let mut p_a = vec![0u8; n];
+        let pv_s = unsafe {
+            client_fps::batch_particle_cull_scalar(
+                planes.as_ptr(), 0.0, 0.0, 0.0,
+                min_x.as_ptr(), min_y.as_ptr(), min_z.as_ptr(), rad.as_ptr(),
+                1.0e-5, 90.0 * 90.0, p_s.as_mut_ptr(), n,
+            )
+        };
+        let pv_a = unsafe {
+            dispatch_particle_cull(
+                planes.as_ptr(), 0.0, 0.0, 0.0,
+                min_x.as_ptr(), min_y.as_ptr(), min_z.as_ptr(), rad.as_ptr(),
+                1.0e-5, 90.0 * 90.0, p_a.as_mut_ptr(), n,
+            )
+        };
+        assert_eq!(pv_a, pv_s);
+        assert_eq!(p_a, p_s);
+    }
+
+    #[test]
+    fn test_client_voxel_dda_wall_occlusion_and_window_visibility() {
+        let cap = 64usize;
+        let mask = cap - 1;
+        let mut keys = vec![client_fps::EMPTY_SECTION_KEY; cap];
+        let mut bits = vec![0u64; cap * 64];
+
+        // Insert section (0, 4, 0) covering bx in [0..15], by in [64..79], bz in [0..15]
+        let key = client_fps::pack_section_key(0, 4, 0);
+        let mut idx = {
+            let mut x = (key as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+            x ^= x >> 32;
+            (x as usize) & mask
+        };
+        while keys[idx] != client_fps::EMPTY_SECTION_KEY {
+            idx = (idx + 1) & mask;
+        }
+        keys[idx] = key;
+
+        // Build solid 16x16 opaque wall at bz = 6 (leaving a 1-block peephole window at bx=12, by=68)
+        for bx in 0..16usize {
+            for by in 0..16usize {
+                if bx == 12 && by == 4 {
+                    continue; // window at (12, 68, 6)
+                }
+                let bit_idx = (by << 8) | (6 << 4) | bx;
+                bits[(idx << 6) + (bit_idx >> 6)] |= 1u64 << (bit_idx & 63);
+            }
+        }
+
+        // Camera at (4.5, 68.5, 1.5):
+        // Target 0: hidden chest at (4..5, 68..69, 10..11) behind solid wall bz=6 -> MUST BE OCCLUDED (0)
+        // Target 1: entity at (12..13, 68..69, 10..11) visible straight through window at (12, 68, 6) -> MUST BE VISIBLE (1)
+        // Target 2: close entity at (4..5, 68..69, 4..5) in front of wall (<6m) -> MUST BE VISIBLE (1)
+        let min_x = [4.0f32, 12.0, 4.0];
+        let min_y = [68.0f32, 68.0, 68.0];
+        let min_z = [10.0f32, 10.0, 4.0];
+        let max_x = [5.0f32, 13.0, 5.0];
+        let max_y = [69.0f32, 69.0, 69.0];
+        let max_z = [11.0f32, 11.0, 5.0];
+        let mut out_vis = [9u8; 3];
+
+        // Camera at (12.5, 68.5, 1.5) looks directly through window at Target 1, blocked to Target 0.
+        let vis_count = unsafe {
+            client_fps::batch_voxel_occlusion_dda(
+                12.5, 68.5, 1.5,
+                keys.as_ptr(), bits.as_ptr(), mask,
+                min_x.as_ptr(), min_y.as_ptr(), min_z.as_ptr(),
+                max_x.as_ptr(), max_y.as_ptr(), max_z.as_ptr(),
+                out_vis.as_mut_ptr(), 3, 64,
+            )
+        };
+        assert_eq!(out_vis[0], 0, "Chest behind solid wall must be occluded");
+        assert_eq!(out_vis[1], 1, "Target seen through 1x1 window must remain visible");
+        assert_eq!(out_vis[2], 1, "Target in front of wall must remain visible");
+        assert_eq!(vis_count, 2);
     }
 }

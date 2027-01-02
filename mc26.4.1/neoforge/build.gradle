@@ -1,0 +1,46 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+def coreJar = rootProject.file('../core/build/libs/tachyoncore-core-3.0.0.jar')
+
+neoForge {
+    version = rootProject.neoforge_version
+    mods {
+        tachyoncore {
+            sourceSet sourceSets.main
+            sourceSet project(':common').sourceSets.main
+        }
+    }
+    runs {
+        server {
+            server()
+            gameDirectory = file('run-selftest')
+            programArgument '--nogui'
+            jvmArguments.addAll(
+                '--enable-native-access=ALL-UNNAMED',
+                '-Dtachyon.selftest=true',
+                '-Dtachyon.selftest.loader=neoforge',
+                '-Dtachyon.selftest.mc=26.4.1',
+                "-Dtachyon.selftest.report=${rootProject.file('../reports/selftest-26.4.1-neoforge.json').absolutePath}"
+            )
+        }
+    }
+}
+
+dependencies {
+    compileOnly project(':common')
+    implementation files(coreJar)
+}
+
+jar {
+    archiveFileName.set("${rootProject.archives_name}-${rootProject.mod_version}-mc26.4.1-neoforge.jar")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes('Enable-Native-Access': 'ALL-UNNAMED')
+    }
+    from(project(':common').sourceSets.main.output)
+    from(zipTree(coreJar)) {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+}

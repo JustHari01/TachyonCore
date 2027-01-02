@@ -259,6 +259,26 @@ public final class TachyonParallelEntityRunner {
                 int minSep = allShortRangePassive
                     ? SpatialIslandPartitioner.SHORT_RANGE_CHEBYSHEV_SEPARATION
                     : SpatialIslandPartitioner.MIN_CHEBYSHEV_SEPARATION;
+                int minCx = pChunkX[0], maxCx = minCx;
+                int minCz = pChunkZ[0], maxCz = minCz;
+                for (int idx = 1; idx < pCount; idx++) {
+                    int cx = pChunkX[idx];
+                    int cz = pChunkZ[idx];
+                    if (cx < minCx) minCx = cx; else if (cx > maxCx) maxCx = cx;
+                    if (cz < minCz) minCz = cz; else if (cz > maxCz) maxCz = cz;
+                }
+                if (!SELFTEST_MODE && (long) maxCx - (long) minCx < minSep && (long) maxCz - (long) minCz < minSep) {
+                    if (LAB) { singleWaves++; singleEntities += pCount; }
+                    for (int i = 0; i < pCount; i++) {
+                        Entity e = parallelBuf[i];
+                        parallelBuf[i] = null;
+                        if (e != null) {
+                            vanillaAction.accept(e);
+                        }
+                    }
+                    TickTelemetry.get().recordSequentialEntities(pCount);
+                    pCount = 0;
+                } else {
                 SpatialIslandPartitioner.ExecutionPlan plan = PARTITION_MEMO
                     ? PARTITIONER.partitionMemoized(pChunkX, pChunkZ, pCount, minSep)
                     : PARTITIONER.partition(pChunkX, pChunkZ, pCount, minSep);
@@ -332,6 +352,7 @@ public final class TachyonParallelEntityRunner {
                     TickTelemetry.get().recordParallelWave(entitiesInWave, plan.islandCount);
                 }
                 Arrays.fill(parallelBuf, 0, pCount, null);
+                }
             }
 
             if (sCount > 0) {

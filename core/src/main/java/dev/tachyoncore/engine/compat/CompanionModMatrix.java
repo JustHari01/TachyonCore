@@ -70,6 +70,30 @@ public final class CompanionModMatrix {
             "net/caffeinemc/mods/sodium/client/SodiumClientMod.class",
             "me/jellysquid/mods/sodium/client/SodiumClientMod.class",
             "org/embeddedt/embeddium/impl/Embeddium.class"),
+        ADRENALINE("adrenaline",
+            "me/flyinmyeye/adrenaline/Adrenaline.class",
+            "com/flyinmyeye/adrenaline/Adrenaline.class",
+            "adrenaline.mixins.json"),
+        ENTITY_CULLING("entityculling",
+            "dev/tr7zw/entityculling/EntityCullingModBase.class",
+            "entityculling.mixins.json"),
+        MORE_CULLING("moreculling",
+            "ca/fxco/moreculling/MoreCulling.class",
+            "moreculling.mixins.json"),
+        IMMEDIATELY_FAST("immediatelyfast",
+            "net/raphimc/immediatelyfast/ImmediatelyFast.class",
+            "immediatelyfast.mixins.json"),
+        ASYNC_PARTICLES("asyncparticles",
+            "fun/qu_an/minecraft/asyncparticles/AsyncParticles.class",
+            "asyncparticles.mixins.json"),
+        ACCELERATED_RENDERING("acceleratedrendering",
+            "com/github/argon4w/acceleratedrendering/AcceleratedRenderingModEntry.class",
+            "acceleratedrendering.mixins.json"),
+        IRIS_OR_OCULUS("iris/oculus",
+            "net/irisshaders/iris/Iris.class",
+            "net/coderbot/iris/Iris.class",
+            "mixins.iris.json",
+            "mixins.oculus.json"),
 
         // Major Content, Physics, LOD, Portal & Sibling Bridge Mods
         VALKYRIEN_SKIES("valkyrienskies",
@@ -277,7 +301,32 @@ public final class CompanionModMatrix {
 
     public boolean isChunkEngineReplaced() {
         return detected.contains(Companion.MOONRISE)
-            || detected.contains(Companion.C2ME);
+            || detected.contains(Companion.C2ME)
+            || detected.contains(Companion.ADRENALINE);
+    }
+
+    public boolean isAdrenalinePresent() {
+        return detected.contains(Companion.ADRENALINE);
+    }
+
+    public boolean isSodiumOrEmbeddiumPresent() {
+        return detected.contains(Companion.SODIUM_OR_EMBEDDIUM);
+    }
+
+    public boolean isEntityCullingPresent() {
+        return detected.contains(Companion.ENTITY_CULLING);
+    }
+
+    public boolean isMoreCullingPresent() {
+        return detected.contains(Companion.MORE_CULLING);
+    }
+
+    public boolean isAsyncParticlesPresent() {
+        return detected.contains(Companion.ASYNC_PARTICLES);
+    }
+
+    public boolean isIrisOrOculusPresent() {
+        return detected.contains(Companion.IRIS_OR_OCULUS);
     }
 
     public boolean isExternalEntityParallelizerPresent() {

@@ -1,4 +1,4 @@
-"""Verify all 6 TachyonCore release JARs and embedded Dual-OS Rust native binaries."""
+"""Verify all 8 TachyonCore v3.0.0 release JARs and embedded Dual-OS Rust native binaries."""
 import hashlib
 import json
 import pathlib
@@ -14,12 +14,14 @@ FORBIDDEN_MIXINS = {
 }
 
 EXPECTED_JARS = [
-    "tachyoncore-2.0.0-mc1.20.1-fabric.jar",
-    "tachyoncore-2.0.0-mc1.20.1-forge.jar",
-    "tachyoncore-2.0.0-mc1.21.1-fabric.jar",
-    "tachyoncore-2.0.0-mc1.21.1-forge.jar",
-    "tachyoncore-2.0.0-mc1.21.1-neoforge.jar",
-    "tachyoncore-2.0.0-mc1.21.11-fabric.jar",
+    "tachyoncore-3.0.0-mc1.20.1-fabric.jar",
+    "tachyoncore-3.0.0-mc1.20.1-forge.jar",
+    "tachyoncore-3.0.0-mc1.21.1-fabric.jar",
+    "tachyoncore-3.0.0-mc1.21.1-forge.jar",
+    "tachyoncore-3.0.0-mc1.21.1-neoforge.jar",
+    "tachyoncore-3.0.0-mc1.21.11-fabric.jar",
+    "tachyoncore-3.0.0-mc26.4.1-fabric.jar",
+    "tachyoncore-3.0.0-mc26.4.1-neoforge.jar",
 ]
 
 
@@ -121,7 +123,12 @@ def sha256_bytes(data: bytes) -> str:
 def audit_jar(jar_path: pathlib.Path, expected_dll_sha: str | None, expected_so_sha: str | None) -> dict:
     raw = jar_path.read_bytes()
     sha = sha256_bytes(raw)
-    max_allowed = 61 if "mc1.20.1" in jar_path.name else 65
+    if "mc1.20.1" in jar_path.name:
+        max_allowed = 61
+    elif "mc26." in jar_path.name:
+        max_allowed = 69
+    else:
+        max_allowed = 65
     class_count = 0
     max_major = 0
     non_mixin_in_pkg = []
@@ -241,7 +248,7 @@ def main():
         else:
             results.append(audit_jar(jp, expected_dll_sha, expected_so_sha))
 
-    all_passed = not missing and len(results) == 6 and all(r["passed"] for r in results)
+    all_passed = not missing and len(results) == len(EXPECTED_JARS) and all(r["passed"] for r in results)
 
     checksum_lines = []
     for f in sorted(out_dir.iterdir()):

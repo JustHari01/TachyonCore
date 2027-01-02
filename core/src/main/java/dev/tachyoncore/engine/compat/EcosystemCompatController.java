@@ -624,6 +624,40 @@ public final class EcosystemCompatController {
             && !"false".equalsIgnoreCase(System.getProperty("tachyon.orderedSlots"));
     }
 
+    // ---- TachyonCore v3.0.0 Client FPS & Frame-Pacing Mixin Gates (Pillars 13–15) ----
+
+    public boolean shouldApplyClientEntityOcclusionMixin() {
+        return !BENCHMARK_OBSERVER_ONLY
+            && !matrix.isEntityCullingPresent()
+            && !matrix.isImmersivePortalsPresent()
+            && !"false".equalsIgnoreCase(System.getProperty("tachyon.clientFps", "true"));
+    }
+
+    public boolean shouldApplyClientBlockEntityOcclusionMixin() {
+        return !BENCHMARK_OBSERVER_ONLY
+            && !matrix.isEntityCullingPresent()
+            && !matrix.isImmersivePortalsPresent()
+            && !"false".equalsIgnoreCase(System.getProperty("tachyon.clientFps", "true"));
+    }
+
+    public boolean shouldApplyClientParticleFastMixin() {
+        return !BENCHMARK_OBSERVER_ONLY
+            && !matrix.isAsyncParticlesPresent()
+            && !"false".equalsIgnoreCase(System.getProperty("tachyon.clientFps", "true"));
+    }
+
+    public boolean shouldApplyClientBlockFaceOcclusionMixin() {
+        return !BENCHMARK_OBSERVER_ONLY
+            && !matrix.isSodiumOrEmbeddiumPresent()
+            && !matrix.isMoreCullingPresent()
+            && !"false".equalsIgnoreCase(System.getProperty("tachyon.clientFps", "true"));
+    }
+
+    public boolean shouldApplyClientFramePacingMixin() {
+        return !BENCHMARK_OBSERVER_ONLY
+            && !"false".equalsIgnoreCase(System.getProperty("tachyon.clientFps", "true"));
+    }
+
     /**
      * Returns an actionable Alpha Advisor warning when slower scheduler-replacing mods are
      * placed alongside TachyonCore, or empty string when configuration is optimal.
@@ -641,6 +675,9 @@ public final class EcosystemCompatController {
         }
         if (matrix.isPresent(CompanionModMatrix.Companion.MOONRISE)) {
             sb.append("Moonrise (replaces chunk & tracker schedulers); ");
+        }
+        if (matrix.isAdrenalinePresent()) {
+            sb.append("Adrenaline (overrides worldgen & chunk serializer); ");
         }
         if (sb.length() == 0) {
             return "";
